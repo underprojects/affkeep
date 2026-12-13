@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { isHttpUrl, uid } from "../lib/api";
+import { normalizeUrl, uid } from "../lib/api";
 import { useI18n, WEEKDAYS } from "../lib/i18n";
 import { todayISO } from "../lib/schedule";
 import type { AffiliateLink, Network, Schedule } from "../lib/types";
@@ -31,6 +31,15 @@ export function emptyNetwork(): Network {
   };
 }
 
+const URL_PREFIX = "https://";
+
+/** Pasting a full address into a field that holds only "https://" replaces the prefix instead of doubling it. */
+function pasteUrl(v: string): string {
+  const s = v.trim();
+  const m = /^https?:\/\/(https?:\/\/.*)$/i.exec(s);
+  return m ? m[1] : s;
+}
+
 function numOrNull(s: string): number | null {
   if (s.trim() === "") return null;
   const n = Number(s.replace(",", "."));
@@ -39,7 +48,10 @@ function numOrNull(s: string): number | null {
 
 export function NetworkForm(props: { initial: Network | null; onSave: (n: Network) => void; onClose: () => void }) {
   const { t, lang } = useI18n();
-  const [n, setN] = useState<Network>(props.initial ?? emptyNetwork());
+  const [n, setN] = useState<Network>(() => {
+    const base = props.initial ?? emptyNetwork();
+    return { ...base, loginUrl: base.loginUrl || URL_PREFIX, links: base.links.map((l) => ({ ...l, url: l.url || URL_PREFIX })) };
+  });
   const [daysText, setDaysText] = useState(n.schedule.kind === "monthly" ? n.schedule.days.join(", ") : "1");
   const [hold, setHold] = useState(n.holdDays == null ? "" : String(n.holdDays));
   const [threshold, setThreshold] = useState(n.threshold == null ? "" : String(n.threshold));
@@ -58,9 +70,10 @@ export function NetworkForm(props: { initial: Network | null; onSave: (n: Networ
     );
 
   const nameErr = !n.name.trim() ? t("required") : null;
-  const loginUrlErr = n.loginUrl && !isHttpUrl(n.loginUrl) ? t("badUrl") : null;
-  const linkErrs = n.links.map((l) => (l.url && !isHttpUrl(l.url) ? t("badUrl") : null));
-  const valid = !nameErr && !loginUrlErr && linkErrs.every((e) => !e);
+  const loginUrlErr = tried && normalizeUrl(n.loginUrl) === null ? t("badUrl") : null;
+  const linkErrs = n.links.map((l) => (tried && normalizeUrl(l.url) === null ? t("badUrl") : null));
+  const urlsOk = normalizeUrl(n.loginUrl) !== null && n.links.every((l) => normalizeUrl(l.url) !== null);
+  const valid = !nameErr && urlsOk;
 
   const save = () => {
     setTried(true);
@@ -76,6 +89,7 @@ export function NetworkForm(props: { initial: Network | null; onSave: (n: Networ
     props.onSave({
       ...n,
       name: n.name.trim(),
+      loginUrl: normalizeUrl(n.loginUrl) ?? "",
       holdDays: numOrNull(hold),
       threshold: numOrNull(threshold),
       balance: numOrNull(balance),
@@ -83,7 +97,9 @@ export function NetworkForm(props: { initial: Network | null; onSave: (n: Networ
       balanceUpdatedAt: numOrNull(balance) === n.balance ? n.balanceUpdatedAt : numOrNull(balance) == null ? null : todayISO(),
       currency: n.currency.trim().toUpperCase() || "USD",
       schedule,
-      links: n.links.filter((l) => l.url.trim() || l.label.trim()),
+      links: n.links
+        .map((l) => ({ ...l, url: normalizeUrl(l.url) ?? "" }))
+        .filter((l) => l.url || l.label.trim()),
     });
   };
 
@@ -94,7 +110,7 @@ export function NetworkForm(props: { initial: Network | null; onSave: (n: Networ
           <input value={n.name} onChange={(e) => set("name", e.target.value)} autoFocus />
         </Field>
         <Field label={t("loginUrl")} error={loginUrlErr}>
-          <input value={n.loginUrl} placeholder="https://" onChange={(e) => set("loginUrl", e.target.value.trim())} />
+          <input value={n.loginUrl} inputMode="url" spellCheck={false} onChange={(e) => set("loginUrl", pasteUrl(e.target.value))} />
         </Field>
         <Field label={t("login")}>
           <input value={n.login} autoComplete="off" onChange={(e) => set("login", e.target.value)} />
@@ -121,7 +137,9 @@ export function NetworkForm(props: { initial: Network | null; onSave: (n: Networ
             placeholder={t("linkUrl")}
             className={linkErrs[i] ? "invalid" : ""}
             value={l.url}
-            onChange={(e) => setLink(i, { url: e.target.value.trim() })}
+            inputMode="url"
+            spellCheck={false}
+            onChange={(e) => setLink(i, { url: pasteUrl(e.target.value) })}
           />
           <input placeholder={t("linkNote")} value={l.note} onChange={(e) => setLink(i, { note: e.target.value })} />
           <button type="button" className="btn small ghost" onClick={() => set("links", n.links.filter((_, j) => j !== i))}>
@@ -129,7 +147,7 @@ export function NetworkForm(props: { initial: Network | null; onSave: (n: Networ
           </button>
         </div>
       ))}
-      <button type="button" className="btn small" onClick={() => set("links", [...n.links, { id: uid(), label: "", url: "", note: "" }])}>
+      <button type="button" className="btn small" onClick={() => set("links", [...n.links, { id: uid(), label: "", url: URL_PREFIX, note: "" }])}>
         + {t("addLink")}
       </button>
 

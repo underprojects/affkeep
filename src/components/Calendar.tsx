@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { formatDate, useI18n, WEEKDAYS } from "../lib/i18n";
+import { LOCALES } from "../lib/i18n";
 import { occurrences, todayISO } from "../lib/schedule";
 import { useStore } from "../lib/store";
 import type { Occurrence, OccurrenceState } from "../lib/types";
@@ -46,7 +47,7 @@ function DayPanel({ date, list }: { date: string; list: Occurrence[] }) {
     <section className="card day-panel">
       <h2>{formatDate(date, lang)}</h2>
       {list.length === 0 ? (
-        <p className="muted">{t("noEvents")}</p>
+        <p className="muted empty-note">{t("noEvents")}</p>
       ) : (
         <>
           <p className="muted small">{t("payoutsCount", { n: list.length })}</p>
@@ -126,7 +127,7 @@ export function Calendar() {
 
   const cells: (string | null)[] = [...Array(lead).fill(null), ...Array.from({ length: dim }, (_, i) => `${ym.y}-${pad(ym.m + 1)}-${pad(i + 1)}`)];
   while (cells.length % 7) cells.push(null);
-  const monthName = first.toLocaleDateString(lang === "ru" ? "ru-RU" : "en-US", { month: "long", year: "numeric" });
+  const monthName = first.toLocaleDateString(LOCALES[lang], { month: "long", year: "numeric" });
   const move = (delta: number) => setYm(({ y, m }) => ({ y: m + delta < 0 ? y - 1 : m + delta > 11 ? y + 1 : y, m: (m + delta + 12) % 12 }));
   const dayList = byDay.get(selected) ?? [];
 

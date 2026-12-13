@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ask, open, save } from "@tauri-apps/plugin-dialog";
 import { api } from "../lib/api";
 import { LANGUAGES, useI18n } from "../lib/i18n";
@@ -8,7 +8,7 @@ import { checkForUpdate, type FoundUpdate } from "../lib/updates";
 import type React from "react";
 import { PageHead } from "./PageHead";
 
-export function SettingsPage(props: { dataDir: string; onUpdateFound: (u: FoundUpdate) => void; onVaultReplaced: (json: string) => void }) {
+export function SettingsPage(props: { dataDir: string; shortcutAvailable: boolean; onUpdateFound: (u: FoundUpdate) => void; onVaultReplaced: (json: string) => void }) {
   const { t } = useI18n();
   const store = useStore();
   const s = store.settings;
@@ -20,6 +20,30 @@ export function SettingsPage(props: { dataDir: string; onUpdateFound: (u: FoundU
   const [updMsg, setUpdMsg] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const [restorePw, setRestorePw] = useState("");
+  const [vaultPath, setVaultPath] = useState("");
+  const [vaultMsg, setVaultMsg] = useState<string | null>(null);
+  const [shortcutMsg, setShortcutMsg] = useState<string | null>(null);
+  useEffect(() => {
+    void api.status().then((st) => setVaultPath(st.path));
+  }, []);
+
+  const moveVault = async (toDefault: boolean) => {
+    setVaultMsg(null);
+    let dir: string | null = null;
+    if (!toDefault) {
+      const picked = await open({ directory: true, multiple: false, title: t("moveVault") });
+      if (!picked || typeof picked !== "string") return;
+      dir = picked;
+    }
+    try {
+      const p = await api.moveVault(dir);
+      setVaultPath(p);
+      await store.reloadSettings();
+      setVaultMsg(t("vaultMoved"));
+    } catch (e) {
+      setVaultMsg(String(e));
+    }
+  };
 
   const changePw = async () => {
     setPwMsg(null);
@@ -145,6 +169,21 @@ export function SettingsPage(props: { dataDir: string; onUpdateFound: (u: FoundU
           <Row title={t("launchAtLogin")} hint={t("loginHint")}>
             <Switch checked={s.launchAtLogin} onChange={(v) => set({ launchAtLogin: v })} label={t("launchAtLogin")} />
           </Row>
+          {props.shortcutAvailable && (
+            <Row title={t("desktopShortcut")} hint={shortcutMsg ?? t("desktopShortcutHint")}>
+              <button
+                className="btn"
+                onClick={() =>
+                  void api
+                    .createDesktopShortcut()
+                    .then(() => setShortcutMsg(t("shortcutCreated")))
+                    .catch((e) => setShortcutMsg(String(e)))
+                }
+              >
+                {t("createShortcut")}
+              </button>
+            </Row>
+          )}
         </section>
 
         <section className="card">
@@ -166,14 +205,42 @@ export function SettingsPage(props: { dataDir: string; onUpdateFound: (u: FoundU
         </section>
 
         <section className="card">
+          <h2>{t("vaultFile")}</h2>
+          <div className="srow">
+            <div>
+              <div className="srow-title">{t("vaultLocation")}</div>
+              <div className="srow-hint">
+                <code className="path">{vaultPath}</code>
+              </div>
+            </div>
+            <button className="btn" onClick={() => void api.revealVault().catch((e) => setVaultMsg(String(e)))}>
+              {t("showVaultFile")}
+            </button>
+          </div>
+          <div className="srow">
+            <div>
+              <div className="srow-title">{t("moveVault")}</div>
+              <div className="srow-hint">{vaultMsg ?? t("moveVaultHint")}</div>
+            </div>
+            <div className="row">
+              {s.vaultDir && (
+                <button className="btn" onClick={() => void moveVault(true)}>
+                  {t("moveVaultBack")}
+                </button>
+              )}
+              <button className="btn" onClick={() => void moveVault(false)}>
+                {t("chooseFolder")}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section className="card">
           <h2>{t("backup")}</h2>
           <p className="muted small">{t("backupHint")}</p>
           <div className="row">
             <button className="btn" onClick={doExport}>
               {t("exportBackup")}
-            </button>
-            <button className="btn" onClick={store.openImport}>
-              {t("importNav")}
             </button>
           </div>
           <div className="row">
@@ -183,7 +250,7 @@ export function SettingsPage(props: { dataDir: string; onUpdateFound: (u: FoundU
             </button>
           </div>
           <p className="muted small">
-            {t("dataFolder")}: <code>{props.dataDir}</code>
+            {t("dataFolder")}: <code className="path">{props.dataDir}</code>
           </p>
         </section>
       </div>

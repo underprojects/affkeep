@@ -28,9 +28,9 @@ requested money this month. AffKeep tracks that for you.
   automatically, with a preview and duplicate handling.
 - **Payout schedule.** Monthly on chosen days (e.g. 1st and 15th), weekly,
   every N days, or none. Networks that pay automatically are supported too.
-- **"Today" view and calendar.** The calendar shows a count and coloured
+- **"Money in transit" view and calendar.** The calendar shows a count and coloured
   status bar per day and lets you mark many payouts as requested at once.
-  Today lists what is ready to request, what you are
+  The main screen lists what is ready to request, what you are
   waiting for (overdue first), what is accruing, what is coming in the next
   two weeks, and what you received this month.
 - **Clear statuses.** Accruing, Ready to request, Requested, Received and
@@ -44,7 +44,7 @@ requested money this month. AffKeep tracks that for you.
   the clipboard after 30 seconds, encrypted backup and restore.
 - **Updates.** Automatic (check on launch and show "What's new") or manual.
   Offline mode turns off every network request.
-- **Languages.** English, plus Russian. More can be added in `src/lib/i18n.ts`.
+- **Languages.** English, Spanish and Russian. More can be added in `src/lib/i18n.ts`.
 
 ## Free forever
 
@@ -60,7 +60,7 @@ The project is supported by:
 
 ## How to use it
 
-Read the [user guide](docs/USER_GUIDE.md): network fields, payout statuses
+Read the [user guide](docs/USER_GUIDE.md) ([en español](docs/USER_GUIDE.es.md)): network fields, payout statuses
 (Upcoming, Accruing, Ready to request, Requested, Received, Overdue) and how
 reminders work.
 

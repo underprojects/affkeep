@@ -1,5 +1,23 @@
 # AffKeep user guide
 
+Also available in: [Español](USER_GUIDE.es.md)
+
+## Installing
+
+Download the installer for your system from
+[Releases](https://github.com/underprojects/affkeep/releases/latest).
+
+- **Windows:** `AffKeep_x.y.z_x64-setup.exe`. The installer asks whether to
+  install for you only or for all users, lets you choose the folder, and
+  offers a desktop shortcut on the last page. Windows SmartScreen may warn
+  about an unknown publisher: click **More info → Run anyway**.
+- **macOS:** `aarch64.dmg` for Apple Silicon (M1 and newer), `x64.dmg` for
+  Intel. The first time, right-click the app and choose **Open**.
+- **Linux:** `.deb` (Ubuntu, Debian, Mint), `.rpm` (Fedora, openSUSE) or the
+  portable `.AppImage`. For the AppImage, use **Settings → Reminders →
+  Desktop shortcut → Create** to add AffKeep to the app menu and the desktop.
+
+
 ## Getting started
 
 1. **Create your vault.** On first launch choose a master password (at least
@@ -8,7 +26,7 @@
    (Settings → Backup).
 2. **Add a partner network.** Click **+ Add network** and fill in what you
    know. Only the name is required.
-3. **Check the Today screen** whenever you open the app, or just wait for the
+3. **Check the Money in transit screen** whenever you open the app, or just wait for the
    daily reminder.
 
 ## Importing from a spreadsheet
@@ -19,8 +37,8 @@ typing them in:
 1. Save the sheet as CSV. Google Sheets: **File → Download → Comma-separated
    values**. Excel: **File → Save As → CSV UTF-8**. Commas and semicolons both
    work.
-2. In AffKeep: **Networks → Import from CSV** (also in Settings and on the
-   empty Today screen) → **Choose CSV file**.
+2. In AffKeep: **Networks → Import from CSV** (also on the main screen while
+   you have no networks) → **Choose CSV file**.
 3. Check **Match columns**. AffKeep guesses each column from its header
    (English and Russian names such as `Name`, `Login`, `Threshold`,
    `Партнёрка`, `Минималка`). Fix any column with the dropdown or set it to
@@ -44,7 +62,7 @@ the given days (1st of the month if empty) and start reminders from today.
 
 | Field | What it is for |
 | --- | --- |
-| Login page URL | Opens the network's login page in your browser. |
+| Login page URL | `https://` is already filled in: paste or type the rest. If you type an address without `https://`, AffKeep adds it. Opens the network's login page in your browser. |
 | Login, Password | Stored encrypted. Copy buttons; copied passwords are wiped from the clipboard after 30 seconds. Use **Generate** for a strong password. |
 | My affiliate links | Your own links with a label and a note (where you use them) and a **Copy** button. |
 | Payout must be requested manually | On for networks that keep money on your balance until you ask for it. Off for networks that pay automatically. |
@@ -58,7 +76,7 @@ the given days (1st of the month if empty) and start reminders from today.
 ## Payout statuses
 
 Every payout day of every network gets one status. Colours are the same
-everywhere: the Today screen, the calendar and the network card.
+everywhere: the main screen, the calendar and the network card.
 
 | Status | Colour | Meaning | What to do |
 | --- | --- | --- | --- |
@@ -119,12 +137,38 @@ is in the system tray and the vault is locked; for that only dates and counts
 are stored unencrypted, never network names, links or amounts. You can turn
 this off in Settings.
 
+## Where your data is stored
+
+Everything you enter (networks, logins, passwords, links, payouts) is kept in
+one encrypted file, `vault.akv`, created when you set your master password.
+Next to it is `vault.akv.bak`, the previous version, kept automatically.
+
+| System | Default folder |
+| --- | --- |
+| Windows | `C:\Users\<you>\AppData\Roaming\org.onlinemm.affkeep` |
+| macOS | `~/Library/Application Support/org.onlinemm.affkeep` |
+| Linux | `~/.local/share/org.onlinemm.affkeep` |
+
+**Settings → Vault file → Show in folder** opens that folder with the file
+selected. **Move the vault** puts the file in a folder you choose (for
+example an external or encrypted disk) and AffKeep opens it from there from
+then on; **Move back to default** returns it. If the chosen folder is not
+available when AffKeep starts (the disk is unplugged), the lock screen says
+so and offers to try again.
+
+Do not open the same vault file on two computers at the same time: the last
+one to save wins. Settings and reminder dates are stored separately, in the
+default folder, and are not secret.
+
+Uninstalling AffKeep keeps your vault, unless you tick **Delete the
+application data** in the Windows uninstaller. Make a backup first anyway.
+
 ## Security tips
 
 - The vault locks after 5 minutes of inactivity and when you close the window
   to the tray. Change this in Settings.
-- Make an encrypted backup (Settings → Backup) and keep it on another disk or
-  in the cloud. Restoring needs the master password of the backup.
+- Make an encrypted backup (Settings → Backup → Export) and keep it on
+  another disk or in the cloud. Restoring needs the master password of the backup.
 - Offline mode disables all network requests (update checks and the
   Recommended tools refresh).
 

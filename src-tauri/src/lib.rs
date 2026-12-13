@@ -1,6 +1,7 @@
 mod crypto;
 mod reminders;
 mod settings;
+mod shortcut;
 mod vault;
 
 use reminders::{ReminderCache, ReminderEntry};
@@ -17,7 +18,10 @@ use tauri_plugin_notification::NotificationExt;
 use vault::Session;
 
 struct AppState {
+    /// App data folder: settings.json, reminders.json.
     dir: PathBuf,
+    /// Folder that holds vault.akv (app data folder unless the user moved it).
+    vault_dir: Mutex<PathBuf>,
     session: Mutex<Option<Session>>,
     settings: Mutex<Settings>,
     reminders: Mutex<ReminderCache>,
@@ -36,6 +40,20 @@ fn err<E: std::fmt::Display>(e: E) -> String {
 struct VaultStatus {
     exists: bool,
     unlocked: bool,
+    /// Full path of vault.akv.
+    path: String,
+    /// The vault was moved to a custom folder that is not available now
+    /// (unplugged drive, cloud folder not synced).
+    missing_dir: bool,
+}
+
+impl AppState {
+    fn vdir(&self) -> PathBuf {
+        self.vault_dir.lock().unwrap().clone()
+    }
+    fn custom_vault_dir(&self) -> bool {
+        self.settings.lock().unwrap().vault_dir.is_some()
+    }
 }
 
 #[derive(Serialize)]
@@ -43,6 +61,8 @@ struct VaultStatus {
 struct AppInfo {
     version: String,
     data_dir: String,
+    /// Linux: the app can create a desktop shortcut itself.
+    shortcut_available: bool,
 }
 
 fn lock_session(app: &AppHandle) {
@@ -66,20 +86,27 @@ fn app_info(app: AppHandle, state: State<'_, AppState>) -> AppInfo {
     AppInfo {
         version: app.package_info().version.to_string(),
         data_dir: state.dir.display().to_string(),
+        shortcut_available: shortcut::available(),
     }
 }
 
 #[tauri::command]
 fn vault_status(state: State<'_, AppState>) -> VaultStatus {
+    let dir = state.vdir();
     VaultStatus {
-        exists: vault::exists(&state.dir),
+        exists: vault::exists(&dir),
         unlocked: state.session.lock().unwrap().is_some(),
+        path: vault::vault_path(&dir).display().to_string(),
+        missing_dir: state.custom_vault_dir() && !dir.is_dir(),
     }
 }
 
 #[tauri::command]
 async fn vault_create(state: State<'_, AppState>, password: String) -> CmdResult<String> {
-    let dir = state.dir.clone();
+    let dir = state.vdir();
+    if state.custom_vault_dir() && !dir.is_dir() {
+        return Err(format!("Vault folder not found: {}", dir.display()));
+    }
     let session = tauri::async_runtime::spawn_blocking(move || vault::create(&dir, &password))
         .await
         .map_err(err)?
@@ -90,7 +117,7 @@ async fn vault_create(state: State<'_, AppState>, password: String) -> CmdResult
 
 #[tauri::command]
 async fn vault_unlock(state: State<'_, AppState>, password: String) -> CmdResult<String> {
-    let dir = state.dir.clone();
+    let dir = state.vdir();
     let result = tauri::async_runtime::spawn_blocking(move || {
         let r = vault::unlock(&dir, &password);
         if r.is_err() {
@@ -111,7 +138,7 @@ async fn vault_unlock(state: State<'_, AppState>, password: String) -> CmdResult
 fn vault_save(state: State<'_, AppState>, data: String) -> CmdResult<()> {
     let guard = state.session.lock().unwrap();
     let session = guard.as_ref().ok_or_else(|| err(vault::VaultError::Locked))?;
-    vault::save(&state.dir, session, &data).map_err(err)
+    vault::save(&state.vdir(), session, &data).map_err(err)
 }
 
 #[tauri::command]
@@ -128,7 +155,7 @@ async fn vault_change_password(
     if state.session.lock().unwrap().is_none() {
         return Err(err(vault::VaultError::Locked));
     }
-    let dir = state.dir.clone();
+    let dir = state.vdir();
     let session = tauri::async_runtime::spawn_blocking(move || {
         vault::change_password(&dir, &old_password, &new_password)
     })
@@ -145,7 +172,7 @@ fn vault_export(state: State<'_, AppState>, path: String) -> CmdResult<()> {
     if state.session.lock().unwrap().is_none() {
         return Err(err(vault::VaultError::Locked));
     }
-    std::fs::copy(vault::vault_path(&state.dir), PathBuf::from(path))
+    std::fs::copy(vault::vault_path(&state.vdir()), PathBuf::from(path))
         .map(|_| ())
         .map_err(err)
 }
@@ -158,7 +185,7 @@ async fn vault_import(
     path: String,
     password: String,
 ) -> CmdResult<String> {
-    let dir = state.dir.clone();
+    let dir = state.vdir();
     let (session, text) = tauri::async_runtime::spawn_blocking(move || {
         let src = PathBuf::from(path);
         let (session, text) = vault::unlock_file(&src, &password)?;
@@ -171,6 +198,72 @@ async fn vault_import(
     .map_err(err)?;
     *state.session.lock().unwrap() = Some(session);
     Ok(text.to_string())
+}
+
+/// Opens the system file manager with vault.akv selected.
+#[tauri::command]
+fn vault_reveal(state: State<'_, AppState>) -> CmdResult<()> {
+    let dir = state.vdir();
+    let file = vault::vault_path(&dir);
+    if file.exists() {
+        tauri_plugin_opener::reveal_item_in_dir(file).map_err(err)
+    } else {
+        tauri_plugin_opener::open_path(dir.display().to_string(), None::<&str>).map_err(err)
+    }
+}
+
+fn set_vault_dir(state: &AppState, new_dir: PathBuf, custom: bool) -> CmdResult<()> {
+    let mut s = state.settings.lock().unwrap().clone();
+    s.vault_dir = if custom { Some(new_dir.display().to_string()) } else { None };
+    s.save(&state.dir).map_err(err)?;
+    *state.settings.lock().unwrap() = s;
+    *state.vault_dir.lock().unwrap() = new_dir;
+    Ok(())
+}
+
+/// Moves the vault into `dir` (a folder the user picked), or back to the
+/// app data folder when `dir` is None. Requires an unlocked vault.
+#[tauri::command]
+fn vault_move(state: State<'_, AppState>, dir: Option<String>) -> CmdResult<String> {
+    if state.session.lock().unwrap().is_none() {
+        return Err(err(vault::VaultError::Locked));
+    }
+    let (target, custom) = match dir {
+        Some(d) => {
+            let p = PathBuf::from(d);
+            if !p.is_absolute() || !p.is_dir() {
+                return Err("Pick an existing folder".into());
+            }
+            (p, true)
+        }
+        None => (state.dir.clone(), false),
+    };
+    let from = state.vdir();
+    if from != target {
+        vault::move_to(&from, &target).map_err(|e| match e {
+            vault::VaultError::Exists => "This folder already has an AffKeep vault (vault.akv). Pick another folder.".to_string(),
+            other => err(other),
+        })?;
+    }
+    set_vault_dir(&state, target.clone(), custom)?;
+    Ok(vault::vault_path(&target).display().to_string())
+}
+
+/// Forgets a custom vault folder that is no longer available and goes back
+/// to the app data folder. Nothing is moved or deleted.
+#[tauri::command]
+fn vault_use_default(state: State<'_, AppState>) -> CmdResult<()> {
+    if state.session.lock().unwrap().is_some() {
+        return Err("Lock the vault first".into());
+    }
+    let d = state.dir.clone();
+    set_vault_dir(&state, d, false)
+}
+
+/// Linux: adds AffKeep to the app menu and the desktop. Returns the desktop file path.
+#[tauri::command]
+fn create_desktop_shortcut() -> CmdResult<String> {
+    shortcut::create()
 }
 
 /// Reads a CSV file the user picked for import (max 5 MB, text only).
@@ -206,7 +299,9 @@ fn settings_get(state: State<'_, AppState>) -> Settings {
 
 #[tauri::command]
 fn settings_set(app: AppHandle, state: State<'_, AppState>, settings: Settings) -> CmdResult<Settings> {
-    let s = settings.sanitized();
+    let mut s = settings.sanitized();
+    // The vault location only changes through vault_move / vault_use_default.
+    s.vault_dir = state.settings.lock().unwrap().vault_dir.clone();
     s.save(&state.dir).map_err(err)?;
     if s.background_reminders {
         let _ = state.reminders.lock().unwrap().save(&state.dir);
@@ -277,12 +372,14 @@ fn reminder_tick(app: &AppHandle) {
     }
     let mut cache = state.reminders.lock().unwrap();
     if let Some(n) = cache.should_notify(settings.notify_hour) {
-        let ru = settings.language.as_deref() == Some("ru")
-            || (settings.language.is_none() && state.lang.lock().unwrap().as_str() == "ru");
-        let body = if ru {
-            format!("Выплат, требующих внимания: {n}. Откройте AffKeep, чтобы посмотреть.")
-        } else {
-            format!("{n} payout(s) need your attention. Open AffKeep to see them.")
+        let lang = settings
+            .language
+            .clone()
+            .unwrap_or_else(|| state.lang.lock().unwrap().clone());
+        let body = match lang.as_str() {
+            "ru" => format!("Выплат, требующих внимания: {n}. Откройте AffKeep, чтобы посмотреть."),
+            "es" => format!("{n} pago(s) requieren tu atención. Abre AffKeep para verlos."),
+            _ => format!("{n} payout(s) need your attention. Open AffKeep to see them."),
         };
         let _ = app
             .notification()
@@ -371,6 +468,11 @@ pub fn run() {
             let dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&dir)?;
             let settings = Settings::load(&dir);
+            let vault_dir = settings
+                .vault_dir
+                .as_ref()
+                .map(PathBuf::from)
+                .unwrap_or_else(|| dir.clone());
             let reminders = if settings.background_reminders {
                 ReminderCache::load(&dir)
             } else {
@@ -378,6 +480,7 @@ pub fn run() {
             };
             app.manage(AppState {
                 dir,
+                vault_dir: Mutex::new(vault_dir),
                 session: Mutex::new(None),
                 settings: Mutex::new(settings),
                 reminders: Mutex::new(reminders),
@@ -414,6 +517,10 @@ pub fn run() {
             vault_change_password,
             vault_export,
             vault_import,
+            vault_reveal,
+            vault_move,
+            vault_use_default,
+            create_desktop_shortcut,
             read_import_file,
             save_csv_file,
             settings_get,

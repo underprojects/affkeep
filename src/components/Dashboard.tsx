@@ -1,16 +1,16 @@
 import { useMemo } from "react";
 import { formatMoney, useI18n } from "../lib/i18n";
+import { LOCALES } from "../lib/i18n";
 import { dashboard, receivedTotals, todayISO } from "../lib/schedule";
 import { useStore } from "../lib/store";
 import type { Occurrence } from "../lib/types";
 import { OccurrenceRow } from "./OccurrenceRow";
-import { Recommended } from "./Recommended";
 import { PageHead } from "./PageHead";
-import type { RecommendedData } from "../lib/links";
+import { EmptyNetworks } from "./EmptyState";
 
 const key = (o: Occurrence) => `${o.network.id}|${o.date}|${o.payout?.id ?? ""}`;
 
-export function Dashboard(props: { recommended: RecommendedData }) {
+export function Dashboard() {
   const { t, lang } = useI18n();
   const store = useStore();
   const today = todayISO();
@@ -19,25 +19,14 @@ export function Dashboard(props: { recommended: RecommendedData }) {
   const active = store.data.networks.filter((n) => !n.archived);
   const overdue = d.requested.filter((o) => o.state === "overdue").length;
 
-  const subtitle = new Date().toLocaleDateString(lang === "ru" ? "ru-RU" : "en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const subtitle = new Date().toLocaleDateString(LOCALES[lang], { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const head = <PageHead title={t("navDashboard")} subtitle={subtitle} />;
 
   if (active.length === 0) {
     return (
       <div className="page">
         {head}
-        <div className="empty-hero">
-          <p>{t("noNetworks")}</p>
-          <div className="row center">
-            <button className="btn primary" onClick={() => store.editNetwork(null)}>
-              + {t("addNetwork")}
-            </button>
-            <button className="btn" onClick={store.openImport}>
-              ⬆ {t("importNav")}
-            </button>
-          </div>
-        </div>
-        {store.settings.showRecommended && <Recommended data={props.recommended} />}
+        <EmptyNetworks />
       </div>
     );
   }
@@ -99,7 +88,6 @@ export function Dashboard(props: { recommended: RecommendedData }) {
         {d.upcoming.length === 0 ? <p className="muted">{t("upcomingEmpty")}</p> : d.upcoming.map((o) => <OccurrenceRow key={key(o)} o={o} />)}
       </section>
 
-      {store.settings.showRecommended && <Recommended data={props.recommended} />}
     </div>
   );
 }

@@ -4,10 +4,15 @@ import type { Settings, VaultData } from "./types";
 export interface VaultStatus {
   exists: boolean;
   unlocked: boolean;
+  /** Full path of the vault file. */
+  path: string;
+  /** The vault was moved to a folder that is not available right now. */
+  missingDir: boolean;
 }
 
 export const api = {
-  appInfo: () => invoke<{ version: string; dataDir: string }>("app_info"),
+  appInfo: () => invoke<{ version: string; dataDir: string; shortcutAvailable: boolean }>("app_info"),
+  createDesktopShortcut: () => invoke<string>("create_desktop_shortcut"),
   status: () => invoke<VaultStatus>("vault_status"),
   create: (password: string) => invoke<string>("vault_create", { password }),
   unlock: (password: string) => invoke<string>("vault_unlock", { password }),
@@ -17,6 +22,10 @@ export const api = {
     invoke<void>("vault_change_password", { oldPassword, newPassword }),
   exportBackup: (path: string) => invoke<void>("vault_export", { path }),
   importBackup: (path: string, password: string) => invoke<string>("vault_import", { path, password }),
+  revealVault: () => invoke<void>("vault_reveal"),
+  /** Moves the vault into `dir`, or back to the default folder with null. Returns the new file path. */
+  moveVault: (dir: string | null) => invoke<string>("vault_move", { dir }),
+  useDefaultVaultDir: () => invoke<void>("vault_use_default"),
   readImportFile: (path: string) => invoke<string>("read_import_file", { path }),
   saveCsvFile: (path: string, content: string) => invoke<void>("save_csv_file", { path, content }),
   getSettings: () => invoke<Settings>("settings_get"),
@@ -60,6 +69,30 @@ const NETWORK_DEFAULTS = {
 
 export function uid(): string {
   return crypto.randomUUID();
+}
+
+/**
+ * Normalize what the user typed into a web address.
+ * - "" or a bare "https://" means "no address" and returns "".
+ * - No scheme: "https://" is added ("example.com/login" -> "https://example.com/login").
+ * - Anything that still is not an http(s) URL with a real host returns null.
+ */
+export function normalizeUrl(input: string): string | null {
+  let s = input.trim();
+  if (s === "" || /^https?:\/\/?$/i.test(s)) return "";
+  if (/^\/\//.test(s)) s = "https:" + s;
+  else if (!/^[a-z][a-z0-9+.-]*:/i.test(s) || /^[^/:]+\.[^/:]+:\d/.test(s) || /^localhost:\d/i.test(s)) s = "https://" + s;
+  try {
+    const u = new URL(s);
+    if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+    const h = u.hostname;
+    if (!h || /\s/.test(input.trim())) return null;
+    if (h !== "localhost" && !h.includes(".") && !h.startsWith("[")) return null;
+    if (h.startsWith(".") || h.endsWith(".")) return null;
+    return s;
+  } catch {
+    return null;
+  }
 }
 
 export function isHttpUrl(s: string): boolean {

@@ -7,6 +7,7 @@ import type { Network } from "../lib/types";
 import { CopyButton, openExternal } from "./ui";
 import { OccurrenceRow } from "./OccurrenceRow";
 import { IconPlus, IconUpload } from "./icons";
+import { EmptyNetworks } from "./EmptyState";
 
 export function Networks(props: { selectedId: string | null; onSelect: (id: string | null) => void }) {
   const { t } = useI18n();
@@ -40,7 +41,7 @@ export function Networks(props: { selectedId: string | null; onSelect: (id: stri
           <input type="checkbox" checked={archived} onChange={(e) => setArchived(e.target.checked)} /> {t("showArchived")}
         </label>
       </aside>
-      <div className="detail">{selected ? <NetworkDetail n={selected} /> : <p className="muted">{t("noNetworks")}</p>}</div>
+      <div className="detail">{selected ? <NetworkDetail n={selected} /> : <EmptyNetworks />}</div>
     </div>
   );
 }
