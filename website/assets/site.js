@@ -152,4 +152,15 @@
 
   var y = document.querySelector("[data-year]");
   if (y) y.textContent = String(new Date().getFullYear());
+
+  // ---- language menu: close on outside click or Escape ----
+  var langs = document.querySelector("details.langs");
+  if (langs) {
+    document.addEventListener("click", function (e) {
+      if (langs.open && !langs.contains(e.target)) langs.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && langs.open) { langs.open = false; langs.querySelector("summary").focus(); }
+    });
+  }
 })();

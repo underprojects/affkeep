@@ -43,14 +43,23 @@ def alternates(page):
     return "\n".join(lines)
 
 
+GLOBE = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" '
+         'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/>'
+         '<path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>')
+
+
 def switcher(cur, page, label):
+    """Globe button with a dropdown. <details> works without JavaScript;
+    site.js only closes it on an outside click or Escape."""
     target = "index.html" if page == "404.html" else page
-    links = []
+    items = []
     for l in LANGS:
         href = page_url(l, target).replace(BASE, "")
         cur_attr = ' aria-current="true"' if l == cur else ""
-        links.append(f'<a href="{href}" hreflang="{l}" lang="{l}" title="{NAME[l]}"{cur_attr}>{LABEL[l]}</a>')
-    return f'<nav class="langs" aria-label="{label}">' + "".join(links) + "</nav>"
+        items.append(f'<li><a href="{href}" hreflang="{l}" lang="{l}"{cur_attr}>{NAME[l]}</a></li>')
+    return (f'<details class="langs"><summary aria-label="{label}: {NAME[cur]}" title="{label}">'
+            f'{GLOBE}<span>{LABEL[cur]}</span></summary>'
+            f'<ul>{"".join(items)}</ul></details>')
 
 
 def set_block(html, name, content):
@@ -70,10 +79,12 @@ def head_block(lang, page):
 
 def translate(html, mod, missing):
     T, UI = mod.T, getattr(mod, "UI", {})
+    done = set()  # text already translated by SUBST: leave it alone
     for en, tr in getattr(mod, "SUBST", {}).items():
         if en not in html:
             continue
         html = html.replace(en, tr)
+        done.update(norm(t) for t in re.findall(r">([^<]+)<", ">" + tr + "<"))
     protected = [m.span() for m in PROTECT_RE.finditer(html)]
 
     def inside(pos):
@@ -84,6 +95,8 @@ def translate(html, mod, missing):
         if inside(m.start(2)) or not needs(text):
             return m.group(0)
         key = norm(text)
+        if key in done:
+            return m.group(0)
         val = UI.get(key) if "data-ui" in tag else None
         if val is None:
             val = T.get(key)

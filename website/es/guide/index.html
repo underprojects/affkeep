@@ -49,7 +49,7 @@
     </nav>
     <div class="top-cta">
       <!-- i18n:langs -->
-<nav class="langs" aria-label="Idioma"><a href="/guide/" hreflang="en" lang="en" title="English">EN</a><a href="/es/guide/" hreflang="es" lang="es" title="Español" aria-current="true">ES</a><a href="/ru/guide/" hreflang="ru" lang="ru" title="Русский">RU</a></nav>
+<details class="langs"><summary aria-label="Idioma: Español" title="Idioma"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span>ES</span></summary><ul><li><a href="/guide/" hreflang="en" lang="en">English</a></li><li><a href="/es/guide/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/ru/guide/" hreflang="ru" lang="ru">Русский</a></li></ul></details>
 <!-- /i18n:langs -->
       <a class="btn sm ghost" href="https://github.com/underprojects/affkeep" rel="noopener">GitHub</a>
       <a class="btn sm pri" href="/es/#download">Descargar</a>
@@ -97,7 +97,7 @@
       <ol>
         <li>Guarda la hoja como CSV. Google Sheets: <strong>Archivo → Descargar → Valores separados por comas</strong>. Excel: <strong>Archivo → Guardar como → CSV UTF-8</strong>. Valen tanto comas como punto y coma.</li>
         <li>En AffKeep: <strong>Redes → Importar desde CSV</strong> (también en Ajustes y en la pantalla Hoy vacía) → <strong>Elegir archivo CSV</strong>.</li>
-        <li>Revisa <strong>Emparejar columnas</strong>. AffKeep adivina cada columna por su encabezado (nombres en inglés y ruso como <code>Name</code>, <code>Usuario</code>, <code>Pago mínimo</code>, <code>Партнёрка</code>, <code>Минималка</code>). Corrige cualquier columna con el desplegable o márcala como <em>ignorar</em>. Solo el nombre de la red es obligatorio.</li>
+        <li>Revisa <strong>Asignar columnas</strong>. AffKeep adivina cada columna por su encabezado (nombres en inglés y ruso como <code>Name</code>, <code>Usuario</code>, <code>Pago mínimo</code>, <code>Партнёрка</code>, <code>Минималка</code>). Corrige cualquier columna con el desplegable o márcala como <em>ignorar</em>. Solo el nombre de la red es obligatorio.</li>
         <li>Elige qué hacer con las redes que ya existen (mismo nombre): <strong>omitirlas</strong> o <strong>rellenar sus campos vacíos y añadir enlaces nuevos</strong> (los valores existentes nunca se sobrescriben).</li>
         <li>Revisa el resumen (nuevas, actualizar, omitir, errores). Las filas con errores aparecen con su número de línea y no se importan. Haz clic en <strong>Importar</strong>.</li>
         <li><strong>Borra el archivo CSV</strong> después y vacía la papelera: no está cifrado y puede contener contraseñas.</li>
@@ -140,7 +140,7 @@
       <p>En el historial y el calendario aparecen dos estados grises más:</p>
       <ul>
         <li><strong>Omitido:</strong> pulsaste <strong>Omitir</strong> en un día de pago (por ejemplo, decidiste dejar crecer el saldo).</li>
-        <li><strong>Perdido:</strong> un día de pago anterior en el que no hiciste nada. Cuando pasan varios días de pago sin acción, solo el último aparece como Listo para solicitar, porque el saldo se acumula y una sola solicitud lo cubre.</li>
+        <li><strong>Pasado por alto:</strong> un día de pago anterior en el que no hiciste nada. Cuando pasan varios días de pago sin acción, solo el último aparece como Listo para solicitar, porque el saldo se acumula y una sola solicitud lo cubre.</li>
       </ul>
       <h3>Cómo funciona la lógica</h3>
 <pre><code>día de pago en el futuro ............................ Próximo
