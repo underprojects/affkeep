@@ -1,6 +1,6 @@
 # AffKeep user guide
 
-Also available in: [Español](USER_GUIDE.es.md)
+Also available in: [Русский](USER_GUIDE.ru.md) · [Español](USER_GUIDE.es.md)
 
 ## Installing
 

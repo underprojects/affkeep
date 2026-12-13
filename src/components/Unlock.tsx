@@ -4,7 +4,6 @@ import { api, type VaultStatus } from "../lib/api";
 import { useI18n } from "../lib/i18n";
 import { estimateBits } from "../lib/password";
 import { StrengthMeter } from "./PasswordGenerator";
-import { Field } from "./ui";
 import { IconLock, Logo } from "./icons";
 
 export function Unlock(props: { status: VaultStatus; onRefresh: () => void; onUnlocked: (vaultJson: string) => void }) {
@@ -82,14 +81,30 @@ export function Unlock(props: { status: VaultStatus; onRefresh: () => void; onUn
         <div className="unlock-icon">{creating ? <Logo size={44} /> : <IconLock size={40} />}</div>
         <h1>{creating ? t("createTitle") : t("lockedTitle")}</h1>
         <p className="muted">{creating ? t("createHint") : t("lockedHint")}</p>
-        <Field label={t("masterPassword")}>
-          <input type="password" autoFocus value={pw} onChange={(e) => setPw(e.target.value)} disabled={busy} />
+        {/* The heading and hint already say what to enter: no visible label, only placeholder + aria-label. */}
+        <div className="field">
+          <input
+            type="password"
+            autoFocus
+            placeholder={t("masterPassword")}
+            aria-label={t("masterPassword")}
+            value={pw}
+            onChange={(e) => setPw(e.target.value)}
+            disabled={busy}
+          />
           {creating && pw && <StrengthMeter bits={estimateBits(pw)} />}
-        </Field>
+        </div>
         {creating && (
-          <Field label={t("repeatPassword")}>
-            <input type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} disabled={busy} />
-          </Field>
+          <div className="field">
+            <input
+              type="password"
+              placeholder={t("repeatPassword")}
+              aria-label={t("repeatPassword")}
+              value={pw2}
+              onChange={(e) => setPw2(e.target.value)}
+              disabled={busy}
+            />
+          </div>
         )}
         {error && <div className="error">{error}</div>}
         <button className="btn primary block" disabled={busy || !pw}>
