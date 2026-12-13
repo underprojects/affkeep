@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AffKeep: free payout calendar and password vault for affiliate marketers</title>
+<meta name="description" content="AffKeep is a free, open-source desktop app for affiliate marketers. Keep partner networks, logins, your affiliate links and payout dates in one encrypted vault on your own computer, with reminders when it is time to request a payout. Windows, macOS, Linux.">
+<link rel="canonical" href="https://affkeep.com/">
+<meta name="theme-color" content="#0f1113">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AffKeep">
+<meta property="og:url" content="https://affkeep.com/">
+<meta property="og:title" content="AffKeep: never forget to request a payout again">
+<meta property="og:description" content="Free, open-source desktop vault for affiliate marketers: partner networks, logins, affiliate links and a payout calendar with reminders. Encrypted on your computer.">
+<meta property="og:image" content="https://affkeep.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AffKeep app showing payouts ready to request, requested and received">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AffKeep: never forget to request a payout again">
+<meta name="twitter:description" content="Free, open-source desktop vault for affiliate marketers. Partner networks, logins, affiliate links and a payout calendar, encrypted on your computer.">
+<meta name="twitter:image" content="https://affkeep.com/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AffKeep",
+  "url": "https://affkeep.com/",
+  "description": "Free, open-source desktop app for affiliate marketers: partner networks, logins, affiliate links and a payout calendar with reminders, stored in an encrypted vault on your computer.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "downloadUrl": "https://github.com/underprojects/affkeep/releases/latest",
+  "codeRepository": "https://github.com/underprojects/affkeep"
+}
+</script>
+<!-- Analytics: turn on Cloudflare Web Analytics in the Pages project (no code, no cookies).
+     For another tool, paste its snippet here and update /privacy/. -->
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="AffKeep home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#10b981"/><circle cx="16" cy="16.5" r="6.2" fill="none" stroke="#03140d" stroke-width="2"/><path d="M16 19.6v-6.2m-2.6 2.6 2.6-2.6 2.6 2.6" fill="none" stroke="#03140d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      AffKeep
+    </a>
+    <nav class="menu" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#security">Security</a>
+      <a href="#how">How it works</a>
+      <a href="/guide/">Guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-cta">
+      <a class="btn sm ghost" href="https://github.com/underprojects/affkeep" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub
+      </a>
+      <a class="btn sm pri" href="#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">
+        <span class="tag"><span class="d"></span>Free forever</span>
+        <span class="tag">Open source</span>
+        <span class="tag">Windows · macOS · Linux</span>
+      </div>
+      <h1>Never forget to <em>request a payout</em> again.</h1>
+      <p class="lead">AffKeep is a free desktop vault for affiliate marketers. Keep every partner network, login, affiliate link and payout date in one place, encrypted on your own computer, with a reminder when it is time to withdraw.</p>
+      <div class="cta">
+        <a class="btn pri lg" href="#download" data-dl-primary>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          <span data-dl-label>Download for free</span>
+        </a>
+        <a class="btn lg" href="#screens">See the app</a>
+      </div>
+      <ul class="promise">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No account</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No cloud, no tracking</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Works offline</li>
+      </ul>
+    </div>
+
+    <!-- Illustration of the Today screen (HTML, not a photo) -->
+    <div class="win" role="img" aria-label="AffKeep Today screen: two payouts ready to request, one requested, one overdue">
+      <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>AffKeep</span></div>
+      <div class="win-body" aria-hidden="true">
+        <div class="w-side">
+          <div class="w-logo"><svg viewBox="0 0 32 32"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#10b981"/><circle cx="16" cy="16.5" r="6.2" fill="none" stroke="#03140d" stroke-width="2"/><path d="M16 19.6v-6.2m-2.6 2.6 2.6-2.6 2.6 2.6" fill="none" stroke="#03140d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>AffKeep</div>
+          <div class="w-nav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7zm0 0 2.5-3h11"/></svg>Today</div>
+          <div class="w-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Networks</div>
+          <div class="w-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendar</div>
+          <div class="w-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3m-6 0 2 2"/></svg>Password generator</div>
+        </div>
+        <div class="w-main">
+          <div class="w-head"><b>Today</b><span class="sp"></span><span class="w-btn w-hide-sm">Search…</span><span class="w-btn pri">+ Add network</span></div>
+          <div class="w-kpis">
+            <div class="w-card w-kpi s-amber"><small><span class="dot"></span>Ready to request</small><strong>$1,240</strong></div>
+            <div class="w-card w-kpi s-blue"><small><span class="dot"></span>Requested, waiting</small><strong>$860</strong></div>
+            <div class="w-card w-kpi s-green"><small><span class="dot"></span>Received this month</small><strong style="color: var(--green)">$3,415</strong></div>
+          </div>
+          <div class="w-card">
+            <div class="w-row s-amber"><span class="w-av" style="background:#7c5cff">CA</span><div class="nm"><b>CPA Alpha</b> <span class="pill"><span class="dot"></span>Ready to request</span><div>Balance $780 · threshold $50 · USDT TRC20</div></div><span class="w-amt">$780</span><span class="w-btn pri w-hide-sm">Mark as requested</span></div>
+            <div class="w-row s-amber"><span class="w-av" style="background:#0ea5e9">LN</span><div class="nm"><b>Lead Nation</b> <span class="pill"><span class="dot"></span>Ready to request</span><div>Payout day today · Wire</div></div><span class="w-amt">$460</span><span class="w-btn pri w-hide-sm">Mark as requested</span></div>
+            <div class="w-row s-red"><span class="w-av" style="background:#e11d48">OB</span><div class="nm"><b>Offer Bay</b> <span class="pill"><span class="dot"></span>Overdue</span><div>Requested Nov 25 · expected by Dec 9</div></div><span class="w-amt">$310</span><span class="w-btn w-hide-sm">Mark as received</span></div>
+            <div class="w-row s-blue"><span class="w-av" style="background:#f59e0b">GN</span><div class="nm"><b>Gamma Net</b> <span class="pill"><span class="dot"></span>Requested</span><div>Expected by Dec 18</div></div><span class="w-amt">$550</span><span class="w-btn w-hide-sm">Mark as received</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Problem -->
+<section class="blk" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Why AffKeep</span>
+      <h2 id="why-h">Ten networks. Ten sets of payout rules. One spreadsheet that is always out of date.</h2>
+      <p>Many affiliate networks keep your earnings on their balance until you ask for them. Each one has its own hold period, minimum threshold and payout days. Miss a request window and your money waits another two weeks or another month.</p>
+    </div>
+    <div class="pain">
+      <div class="card"><strong>Where</strong><p>was I supposed to request money this week, and did I already do it?</p></div>
+      <div class="card"><strong>Which</strong><p>login, password and affiliate link belongs to which network and offer?</p></div>
+      <div class="card"><strong>When</strong><p>should this payout have arrived, and is it late enough to message my manager?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="blk" id="features" aria-labelledby="feat-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Features</span>
+      <h2 id="feat-h">Everything about your partner networks, in one calm place</h2>
+      <p>Built for affiliate marketers who work with many CPA and affiliate networks at once.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Partner network cards</h3><p>Login page, login and password, hold period, payout threshold, currency and payout methods for every network.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><h3>Your affiliate links, one click away</h3><p>Any number of links per network with a label and a note. Copy the right one in a click, or find it with search.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Payout calendar</h3><p>Monthly on chosen days (like the 1st and 15th), weekly or every N days. See every payout of the month at a glance.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h3>Reminders</h3><p>A desktop notification once a day when a payout is ready to request or overdue, even while the app sits in the tray.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7zm0 0 2.5-3h11"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></div><h3>Money in transit</h3><p>The Today screen shows what to request, what you are waiting for (overdue first) and what you received this month.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Import from your spreadsheet</h3><p>Bring your Google Sheets or Excel list over as CSV. Columns are matched automatically, with a preview first.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3m-6 0 2 2"/></svg></div><h3>Password generator</h3><p>Strong passwords up to 64 characters, with the character sets you choose and a strength meter.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Backups and updates</h3><p>Encrypted backup and restore in two clicks. Updates arrive with a short "What's new", automatically or when you choose.</p></div>
+    </div>
+    <div class="legend" aria-label="Payout statuses">
+      <span class="pill s-gray"><span class="dot"></span>Accruing</span>
+      <span class="pill s-amber"><span class="dot"></span>Ready to request</span>
+      <span class="pill s-blue"><span class="dot"></span>Requested</span>
+      <span class="pill s-green"><span class="dot"></span>Received</span>
+      <span class="pill s-red"><span class="dot"></span>Overdue</span>
+    </div>
+    <p class="mute" style="margin-top: 14px; font-size: 15px;">Every payout gets one clear status, driven by your balance, the network's threshold and its payout period. <a href="/guide/#statuses">How statuses work</a></p>
+  </div>
+</section>
+
+<!-- Screens -->
+<section class="blk" id="screens" aria-labelledby="scr-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Inside the app</span>
+      <h2 id="scr-h">A quick look around</h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="App screens">
+      <button class="tab" role="tab" id="t-net" aria-controls="p-net" aria-selected="true">Network card</button>
+      <button class="tab" role="tab" id="t-cal" aria-controls="p-cal" aria-selected="false" tabindex="-1">Calendar</button>
+      <button class="tab" role="tab" id="t-gen" aria-controls="p-gen" aria-selected="false" tabindex="-1">Password generator</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-net" aria-labelledby="t-net">
+      <div class="win" role="img" aria-label="Network card with login, password, affiliate links and payout settings">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>AffKeep · Networks</span></div>
+        <div class="w-main" aria-hidden="true" style="padding: 22px 24px;">
+          <div class="w-head"><span class="w-av" style="background:#7c5cff; width:38px; height:38px; font-size:13px">CA</span><b>CPA Alpha</b><span class="pill s-amber"><span class="dot"></span>Ready to request</span><span class="sp"></span><span class="w-btn">Open login page</span><span class="w-btn w-hide-sm">Edit</span></div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+            <div class="w-card">
+              <b>Access</b>
+              <div class="f-row"><span class="k">Login page</span><span class="v mono">https://cpa-alpha.example/login</span></div>
+              <div class="f-row"><span class="k">Login</span><span class="v">me@mymail.example</span><span class="w-btn">Copy</span></div>
+              <div class="f-row"><span class="k">Password</span><span class="v mono">••••••••••••••</span><span class="w-btn">Copy</span></div>
+              <b style="display:block; margin-top:12px">My affiliate links</b>
+              <div class="f-row"><span class="k">Nutra · FB</span><span class="v mono">https://cpa-alpha.example/?ref=4821&amp;s=fb</span><span class="w-btn">Copy</span></div>
+              <div class="f-row"><span class="k">Dating · TikTok</span><span class="v mono">https://cpa-alpha.example/?ref=4821&amp;s=tt</span><span class="w-btn">Copy</span></div>
+            </div>
+            <div class="w-card">
+              <b>Payouts</b>
+              <div class="f-row"><span class="k">Schedule</span><span class="v">Monthly on the 1st and 15th</span></div>
+              <div class="f-row"><span class="k">Request</span><span class="v">Manually, in the network's dashboard</span></div>
+              <div class="f-row"><span class="k">Hold</span><span class="v">7 days</span></div>
+              <div class="f-row"><span class="k">Threshold</span><span class="v">$50</span></div>
+              <div class="f-row"><span class="k">Current balance</span><span class="v"><b>$780</b> <span class="mute">· updated today</span></span></div>
+              <div class="f-row"><span class="k">Pays within</span><span class="v">14 days after request</span></div>
+              <div class="f-row"><span class="k">Methods</span><span class="v">USDT TRC20, Wire</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cap">Logins and passwords are stored encrypted. A copied password is wiped from the clipboard after 30 seconds.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-cal" aria-labelledby="t-cal" hidden>
+      <div class="win" role="img" aria-label="Monthly payout calendar with a count and a coloured status bar for each day">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>AffKeep · Calendar</span></div>
+        <div class="w-main" aria-hidden="true" style="padding: 22px 24px;">
+          <div class="w-head"><b>December 2026</b><span class="sp"></span><span class="w-btn">‹</span><span class="w-btn">Today</span><span class="w-btn">›</span></div>
+          <div class="cal" data-cal></div>
+        </div>
+      </div>
+      <p class="cap">Each day shows how many payouts it has and a coloured bar by status. Click a day to mark many payouts as requested at once.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-gen" aria-labelledby="t-gen" hidden>
+      <div class="win" role="img" aria-label="Password generator with length and character set options" style="max-width: 640px;">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>AffKeep · Password generator</span></div>
+        <div class="w-main" aria-hidden="true" style="padding: 22px 24px;">
+          <div class="w-head"><b>Password generator</b></div>
+          <div class="gen-out">v7#Qm2!pLx9@Tr4&amp;Wz</div>
+          <div style="display:flex; align-items:center; gap:10px"><span class="mute" style="font-size:12px">Strength</span><div class="meter" style="flex:1"><i></i></div><b style="color:var(--green); font-size:12px">Strong</b></div>
+          <div class="f-row"><span class="k">Length</span><span class="v"><b>20</b> <span class="mute">(8 to 64)</span></span></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px"><span class="chk"><i></i>A–Z</span><span class="chk"><i></i>a–z</span><span class="chk"><i></i>0–9</span><span class="chk"><i></i>!@#$</span><span class="chk"><i></i>Skip look-alikes (l, 1, O, 0)</span></div>
+          <div style="display:flex; gap:8px"><span class="w-btn pri">Copy</span><span class="w-btn">Generate again</span></div>
+        </div>
+      </div>
+      <p class="cap">Generated on your computer with the system's secure random generator. Nothing is sent anywhere.</p>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="blk" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">How it works</span>
+      <h2 id="how-h">Set it up in five minutes</h2>
+    </div>
+    <ol class="steps">
+      <li class="card"><h3>Create your vault</h3><p>Install AffKeep and choose one master password. It encrypts everything on your computer.</p></li>
+      <li class="card"><h3>Add your networks</h3><p>Fill in a card for each partner network, or import your spreadsheet as CSV. <a href="/csv-template.csv" download>CSV template</a></p></li>
+      <li class="card"><h3>Follow the reminders</h3><p>When a payout is ready, request it in the network, click <b>Requested</b>, then <b>Received</b> when the money arrives.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Security -->
+<section class="blk" id="security" aria-labelledby="sec-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Security and privacy</span>
+      <h2 id="sec-h">Your logins stay on your computer. Full stop.</h2>
+      <p>AffKeep has no servers that hold your data, no account and no cloud sync. There is nothing for us to leak, sell or lose.</p>
+    </div>
+    <div class="sec-grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Encrypted, locally</h3><p>Networks, passwords, links and payout history live in one encrypted file on your disk, unlocked only by your master password.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4.2-2.5M12 20h.01M19 13a10 10 0 0 0-2.3-1.7M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5"/></svg></div><h3>Offline mode</h3><p>The app only goes online to check for updates and refresh the tools list. One switch turns both off.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div><h3>Open source</h3><p>Every line of code is public on GitHub, so anyone can check what the app does with your data.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Auto-lock</h3><p>The vault locks after a few minutes of inactivity and when you close the window to the tray.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><h3>Clipboard wipe</h3><p>A copied password disappears from the clipboard after 30 seconds.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>No telemetry</h3><p>No analytics, crash reports or usage tracking inside the app. Partner links always open in your own browser.</p></div>
+    </div>
+    <p class="tech">For the technically curious: the key is derived from your master password with Argon2id (memory-hard, slows down guessing), and the vault is encrypted with XChaCha20-Poly1305, which also detects tampering. Details in <a href="https://github.com/underprojects/affkeep/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>.</p>
+  </div>
+</section>
+
+<!-- Download -->
+<section class="blk" id="download" aria-labelledby="dl-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Download</span>
+      <h2 id="dl-h">Free for Windows, macOS and Linux</h2>
+      <p>No sign-up. Installers come straight from the project's GitHub Releases.</p>
+    </div>
+    <div class="dl">
+      <div class="card" data-os="windows">
+        <div class="os"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.3 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg><h3>Windows</h3></div>
+        <p class="mute">Windows 10 and 11, 64-bit.</p>
+        <div class="files">
+          <a class="btn pri" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="win-exe"><span>Installer</span><small>.exe</small></a>
+          <a class="btn" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="win-msi"><span>MSI package</span><small>.msi</small></a>
+        </div>
+      </div>
+      <div class="card" data-os="mac">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><h3>macOS</h3></div>
+        <p class="mute">Apple Silicon and Intel Macs.</p>
+        <div class="files">
+          <a class="btn pri" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="mac-arm"><span>Apple Silicon (M1–M4)</span><small>.dmg</small></a>
+          <a class="btn" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="mac-intel"><span>Intel</span><small>.dmg</small></a>
+        </div>
+      </div>
+      <div class="card" data-os="linux">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><h3>Linux</h3></div>
+        <p class="mute">Ubuntu, Debian, Fedora and most other distributions.</p>
+        <div class="files">
+          <a class="btn pri" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="linux-appimage"><span>AppImage</span><small>.AppImage</small></a>
+          <a class="btn" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="linux-deb"><span>Debian / Ubuntu</span><small>.deb</small></a>
+          <a class="btn" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="linux-rpm"><span>Fedora / openSUSE</span><small>.rpm</small></a>
+        </div>
+      </div>
+    </div>
+    <p class="ver" data-version>All versions and release notes are on the <a href="https://github.com/underprojects/affkeep/releases" rel="noopener">GitHub Releases page</a>.</p>
+    <div class="warn"><b>First launch:</b> early builds are not code-signed yet. On Windows, if you see "Windows protected your PC", click <b>More info → Run anyway</b>. On macOS, right-click the app and choose <b>Open</b> the first time. <a href="/guide/#install">Step-by-step help</a></div>
+  </div>
+</section>
+
+<!-- Find programs -->
+<section class="blk" aria-labelledby="prog-h">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2 id="prog-h">Looking for new affiliate programs?</h2>
+        <p>Browse a catalog of CPA networks and affiliate programs by vertical, payout model and payment method on our partner site onlinemm.org.</p>
+      </div>
+      <a class="btn pri lg" href="https://onlinemm.org/affiliate-programs/?utm_source=affkeep&amp;utm_medium=site&amp;utm_campaign=home" rel="noopener" target="_blank">Find affiliate programs
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Support -->
+<section class="blk" id="support" aria-labelledby="sup-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Support the project</span>
+      <h2 id="sup-h">Free forever, kept alive by its users</h2>
+      <p>AffKeep has no paid version and no subscriptions. Development is funded by clearly labelled partner links in the app and by donations. Here is how you can help:</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Star it on GitHub</h3><p>Stars help other marketers find the project.</p><p style="margin-top:16px"><a class="btn sm" href="https://github.com/underprojects/affkeep" rel="noopener">★ Star on GitHub</a></p></div>
+      <div class="card"><h3>Sponsor development</h3><p>A small monthly or one-time donation pays for new features and code signing.</p><p style="margin-top:16px"><a class="btn sm" href="https://github.com/sponsors/underprojects" rel="noopener">♥ Sponsor</a></p></div>
+      <div class="card"><h3>Share and suggest</h3><p>Tell a colleague, report a bug or suggest a feature or a network template.</p><p style="margin-top:16px"><a class="btn sm" href="https://github.com/underprojects/affkeep/issues/new" rel="noopener">Open an issue</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="blk" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">FAQ</span>
+      <h2 id="faq-h">Questions and answers</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is AffKeep really free?</summary><div class="a"><p>Yes. There is no Pro version, no subscription and no license key, and future features will be free too. The project is funded by partner links in the app's "Recommended tools" block (always clearly marked as partner links) and by donations.</p></div></details>
+      <details><summary>Where is my data stored?</summary><div class="a"><p>Only on your computer, in one encrypted vault file. There is no account and no cloud sync, so nobody else, including us, can see your networks, logins or earnings.</p></div></details>
+      <details><summary>What if I forget my master password?</summary><div class="a"><p>It cannot be recovered or reset: that is what keeps your vault safe. Choose a passphrase you will remember, write it down somewhere safe, and make a backup in Settings → Backup.</p></div></details>
+      <details><summary>Does AffKeep log in to networks or read my balances?</summary><div class="a"><p>Not yet. Today you enter the balance when you check a network, and the card shows when it was last updated. Free API connectors for popular network platforms are on the <a href="https://github.com/underprojects/affkeep/blob/main/ROADMAP.md" rel="noopener">roadmap</a>.</p></div></details>
+      <details><summary>Does it work without internet?</summary><div class="a"><p>Yes, completely. The app only goes online to check for updates and to refresh the "Recommended tools" list, and Offline mode in Settings turns both off.</p></div></details>
+      <details><summary>Windows says "Windows protected your PC". Is it safe?</summary><div class="a"><p>The warning appears because early builds are not code-signed yet (certificates are expensive and are on the list for donations). Click <b>More info → Run anyway</b>. The installers are built automatically from the public source code on GitHub.</p></div></details>
+      <details><summary>Can I move my networks from a spreadsheet?</summary><div class="a"><p>Yes. Save your Google Sheets or Excel table as CSV and use Networks → Import from CSV. Column names in English and Russian are recognised. Start from the <a href="/csv-template.csv" download>CSV template</a> if you like.</p></div></details>
+      <details><summary>Can I use it on two computers?</summary><div class="a"><p>Make an encrypted backup on one computer and restore it on the other. There is no automatic sync, by design.</p></div></details>
+      <details><summary>Is there a mobile version?</summary><div class="a"><p>Not yet. AffKeep is a desktop app for Windows, macOS and Linux. A mobile version is planned for a later release.</p></div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#10b981"/><circle cx="16" cy="16.5" r="6.2" fill="none" stroke="#03140d" stroke-width="2"/><path d="M16 19.6v-6.2m-2.6 2.6 2.6-2.6 2.6 2.6" fill="none" stroke="#03140d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>AffKeep</a>
+      <p style="margin-top:12px">Free, open-source payout calendar and password vault for affiliate marketers.</p>
+      <p class="fine">© <span data-year>2026</span> AffKeep. Licensed under <a href="https://github.com/underprojects/affkeep/blob/main/LICENSE" rel="noopener">AGPL-3.0</a>.</p>
+    </div>
+    <div><h3>Product</h3><ul><li><a href="/#features">Features</a></li><li><a href="/#download">Download</a></li><li><a href="/#security">Security</a></li><li><a href="https://github.com/underprojects/affkeep/releases" rel="noopener">Release notes</a></li></ul></div>
+    <div><h3>Help</h3><ul><li><a href="/guide/">User guide</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/csv-template.csv" download>CSV template</a></li><li><a href="https://github.com/underprojects/affkeep/issues" rel="noopener">Report a problem</a></li></ul></div>
+    <div><h3>Project</h3><ul><li><a href="https://github.com/underprojects/affkeep" rel="noopener">GitHub</a></li><li><a href="/#support">Support the project</a></li><li><a href="https://onlinemm.org/affiliate-programs/?utm_source=affkeep&amp;utm_medium=site&amp;utm_campaign=footer" rel="noopener" target="_blank">Affiliate programs</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>
