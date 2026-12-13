@@ -4,6 +4,7 @@ import { changelogFor } from "../lib/changelog";
 import { ExtLink } from "./ui";
 import { Recommended } from "./Recommended";
 import { Notes } from "./UpdateDialog";
+import { Support } from "./Support";
 
 export const REPO_URL = "https://github.com/underprojects/affkeep";
 
@@ -26,6 +27,7 @@ export function About(props: { version: string; recommended: RecommendedData }) 
           {t("madeBy")}. <ExtLink href={props.recommended.about.siteUrl}>{t("visitSite")}</ExtLink>
         </p>
       </section>
+      <Support />
       {notes && (
         <section className="card">
           <h2>{t("whatsNew")}</h2>

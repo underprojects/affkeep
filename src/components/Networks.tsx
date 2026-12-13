@@ -116,6 +116,16 @@ function NetworkDetail({ n }: { n: Network }) {
               <span>{n.holdDays}</span>
             </>
           )}
+          {n.balance != null && (
+            <>
+              <span>{t("balance")}</span>
+              <span>
+                <strong>{formatMoney(n.balance, n.currency, lang)}</strong>{" "}
+                {n.threshold != null && n.balance >= n.threshold && <span className="badge">{t("balanceReady")}</span>}{" "}
+                {n.balanceUpdatedAt && <span className="muted small">{t("balanceUpdated", { d: formatDate(n.balanceUpdatedAt, lang) })}</span>}
+              </span>
+            </>
+          )}
           {n.threshold != null && (
             <>
               <span>{t("threshold")}</span>

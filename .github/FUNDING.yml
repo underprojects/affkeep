@@ -1,0 +1,4 @@
+# Shows a "Sponsor" button on the GitHub repository page.
+# Turn on GitHub Sponsors for the account first: https://github.com/sponsors
+github: [underprojects]
+# custom: ["https://onlinemm.org/support-affkeep"]

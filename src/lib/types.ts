@@ -21,6 +21,9 @@ export interface Network {
   notes: string;
   holdDays: number | null;
   threshold: number | null;
+  /** Balance entered by hand (API connectors may fill it later) */
+  balance: number | null;
+  balanceUpdatedAt: string | null;
   currency: string;
   payoutMethods: string;
   /** true = balance stays in the network until you request it */

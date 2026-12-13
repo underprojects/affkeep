@@ -13,6 +13,8 @@ function net(partial: Partial<Network> = {}): Network {
     notes: "",
     holdDays: null,
     threshold: null,
+    balance: null,
+    balanceUpdatedAt: null,
     currency: "USD",
     payoutMethods: "",
     requiresRequest: true,

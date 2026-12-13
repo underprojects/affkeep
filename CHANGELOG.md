@@ -13,5 +13,7 @@ for users, in plain language.
 - Desktop reminders, tray mode, auto-lock, clipboard auto-clear.
 - Resizable window with a layout that adapts down to 720×520.
 - Encrypted backup and restore.
+- Manual balance entry per network with a "threshold reached" badge.
+- "Support the project" section in About.
 - Automatic or manual updates, offline mode.
 - English and Russian interface.

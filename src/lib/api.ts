@@ -43,6 +43,8 @@ const NETWORK_DEFAULTS = {
   notes: "",
   holdDays: null,
   threshold: null,
+  balance: null,
+  balanceUpdatedAt: null,
   currency: "USD",
   payoutMethods: "",
   requiresRequest: true,

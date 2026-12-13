@@ -38,6 +38,18 @@ requested money this month. AffKeep tracks that for you.
   Offline mode turns off every network request.
 - **Languages.** English, plus Russian. More can be added in `src/lib/i18n.ts`.
 
+## Free forever
+
+AffKeep is completely free: no Pro version, no subscriptions, no license
+checks, and future features such as API connectors will be free as well (see
+[ROADMAP.md](ROADMAP.md)).
+
+The project is supported by:
+
+- **Clearly labeled partner links** in "Recommended tools" (marked *partner*).
+  Using them costs you nothing extra.
+- **Donations** via GitHub Sponsors or crypto ("About → Support the project").
+
 ## Download
 
 Get the installer for your system from the

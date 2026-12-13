@@ -8,6 +8,7 @@ export function OccurrenceRow({ o }: { o: Occurrence }) {
   const store = useStore();
   const n = o.network;
   const meta: string[] = [];
+  if (n.balance != null) meta.push(`${t("balance")}: ${formatMoney(n.balance, n.currency, lang)}`);
   if (n.threshold != null) meta.push(`${t("threshold")}: ${formatMoney(n.threshold, n.currency, lang)}`);
   if (n.holdDays != null) meta.push(`${t("holdDays")}: ${n.holdDays}`);
   if (n.payoutMethods) meta.push(n.payoutMethods);
@@ -23,6 +24,7 @@ export function OccurrenceRow({ o }: { o: Occurrence }) {
           {o.state === "overdue" && <span className="badge red">{t("overdue")}</span>}
           {o.state === "due" && <span className="badge amber">{t("today")}</span>}
           {o.payout?.amount != null && <span className="badge">{formatMoney(o.payout.amount, o.payout.currency, lang)}</span>}
+          {n.balance != null && n.threshold != null && n.balance >= n.threshold && <span className="badge">{t("balanceReady")}</span>}
           {meta.length > 0 && <span className="muted small">{meta.join(" · ")}</span>}
         </div>
       </div>

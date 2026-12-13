@@ -229,3 +229,4 @@ input.invalid { border-color: var(--red); }
 @media (max-height: 620px) {
   .recommended.compact { display: none; }
 }
+.support-link { color: var(--muted); font-size: 12.5px; }

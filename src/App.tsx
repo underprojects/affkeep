@@ -17,6 +17,7 @@ import { PasswordGenerator } from "./components/PasswordGenerator";
 import { PayoutDialog } from "./components/PayoutDialog";
 import { Recommended } from "./components/Recommended";
 import { SettingsPage } from "./components/SettingsPage";
+import { hasSupportOptions } from "./components/Support";
 import { Unlock } from "./components/Unlock";
 import { UpdateDialog, WhatsNewDialog } from "./components/UpdateDialog";
 import { Toast } from "./components/ui";
@@ -233,6 +234,17 @@ export default function App() {
               🎲 {t("pwGenerator")}
             </button>
             <div className="sidebar-bottom">
+              {hasSupportOptions() && (
+                <button
+                  className="nav-item support-link"
+                  onClick={() => {
+                    setView("about");
+                    setTimeout(() => document.getElementById("support")?.scrollIntoView({ behavior: "smooth" }), 50);
+                  }}
+                >
+                  ♥ {t("supportNav")}
+                </button>
+              )}
               <Recommended data={recommended} compact />
               <button className="btn ghost small" onClick={lock}>
                 🔒 {t("lock")}

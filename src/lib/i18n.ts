@@ -173,6 +173,14 @@ const en = {
   pwStrong: "Strong",
   pwExcellent: "Excellent",
   bits: "bits",
+  supportTitle: "Support the project",
+  supportNav: "Support",
+  supportText: "AffKeep is free and will stay free: no Pro version, no paywalls. If it saves you time or money, you can support development.",
+  supportOther: "Other ways",
+  balance: "Current balance",
+  balanceUpdated: "updated {d}",
+  balanceReady: "threshold reached",
+  balanceHint: "Enter it by hand when you check the network. Shown next to the payout threshold.",
 };
 
 export type Dict = typeof en;
@@ -335,6 +343,14 @@ const ru: Dict = {
   pwStrong: "Надёжный",
   pwExcellent: "Отличный",
   bits: "бит",
+  supportTitle: "Поддержать проект",
+  supportNav: "Поддержать",
+  supportText: "AffKeep бесплатный и останется бесплатным: без Pro-версии и платных функций. Если он экономит вам время или деньги, можно поддержать разработку.",
+  supportOther: "Другие способы",
+  balance: "Текущий баланс",
+  balanceUpdated: "обновлён {d}",
+  balanceReady: "минималка набрана",
+  balanceHint: "Вносите вручную, когда заходите в партнёрку. Показывается рядом с минималкой.",
 };
 
 export const dicts: Record<Lang, Dict> = { en, ru };

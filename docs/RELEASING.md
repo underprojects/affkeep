@@ -60,3 +60,10 @@ Gatekeeper). To remove them:
 Edit `links/recommended.json` on `main`. Apps that are online pick it up on
 next launch. Keep `src/data/recommended.json` in sync so new installs and
 offline users see the same list.
+
+## Donation details
+
+Wallet addresses and the GitHub Sponsors link live in `src/data/support.json`
+and are shipped inside the app (never fetched remotely), so changing them
+requires a new signed release. Empty addresses are hidden. The repository
+"Sponsor" button is configured in `.github/FUNDING.yml`.
