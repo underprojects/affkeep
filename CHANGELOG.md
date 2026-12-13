@@ -6,6 +6,7 @@ for users, in plain language.
 
 ## [0.2.1] - 2026-12-13
 Minor fixes and polish.
+- New app icon: a gold coin on the AffKeep shield.
 - Cleaner first launch and lock screens: a welcome title, no extra label above the password field, tighter spacing.
 - More natural Russian wording throughout the app.
 - User guide in Russian. The "User guide" link opens it in your interface language (English, Russian or Spanish).
