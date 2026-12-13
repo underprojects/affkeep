@@ -116,4 +116,4 @@ docs/RELEASING.md    how to publish a release
 
 [AGPL-3.0](LICENSE). Website: [affkeep.com](https://affkeep.com).
 Looking for affiliate programs? See the catalog on our partner site
-[onlinemm.org](https://onlinemm.org/?utm_source=affkeep&utm_medium=github&utm_campaign=readme).
+[onlinemm.org](https://onlinemm.org/affiliate-programs/?utm_source=affkeep&utm_medium=github&utm_campaign=readme).
