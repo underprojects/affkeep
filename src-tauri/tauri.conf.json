@@ -47,7 +47,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "REPLACE_WITH_UPDATER_PUBLIC_KEY",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQzQTgwRDBCNDMxMjk3Q0IKUldUTGx4SkRDdzJvUXdwYmswaHpGNGMyTjU4d0QvRDhCM0I2OG15bXcxajllZ3VTK25RNk1CNHoK",
       "endpoints": [
         "https://github.com/underprojects/affkeep/releases/latest/download/latest.json"
       ],
