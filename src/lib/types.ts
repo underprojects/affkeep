@@ -61,7 +61,7 @@ export interface VaultData {
 export type UpdateMode = "auto" | "manual";
 
 export interface Settings {
-  language: "en" | "ru" | null;
+  language: "en" | "ru" | "es" | null;
   theme: "dark" | "light" | "system";
   showRecommended: boolean;
   offlineMode: boolean;
@@ -74,6 +74,8 @@ export interface Settings {
   minimizeToTray: boolean;
   launchAtLogin: boolean;
   lastSeenVersion: string | null;
+  /** Custom vault folder (read-only here: changed through api.moveVault). */
+  vaultDir?: string | null;
 }
 
 /**

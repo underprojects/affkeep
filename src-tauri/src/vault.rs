@@ -47,6 +47,32 @@ pub fn exists(dir: &Path) -> bool {
     vault_path(dir).exists()
 }
 
+/// Moves vault.akv (and its .bak) from one folder to another.
+/// Refuses to overwrite an existing vault; the copy is verified before the
+/// originals are removed.
+pub fn move_to(from: &Path, to: &Path) -> Result<(), VaultError> {
+    if from == to {
+        return Ok(());
+    }
+    if exists(to) {
+        return Err(VaultError::Exists);
+    }
+    let bytes = fs::read(vault_path(from)).map_err(|_| VaultError::Missing)?;
+    fs::create_dir_all(to)?;
+    atomic_write(&vault_path(to), &bytes)?;
+    if fs::read(vault_path(to))? != bytes {
+        let _ = fs::remove_file(vault_path(to));
+        return Err(VaultError::Io(std::io::Error::other("copy verification failed")));
+    }
+    let bak_from = from.join(BACKUP_FILE);
+    if bak_from.exists() {
+        let _ = fs::copy(&bak_from, to.join(BACKUP_FILE));
+        let _ = fs::remove_file(&bak_from);
+    }
+    fs::remove_file(vault_path(from))?;
+    Ok(())
+}
+
 pub const EMPTY_VAULT: &str = r#"{"version":1,"networks":[],"payouts":[]}"#;
 
 fn check_password(pw: &str) -> Result<(), VaultError> {
@@ -140,6 +166,16 @@ mod tests {
         assert!(matches!(create(dir.path(), "short"), Err(VaultError::WeakPassword)));
         let s = create(dir.path(), "password123").unwrap();
         assert!(matches!(create(dir.path(), "password123"), Err(VaultError::Exists)));
+        // move to another folder and back
+        let other = tempfile::tempdir().unwrap();
+        let sub = other.path().join("AffKeep");
+        move_to(dir.path(), &sub).unwrap();
+        assert!(!exists(dir.path()) && exists(&sub));
+        assert!(unlock(&sub, "password123").is_ok());
+        create(dir.path(), "password123").unwrap();
+        assert!(matches!(move_to(&sub, dir.path()), Err(VaultError::Exists)));
+        fs::remove_file(vault_path(dir.path())).unwrap();
+        move_to(&sub, dir.path()).unwrap();
         save(dir.path(), &s, r#"{"version":1,"networks":[{"name":"X"}],"payouts":[]}"#).unwrap();
         assert!(dir.path().join(BACKUP_FILE).exists());
         let (_, text) = unlock(dir.path(), "password123").unwrap();

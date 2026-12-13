@@ -35,9 +35,9 @@ updates signed with your private key.
 2. Add a `## [0.2.0] - YYYY-MM-DD` section at the top of `CHANGELOG.md`,
    written for users. This text becomes the release notes and the
    "What's new" window in the app.
-3. Merge to `main`, then create a tag `v0.2.0` (GitHub: **Releases → Draft a
-   new release → Choose a tag → v0.2.0 → Create new tag**, or
-   `git tag v0.2.0 && git push origin v0.2.0`).
+3. Merge to `main`, then start the build: **Actions → Release → Run workflow**
+   (branch `main`). Pushing a tag `v0.2.0` also starts it. The tag is created
+   when you publish the release.
 4. Wait for the **Release** workflow (about 15–20 minutes). It creates a
    **draft** release with installers.
 5. Download and try one installer, then press **Publish release**. From that

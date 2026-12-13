@@ -4,6 +4,16 @@ All notable changes to AffKeep are listed here. The app shows the section of
 the installed version once after an update ("What's new"), so write entries
 for users, in plain language.
 
+## [0.2.0] - 2026-12-13
+- Spanish language (Settings → Appearance → Language) and a user guide in Spanish.
+- Link fields start with https:// already filled in. Addresses typed without it get it added automatically.
+- Windows installer: choose to install for you or for all users, pick the install folder, create a desktop shortcut.
+- Linux: Settings → Desktop shortcut adds AffKeep to the app menu and the desktop (useful for the AppImage).
+- Settings → Vault file: see where your encrypted vault is stored, open its folder, or move it to another folder or disk.
+- Cleaner main screen: Recommended tools stay only in the sidebar.
+- Centered "add your first network" screen with Add and Import buttons.
+- CSV import is no longer listed under Backup (it lives in Networks and on the empty main screen).
+
 ## [0.1.0] - 2026-12-13
 - First public version.
 - Encrypted vault (Argon2id + XChaCha20-Poly1305) protected by a master password.

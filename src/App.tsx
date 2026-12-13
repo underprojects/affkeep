@@ -1,7 +1,7 @@
 import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
-import { api, parseVault, uid } from "./lib/api";
+import { api, parseVault, uid, type VaultStatus } from "./lib/api";
 import { changelogFor, versionGt } from "./lib/changelog";
 import { I18nContext, makeT, type Lang } from "./lib/i18n";
 import { BUNDLED, fetchRecommended, type RecommendedData } from "./lib/links";
@@ -59,8 +59,8 @@ interface PayoutEdit {
 
 export default function App() {
   const [settings, setSettings] = useState<Settings | null>(null);
-  const [info, setInfo] = useState({ version: "0.0.0", dataDir: "" });
-  const [exists, setExists] = useState(false);
+  const [info, setInfo] = useState({ version: "0.0.0", dataDir: "", shortcutAvailable: false });
+  const [vstatus, setVstatus] = useState<VaultStatus>({ exists: false, unlocked: false, path: "", missingDir: false });
   const [data, setData] = useState<VaultData | null>(null);
   const dataRef = useRef<VaultData | null>(null);
   const [view, setView] = useState<View>("dashboard");
@@ -102,7 +102,7 @@ export default function App() {
     (async () => {
       const [s, i, st] = await Promise.all([api.getSettings(), api.appInfo(), api.status()]);
       setInfo(i);
-      setExists(st.exists);
+      setVstatus(st);
       let current = s;
       if (s.lastSeenVersion !== i.version) {
         if (s.lastSeenVersion && versionGt(i.version, s.lastSeenVersion)) {
@@ -138,7 +138,7 @@ export default function App() {
     applyData(null);
     setEditing(undefined);
     setPayoutEdit(null);
-    setExists(true);
+    void api.status().then(setVstatus);
   }, [applyData]);
 
   // Backend can lock too (tray menu, window hidden).
@@ -207,6 +207,7 @@ export default function App() {
         settings,
         update: updateData,
         saveSettings,
+        reloadSettings: async () => setSettings(await api.getSettings()),
         editPayout: (a) => setPayoutEdit({ network: a.network, dueDate: a.dueDate, existing: a.existing, status: a.status }),
         markRequested: (o) => quickStatus([o], "requested"),
         markManyRequested: (list) => quickStatus(list, "requested"),
@@ -235,7 +236,7 @@ export default function App() {
   if (!store) {
     return (
       <I18nContext.Provider value={{ lang, t }}>
-        <Unlock exists={exists} onUnlocked={(json) => applyData(parseVault(json))} />
+        <Unlock status={vstatus} onRefresh={() => void api.status().then(setVstatus)} onUnlocked={(json) => applyData(parseVault(json))} />
         {dialogs}
       </I18nContext.Provider>
     );
@@ -291,12 +292,13 @@ export default function App() {
             </div>
           </nav>
           <main className="main">
-            {view === "dashboard" && <Dashboard recommended={recommended} />}
+            {view === "dashboard" && <Dashboard />}
             {view === "networks" && <Networks selectedId={selectedId} onSelect={setSelectedId} />}
             {view === "calendar" && <Calendar />}
             {view === "settings" && (
               <SettingsPage
                 dataDir={info.dataDir}
+                shortcutAvailable={info.shortcutAvailable}
                 onUpdateFound={setUpdate}
                 onVaultReplaced={(json) => {
                   applyData(parseVault(json));

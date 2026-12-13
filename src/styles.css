@@ -140,7 +140,12 @@ input.sw:checked::after { transform: translateX(20px); }
 .stat-label { display: flex; align-items: center; gap: 8px; color: var(--mute); font-size: 13px; font-weight: 500; }
 .stat-num { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin-top: 8px; }
 .stat-extra { margin-left: 10px; font-size: 12px; vertical-align: middle; letter-spacing: 0; }
-.empty-hero { text-align: center; padding: 60px 20px; }
+.empty-state { min-height: min(70vh, 560px); height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 40px 20px; }
+.empty-state p { max-width: 420px; margin: 0; color: var(--mute); font-size: 15px; line-height: 1.5; }
+.empty-icon { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); color: var(--acc); }
+.empty-icon svg { width: 28px; height: 28px; }
+.empty-note { text-align: center; padding: 18px 0; }
+code.path { word-break: break-all; font-size: 12px; }
 
 /* payout rows */
 .occ { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 16px; padding: 14px 0; border-top: 1px solid var(--line); }

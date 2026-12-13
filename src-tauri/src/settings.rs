@@ -18,7 +18,7 @@ pub enum UpdateMode {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Settings {
-    /// UI language code ("en", "ru"); None = English.
+    /// UI language code ("en", "ru", "es"); None = English.
     pub language: Option<String>,
     /// "dark" (default), "light" or "system".
     pub theme: String,
@@ -40,6 +40,9 @@ pub struct Settings {
     pub launch_at_login: bool,
     /// Last version whose "What's new" the user has seen.
     pub last_seen_version: Option<String>,
+    /// Folder that holds vault.akv when the user moved it; None = app data folder.
+    /// Changed only by the vault_move / vault_use_default commands.
+    pub vault_dir: Option<String>,
 }
 
 impl Default for Settings {
@@ -58,6 +61,7 @@ impl Default for Settings {
             minimize_to_tray: true,
             launch_at_login: false,
             last_seen_version: None,
+            vault_dir: None,
         }
     }
 }
@@ -85,8 +89,13 @@ impl Settings {
             self.theme = "dark".into();
         }
         if let Some(l) = &self.language {
-            if l != "en" && l != "ru" {
+            if !["en", "ru", "es"].contains(&l.as_str()) {
                 self.language = None;
+            }
+        }
+        if let Some(d) = &self.vault_dir {
+            if d.trim().is_empty() || !Path::new(d).is_absolute() {
+                self.vault_dir = None;
             }
         }
         self
@@ -118,5 +127,9 @@ mod tests {
         assert_eq!(s.auto_lock_minutes, 5);
         assert_eq!(s.theme, "dark");
         assert!(s.show_recommended);
+        let s: Settings = serde_json::from_str(r#"{"language":"es","vaultDir":"relative/dir"}"#).unwrap();
+        let s = s.sanitized();
+        assert_eq!(s.language.as_deref(), Some("es"));
+        assert_eq!(s.vault_dir, None);
     }
 }

@@ -6,6 +6,7 @@ export interface Store {
   settings: Settings;
   update: (fn: (d: VaultData) => VaultData) => void;
   saveSettings: (s: Settings) => Promise<void>;
+  reloadSettings: () => Promise<void>;
   /** Opens the payout dialog for an occurrence or an ad-hoc payout. */
   editPayout: (args: { network: Network; dueDate: string | null; existing: Payout | null; status: Payout["status"] }) => void;
   markRequested: (o: Occurrence) => void;

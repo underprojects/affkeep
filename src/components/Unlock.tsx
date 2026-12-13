@@ -1,19 +1,19 @@
 import { useState } from "react";
 import { open } from "@tauri-apps/plugin-dialog";
-import { api } from "../lib/api";
+import { api, type VaultStatus } from "../lib/api";
 import { useI18n } from "../lib/i18n";
 import { estimateBits } from "../lib/password";
 import { StrengthMeter } from "./PasswordGenerator";
 import { Field } from "./ui";
 import { IconLock, Logo } from "./icons";
 
-export function Unlock(props: { exists: boolean; onUnlocked: (vaultJson: string) => void }) {
+export function Unlock(props: { status: VaultStatus; onRefresh: () => void; onUnlocked: (vaultJson: string) => void }) {
   const { t } = useI18n();
   const [pw, setPw] = useState("");
   const [pw2, setPw2] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const creating = !props.exists;
+  const creating = !props.status.exists;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,6 +48,33 @@ export function Unlock(props: { exists: boolean; onUnlocked: (vaultJson: string)
       setBusy(false);
     }
   };
+
+  if (props.status.missingDir) {
+    return (
+      <div className="unlock">
+        <div className="unlock-card">
+          <div className="unlock-icon">
+            <IconLock size={40} />
+          </div>
+          <h1>{t("vaultMissingTitle")}</h1>
+          <p className="muted">{t("vaultMissingHint")}</p>
+          <code className="path">{props.status.path}</code>
+          <button className="btn primary block" onClick={props.onRefresh}>
+            {t("tryAgain")}
+          </button>
+          <button
+            className="btn block"
+            onClick={async () => {
+              await api.useDefaultVaultDir();
+              props.onRefresh();
+            }}
+          >
+            {t("useDefaultFolder")}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="unlock">

@@ -1,4 +1,4 @@
-import { isHttpUrl, uid } from "./api";
+import { normalizeUrl, uid } from "./api";
 import { todayISO } from "./schedule";
 import type { Network, VaultData } from "./types";
 
@@ -153,9 +153,9 @@ export function rowToNetwork(row: string[], mapping: Mapping, line: number): Row
   const name = v.name ?? "";
   if (!name) errors.push("name is empty");
   const urlField = (k: "loginUrl" | "affiliateLink") => {
-    const u = v[k] ?? "";
-    if (u && !isHttpUrl(u)) {
-      errors.push(`${k === "loginUrl" ? "login URL" : "affiliate link"} must start with http(s)://`);
+    const u = normalizeUrl(v[k] ?? "");
+    if (u === null) {
+      errors.push(`${k === "loginUrl" ? "login URL" : "affiliate link"} is not a web address`);
       return "";
     }
     return u;
