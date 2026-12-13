@@ -20,6 +20,10 @@ pub enum UpdateMode {
 pub struct Settings {
     /// UI language code ("en", "ru"); None = English.
     pub language: Option<String>,
+    /// "dark" (default), "light" or "system".
+    pub theme: String,
+    /// Show the "Recommended tools" partner block.
+    pub show_recommended: bool,
     /// When true the app makes no network requests at all
     /// (no update checks, no refresh of the recommended links).
     pub offline_mode: bool,
@@ -42,6 +46,8 @@ impl Default for Settings {
     fn default() -> Self {
         Settings {
             language: None,
+            theme: "dark".into(),
+            show_recommended: true,
             offline_mode: false,
             update_mode: UpdateMode::Auto,
             auto_lock_minutes: 5,
@@ -75,6 +81,9 @@ impl Settings {
         self.auto_lock_minutes = self.auto_lock_minutes.min(240);
         self.clipboard_clear_seconds = self.clipboard_clear_seconds.clamp(5, 600);
         self.notify_hour = self.notify_hour.min(23);
+        if !["dark", "light", "system"].contains(&self.theme.as_str()) {
+            self.theme = "dark".into();
+        }
         if let Some(l) = &self.language {
             if l != "en" && l != "ru" {
                 self.language = None;
@@ -107,5 +116,7 @@ mod tests {
         assert_eq!(s.clipboard_clear_seconds, 5);
         assert_eq!(s.language, None);
         assert_eq!(s.auto_lock_minutes, 5);
+        assert_eq!(s.theme, "dark");
+        assert!(s.show_recommended);
     }
 }

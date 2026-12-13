@@ -17,7 +17,7 @@ export function Recommended(props: { data: RecommendedData; compact?: boolean })
           {!props.compact && <span className="rec-desc">{it.description[lang] ?? it.description.en ?? ""}</span>}
         </button>
       ))}
-      {!props.compact && <p className="muted small">{t("recommendedNote")}</p>}
+      {props.compact ? <div className="rec-note">{t("partnerNote")}</div> : <p className="muted small">{t("recommendedNote")}</p>}
     </section>
   );
 }

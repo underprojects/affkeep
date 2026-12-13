@@ -5,6 +5,7 @@ import { useStore } from "../lib/store";
 import type { Occurrence } from "../lib/types";
 import { OccurrenceRow } from "./OccurrenceRow";
 import { Recommended } from "./Recommended";
+import { PageHead } from "./PageHead";
 import type { RecommendedData } from "../lib/links";
 
 const key = (o: Occurrence) => `${o.network.id}|${o.date}|${o.payout?.id ?? ""}`;
@@ -18,9 +19,13 @@ export function Dashboard(props: { recommended: RecommendedData }) {
   const active = store.data.networks.filter((n) => !n.archived);
   const overdue = d.requested.filter((o) => o.state === "overdue").length;
 
+  const subtitle = new Date().toLocaleDateString(lang === "ru" ? "ru-RU" : "en-US", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const head = <PageHead title={t("navDashboard")} subtitle={subtitle} />;
+
   if (active.length === 0) {
     return (
       <div className="page">
+        {head}
         <div className="empty-hero">
           <p>{t("noNetworks")}</p>
           <div className="row center">
@@ -32,26 +37,34 @@ export function Dashboard(props: { recommended: RecommendedData }) {
             </button>
           </div>
         </div>
-        <Recommended data={props.recommended} />
+        {store.settings.showRecommended && <Recommended data={props.recommended} />}
       </div>
     );
   }
 
   return (
     <div className="page">
+      {head}
       <div className="stats">
         <div className="stat stat-ready">
+          <div className="stat-label">
+            <span className="dot status-dot-ready" /> {t("toRequest")}
+          </div>
           <div className="stat-num">{d.ready.length}</div>
-          <div className="stat-label">{t("toRequest")}</div>
         </div>
         <div className="stat stat-requested">
+          <div className="stat-label">
+            <span className="dot status-dot-requested" /> {t("awaiting")}
+          </div>
           <div className="stat-num">
             {d.requested.length}
             {overdue > 0 && <span className="badge status-overdue stat-extra">{overdue} {t("stOverdue").toLowerCase()}</span>}
           </div>
-          <div className="stat-label">{t("awaiting")}</div>
         </div>
         <div className="stat wide stat-received">
+          <div className="stat-label">
+            <span className="dot status-dot-received" /> {t("receivedThisMonth")}
+          </div>
           <div className="stat-num">
             {Object.keys(totals).length === 0
               ? "—"
@@ -59,7 +72,6 @@ export function Dashboard(props: { recommended: RecommendedData }) {
                   .map(([c, v]) => formatMoney(v, c, lang))
                   .join(" · ")}
           </div>
-          <div className="stat-label">{t("receivedThisMonth")}</div>
         </div>
       </div>
 
@@ -87,7 +99,7 @@ export function Dashboard(props: { recommended: RecommendedData }) {
         {d.upcoming.length === 0 ? <p className="muted">{t("upcomingEmpty")}</p> : d.upcoming.map((o) => <OccurrenceRow key={key(o)} o={o} />)}
       </section>
 
-      <Recommended data={props.recommended} />
+      {store.settings.showRecommended && <Recommended data={props.recommended} />}
     </div>
   );
 }

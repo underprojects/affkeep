@@ -3,7 +3,9 @@ import { formatDate, useI18n, WEEKDAYS } from "../lib/i18n";
 import { occurrences, todayISO } from "../lib/schedule";
 import { useStore } from "../lib/store";
 import type { Occurrence, OccurrenceState } from "../lib/types";
-import { OccurrenceRow, StatusBadge } from "./OccurrenceRow";
+import { OccurrenceRow, STATE_LABEL, StatusBadge } from "./OccurrenceRow";
+import { PageHead } from "./PageHead";
+import { IconChevron } from "./icons";
 
 /** Order of statuses in day cells and the day panel: what needs action first. */
 const ORDER: OccurrenceState[] = ["overdue", "ready", "requested", "accruing", "upcoming", "received", "skipped", "missed"];
@@ -130,24 +132,31 @@ export function Calendar() {
 
   return (
     <div className="page wide">
-      <div className="row between">
-        <h1 className="cap">{monthName}</h1>
-        <div className="row">
-          <button className="btn small" onClick={() => move(-1)}>
-            {t("prevMonth")}
-          </button>
-          <button
-            className="btn small"
-            onClick={() => {
-              setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) - 1 });
-              setSelected(today);
-            }}
-          >
-            {t("today")}
-          </button>
-          <button className="btn small" onClick={() => move(1)}>
-            {t("nextMonth")}
-          </button>
+      <PageHead title={t("calTitle")} subtitle={t("calSubtitle")} />
+      <div className="cal-toolbar">
+        <button className="icon" aria-label="Previous month" onClick={() => move(-1)}>
+          <IconChevron dir="left" />
+        </button>
+        <div className="month">{monthName}</div>
+        <button className="icon" aria-label="Next month" onClick={() => move(1)}>
+          <IconChevron dir="right" />
+        </button>
+        <button
+          className="btn small"
+          onClick={() => {
+            setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) - 1 });
+            setSelected(today);
+          }}
+        >
+          {t("today")}
+        </button>
+        <div className="cal-legend">
+          {(["accruing", "ready", "requested", "received", "overdue"] as OccurrenceState[]).map((st) => (
+            <span key={st}>
+              <span className={`dot status-dot-${st}`} />
+              {t(STATE_LABEL[st])}
+            </span>
+          ))}
         </div>
       </div>
       <div className="cal-layout">
@@ -168,10 +177,12 @@ export function Calendar() {
                 onClick={() => setSelected(iso)}
                 title={list.map((o) => o.network.name).join(", ")}
               >
-                <span className="cal-day">{Number(iso.slice(8))}</span>
+                <span className="cal-top">
+                  <span className="cal-day">{Number(iso.slice(8))}</span>
+                  {list.length > 0 && <span className="cal-count">{list.length}</span>}
+                </span>
                 {list.length > 0 && (
                   <>
-                    <span className="cal-count">{list.length}</span>
                     <span className="cal-bar">
                       {segs.map(([group, n]) => (
                         <span key={group} className={`seg status-dot-${group}`} style={{ flexGrow: n }} />

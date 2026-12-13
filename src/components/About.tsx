@@ -1,3 +1,4 @@
+import { PageHead } from "./PageHead";
 import { useI18n } from "../lib/i18n";
 import type { RecommendedData } from "../lib/links";
 import { changelogFor } from "../lib/changelog";
@@ -13,7 +14,7 @@ export function About(props: { version: string; recommended: RecommendedData }) 
   const notes = changelogFor(props.version);
   return (
     <div className="page narrow">
-      <h1>AffKeep</h1>
+      <PageHead title="AffKeep" subtitle={`v${props.version} · ${t("aboutSubtitle")}`} noAdd />
       <section className="card">
         <p>{t("aboutText")}</p>
         <p>

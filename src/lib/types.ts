@@ -62,6 +62,8 @@ export type UpdateMode = "auto" | "manual";
 
 export interface Settings {
   language: "en" | "ru" | null;
+  theme: "dark" | "light" | "system";
+  showRecommended: boolean;
   offlineMode: boolean;
   updateMode: UpdateMode;
   autoLockMinutes: number;

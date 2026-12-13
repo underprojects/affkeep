@@ -1,3 +1,4 @@
+import type React from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { listen } from "@tauri-apps/api/event";
 import { api, parseVault, uid } from "./lib/api";
@@ -22,6 +23,7 @@ import { hasSupportOptions } from "./components/Support";
 import { Unlock } from "./components/Unlock";
 import { UpdateDialog, WhatsNewDialog } from "./components/UpdateDialog";
 import { Toast } from "./components/ui";
+import { IconCalendar, IconGrid, IconHeart, IconInfo, IconKey, IconLock, IconSettings, IconWallet, Logo } from "./components/icons";
 
 /** Sets a status on one payout day; requesting moves the balance into the amount. */
 function withStatus(d: VaultData, o: Occurrence, status: Payout["status"]): VaultData {
@@ -75,6 +77,20 @@ export default function App() {
   // English is the default UI language; others are opt-in in Settings.
   const lang: Lang = settings?.language ?? "en";
   const t = useMemo(() => makeT(lang), [lang]);
+
+  // Theme: dark (default), light, or follow the system.
+  useEffect(() => {
+    const theme = settings?.theme ?? "dark";
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
+    const apply = () => {
+      const light = theme === "light" || (theme === "system" && mq.matches);
+      if (light) document.documentElement.dataset.theme = "light";
+      else delete document.documentElement.dataset.theme;
+    };
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, [settings?.theme]);
 
   const toast = useCallback((text: string) => {
     setToastText(text);
@@ -225,32 +241,38 @@ export default function App() {
     );
   }
 
-  const nav: [View, string][] = [
-    ["dashboard", t("navDashboard")],
-    ["networks", t("navNetworks")],
-    ["calendar", t("navCalendar")],
-    ["settings", t("navSettings")],
-    ["about", t("navAbout")],
+  const nav: [View, string, () => React.ReactElement][] = [
+    ["dashboard", t("navDashboard"), IconWallet],
+    ["networks", t("navNetworks"), IconGrid],
+    ["calendar", t("navCalendar"), IconCalendar],
   ];
+  const activeNetworks = store.data.networks.filter((n) => !n.archived).length;
 
   return (
     <I18nContext.Provider value={{ lang, t }}>
       <StoreContext.Provider value={store}>
         <div className="app">
-          <nav className="sidebar">
-            <div className="logo">AffKeep</div>
-            {nav.map(([v, label]) => (
+          <nav className="sidebar" aria-label="Main">
+            <div className="logo">
+              <Logo /> AffKeep
+            </div>
+            {nav.map(([v, label, Icon]) => (
               <button key={v} className={`nav-item ${view === v ? "active" : ""}`} onClick={() => setView(v)}>
-                {label}
+                <Icon /> {label}
+                {v === "networks" && <span className="nav-count">{activeNetworks}</span>}
               </button>
             ))}
-            <button className="btn primary small add" onClick={() => setEditing(null)}>
-              + {t("addNetwork")}
-            </button>
             <button className="nav-item" onClick={() => setGenOpen(true)}>
-              🎲 {t("pwGenerator")}
+              <IconKey /> {t("pwGenerator")}
             </button>
+            {settings.showRecommended && <Recommended data={recommended} compact />}
             <div className="sidebar-bottom">
+              <button className={`nav-item ${view === "settings" ? "active" : ""}`} onClick={() => setView("settings")}>
+                <IconSettings /> {t("navSettings")}
+              </button>
+              <button className={`nav-item ${view === "about" ? "active" : ""}`} onClick={() => setView("about")}>
+                <IconInfo /> {t("navAbout")}
+              </button>
               {hasSupportOptions() && (
                 <button
                   className="nav-item support-link"
@@ -259,12 +281,11 @@ export default function App() {
                     setTimeout(() => document.getElementById("support")?.scrollIntoView({ behavior: "smooth" }), 50);
                   }}
                 >
-                  ♥ {t("supportNav")}
+                  <IconHeart /> {t("supportNav")}
                 </button>
               )}
-              <Recommended data={recommended} compact />
-              <button className="btn ghost small" onClick={lock}>
-                🔒 {t("lock")}
+              <button className="nav-item" onClick={lock}>
+                <IconLock /> {t("lock")}
               </button>
               <p className="encrypted-note">{t("encryptedNote")}</p>
             </div>

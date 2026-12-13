@@ -5,6 +5,7 @@ import { useI18n } from "../lib/i18n";
 import { estimateBits } from "../lib/password";
 import { StrengthMeter } from "./PasswordGenerator";
 import { Field } from "./ui";
+import { IconLock, Logo } from "./icons";
 
 export function Unlock(props: { exists: boolean; onUnlocked: (vaultJson: string) => void }) {
   const { t } = useI18n();
@@ -51,10 +52,9 @@ export function Unlock(props: { exists: boolean; onUnlocked: (vaultJson: string)
   return (
     <div className="unlock">
       <form className="unlock-card" onSubmit={submit}>
-        <div className="logo">AffKeep</div>
-        <p className="muted">{t("appTagline")}</p>
-        <h1>{creating ? t("createTitle") : t("unlockTitle")}</h1>
-        {creating && <p className="hint">{t("createHint")}</p>}
+        <div className="unlock-icon">{creating ? <Logo size={44} /> : <IconLock size={40} />}</div>
+        <h1>{creating ? t("createTitle") : t("lockedTitle")}</h1>
+        <p className="muted">{creating ? t("createHint") : t("lockedHint")}</p>
         <Field label={t("masterPassword")}>
           <input type="password" autoFocus value={pw} onChange={(e) => setPw(e.target.value)} disabled={busy} />
           {creating && pw && <StrengthMeter bits={estimateBits(pw)} />}
@@ -68,7 +68,7 @@ export function Unlock(props: { exists: boolean; onUnlocked: (vaultJson: string)
         <button className="btn primary block" disabled={busy || !pw}>
           {busy ? t("working") : creating ? t("create") : t("unlock")}
         </button>
-        <p className="encrypted-note">🔒 {t("encryptedNote")}</p>
+        <p className="encrypted-note">{t("encryptedNote")}</p>
         {creating && (
           <button type="button" className="btn link" onClick={restore} disabled={busy}>
             {t("restoreBackup")}

@@ -12,6 +12,8 @@ for users, in plain language.
 - Strong password generator (system secure random, length and character options, strength meter).
 - Desktop reminders, tray mode, auto-lock, clipboard auto-clear.
 - Resizable window with a layout that adapts down to 720×520.
+- Dark and light themes (or follow the system), Inter font, status colors across the app.
+- Option to hide the Recommended tools block in Settings.
 - Encrypted backup and restore.
 - Payout statuses: Upcoming, Accruing, Ready to request, Requested, Received, Overdue.
 - Manual balance entry: reaching the threshold makes a network Ready to request.

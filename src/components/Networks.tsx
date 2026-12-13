@@ -6,6 +6,7 @@ import { useStore } from "../lib/store";
 import type { Network } from "../lib/types";
 import { CopyButton, openExternal } from "./ui";
 import { OccurrenceRow } from "./OccurrenceRow";
+import { IconPlus, IconUpload } from "./icons";
 
 export function Networks(props: { selectedId: string | null; onSelect: (id: string | null) => void }) {
   const { t } = useI18n();
@@ -23,8 +24,8 @@ export function Networks(props: { selectedId: string | null; onSelect: (id: stri
       <aside className="list">
         <div className="list-tools">
           <input placeholder={t("search")} value={q} onChange={(e) => setQ(e.target.value)} />
-          <button className="btn primary small" onClick={() => store.editNetwork(null)}>
-            +
+          <button className="btn primary small" aria-label={t("addNetwork")} title={t("addNetwork")} onClick={() => store.editNetwork(null)}>
+            <IconPlus />
           </button>
         </div>
         {list.map((n) => (
@@ -33,7 +34,7 @@ export function Networks(props: { selectedId: string | null; onSelect: (id: stri
           </button>
         ))}
         <button className="btn small ghost import-btn" onClick={store.openImport}>
-          ⬆ {t("importNav")}
+          <IconUpload /> {t("importNav")}
         </button>
         <label className="check small">
           <input type="checkbox" checked={archived} onChange={(e) => setArchived(e.target.checked)} /> {t("showArchived")}
