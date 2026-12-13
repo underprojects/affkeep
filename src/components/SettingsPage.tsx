@@ -123,6 +123,9 @@ export function SettingsPage(props: { dataDir: string; onUpdateFound: (u: FoundU
           <button className="btn" onClick={doExport}>
             {t("exportBackup")}
           </button>
+          <button className="btn" onClick={store.openImport}>
+            ⬆ {t("importNav")}
+          </button>
         </div>
         <div className="row">
           <input type="password" placeholder={t("backupPassword")} value={restorePw} onChange={(e) => setRestorePw(e.target.value)} />

@@ -1,0 +1,3 @@
+Name,Login URL,Login,Password,Affiliate link,Link label,Payout days,Manual request,Threshold,Balance,Currency,Payout period,Hold days,Payout methods,Notes
+Example Network,https://example.com/login,me@example.com,,https://example.com/?ref=123,Main offer,"1, 15",yes,50,0,USD,14,7,USDT TRC20,Manager: @example
+Auto Pay Network,https://auto.example/login,me@example.com,,,,5,no,100,,EUR,7,,Wire,Pays automatically

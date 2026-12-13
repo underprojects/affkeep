@@ -11,6 +11,7 @@ import { checkForUpdate, type FoundUpdate } from "./lib/updates";
 import { About } from "./components/About";
 import { Calendar } from "./components/Calendar";
 import { Dashboard } from "./components/Dashboard";
+import { ImportWizard } from "./components/ImportWizard";
 import { NetworkForm } from "./components/NetworkForm";
 import { Networks } from "./components/Networks";
 import { PasswordGenerator } from "./components/PasswordGenerator";
@@ -21,6 +22,29 @@ import { hasSupportOptions } from "./components/Support";
 import { Unlock } from "./components/Unlock";
 import { UpdateDialog, WhatsNewDialog } from "./components/UpdateDialog";
 import { Toast } from "./components/ui";
+
+/** Sets a status on one payout day; requesting moves the balance into the amount. */
+function withStatus(d: VaultData, o: Occurrence, status: Payout["status"]): VaultData {
+  const n = d.networks.find((x) => x.id === o.network.id) ?? o.network;
+  const useBalance = status === "requested" && n.balance != null && n.balance > 0;
+  const p: Payout = {
+    id: o.payout?.id ?? uid(),
+    networkId: n.id,
+    // Off-schedule requests (balance reached the threshold) are ad-hoc.
+    dueDate: o.fromBalance ? null : o.payout?.dueDate ?? o.date,
+    status,
+    amount: o.payout?.amount ?? (useBalance ? n.balance : null),
+    currency: o.payout?.currency ?? n.currency,
+    requestedAt: status === "requested" ? todayISO() : o.payout?.requestedAt ?? null,
+    receivedAt: null,
+    note: o.payout?.note ?? "",
+  };
+  return {
+    ...d,
+    payouts: [...d.payouts.filter((x) => x.id !== p.id), p],
+    networks: useBalance ? d.networks.map((x) => (x.id === n.id ? { ...x, balance: 0, balanceUpdatedAt: todayISO() } : x)) : d.networks,
+  };
+}
 
 type View = "dashboard" | "networks" | "calendar" | "settings" | "about";
 
@@ -46,6 +70,7 @@ export default function App() {
   const [recommended, setRecommended] = useState<RecommendedData>(BUNDLED);
   const [toastText, setToastText] = useState<string | null>(null);
   const [genOpen, setGenOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
 
   // English is the default UI language; others are opt-in in Settings.
   const lang: Lang = settings?.language ?? "en";
@@ -146,29 +171,8 @@ export default function App() {
   );
 
   const quickStatus = useCallback(
-    (o: Occurrence, status: Payout["status"]) =>
-      updateData((d) => {
-        const n = o.network;
-        // Requesting moves the entered balance into the payout amount.
-        const useBalance = status === "requested" && n.balance != null && n.balance > 0;
-        const p: Payout = {
-          id: o.payout?.id ?? uid(),
-          networkId: n.id,
-          // Off-schedule requests (balance reached the threshold) are ad-hoc.
-          dueDate: o.fromBalance ? null : o.payout?.dueDate ?? o.date,
-          status,
-          amount: o.payout?.amount ?? (useBalance ? n.balance : null),
-          currency: o.payout?.currency ?? n.currency,
-          requestedAt: status === "requested" ? todayISO() : o.payout?.requestedAt ?? null,
-          receivedAt: null,
-          note: o.payout?.note ?? "",
-        };
-        return {
-          ...d,
-          payouts: [...d.payouts.filter((x) => x.id !== p.id), p],
-          networks: useBalance ? d.networks.map((x) => (x.id === n.id ? { ...x, balance: 0, balanceUpdatedAt: todayISO() } : x)) : d.networks,
-        };
-      }),
+    (list: Occurrence[], status: Payout["status"]) =>
+      updateData((d) => list.reduce((acc, o) => withStatus(acc, o, status), d)),
     [updateData],
   );
 
@@ -188,8 +192,10 @@ export default function App() {
         update: updateData,
         saveSettings,
         editPayout: (a) => setPayoutEdit({ network: a.network, dueDate: a.dueDate, existing: a.existing, status: a.status }),
-        markRequested: (o) => quickStatus(o, "requested"),
-        markSkipped: (o) => quickStatus(o, "skipped"),
+        markRequested: (o) => quickStatus([o], "requested"),
+        markManyRequested: (list) => quickStatus(list, "requested"),
+        markSkipped: (o) => quickStatus([o], "skipped"),
+        openImport: () => setImportOpen(true),
         undo: (o) => o.payout && updateData((d) => ({ ...d, payouts: d.payouts.filter((p) => p.id !== o.payout!.id) })),
         editNetwork: (n) => setEditing(n),
         showNetwork: (id) => {
@@ -308,6 +314,7 @@ export default function App() {
           />
         )}
         {genOpen && <PasswordGenerator onClose={() => setGenOpen(false)} />}
+        {importOpen && <ImportWizard onClose={() => setImportOpen(false)} />}
         {dialogs}
       </StoreContext.Provider>
     </I18nContext.Provider>

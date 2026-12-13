@@ -15,7 +15,7 @@ export function Networks(props: { selectedId: string | null; onSelect: (id: stri
   const list = store.data.networks
     .filter((n) => archived || !n.archived)
     .filter((n) => !q || (n.name + " " + n.notes + " " + n.payoutMethods).toLowerCase().includes(q.toLowerCase()))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
   const selected = store.data.networks.find((n) => n.id === props.selectedId) ?? list[0] ?? null;
 
   return (
@@ -32,6 +32,9 @@ export function Networks(props: { selectedId: string | null; onSelect: (id: stri
             {n.name}
           </button>
         ))}
+        <button className="btn small ghost import-btn" onClick={store.openImport}>
+          ⬆ {t("importNav")}
+        </button>
         <label className="check small">
           <input type="checkbox" checked={archived} onChange={(e) => setArchived(e.target.checked)} /> {t("showArchived")}
         </label>

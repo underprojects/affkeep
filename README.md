@@ -24,9 +24,13 @@ requested money this month. AffKeep tracks that for you.
 - **Network cards.** Login page (opens in your browser), login and password
   with copy buttons, any number of affiliate links with labels and notes,
   hold period, payout threshold, currency and payout methods.
+- **Import from CSV.** Move your spreadsheet in: columns are matched
+  automatically, with a preview and duplicate handling.
 - **Payout schedule.** Monthly on chosen days (e.g. 1st and 15th), weekly,
   every N days, or none. Networks that pay automatically are supported too.
-- **"Today" view and calendar.** What is ready to request, what you are
+- **"Today" view and calendar.** The calendar shows a count and coloured
+  status bar per day and lets you mark many payouts as requested at once.
+  Today lists what is ready to request, what you are
   waiting for (overdue first), what is accruing, what is coming in the next
   two weeks, and what you received this month.
 - **Clear statuses.** Accruing, Ready to request, Requested, Received and

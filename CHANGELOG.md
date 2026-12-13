@@ -17,6 +17,8 @@ for users, in plain language.
 - Manual balance entry: reaching the threshold makes a network Ready to request.
 - Payout period per network: requested payouts become Overdue when it passes.
 - User guide (docs/USER_GUIDE.md).
+- Import networks from CSV (Google Sheets, Excel) with column matching, preview and duplicate handling; downloadable template.
+- Calendar days show a count and status-coloured bar; day panel grouped by status with "Mark selected as requested".
 - "Support the project" section in About.
 - About: official website affkeep.com and a "Find affiliate programs" catalog link.
 - Automatic or manual updates, offline mode.

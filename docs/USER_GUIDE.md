@@ -11,6 +11,35 @@
 3. **Check the Today screen** whenever you open the app, or just wait for the
    daily reminder.
 
+## Importing from a spreadsheet
+
+If you keep your networks in Google Sheets or Excel, import them instead of
+typing them in:
+
+1. Save the sheet as CSV. Google Sheets: **File → Download → Comma-separated
+   values**. Excel: **File → Save As → CSV UTF-8**. Commas and semicolons both
+   work.
+2. In AffKeep: **Networks → Import from CSV** (also in Settings and on the
+   empty Today screen) → **Choose CSV file**.
+3. Check **Match columns**. AffKeep guesses each column from its header
+   (English and Russian names such as `Name`, `Login`, `Threshold`,
+   `Партнёрка`, `Минималка`). Fix any column with the dropdown or set it to
+   *ignore*. Only the network name is required.
+4. Choose what to do with networks that already exist (same name): **skip**
+   them, or **fill in their empty fields and add new links** (existing values
+   are never overwritten).
+5. Check the summary (new, update, skip, errors). Rows with errors are listed
+   with their line number and are not imported. Click **Import**.
+6. **Delete the CSV file** afterwards and empty the trash: it is not encrypted
+   and may contain passwords.
+
+Not sure about the format? Click **Download template** in the import window,
+or use [import-template.csv](import-template.csv). Columns: Name, Login URL,
+Login, Password, Affiliate link, Link label, Payout days (e.g. `1, 15`),
+Manual request (`yes`/`no`), Threshold, Balance, Currency, Payout period,
+Hold days, Payout methods, Notes. Imported networks get a monthly schedule on
+the given days (1st of the month if empty) and start reminders from today.
+
 ## What a network card holds
 
 | Field | What it is for |
@@ -71,6 +100,15 @@ by clicking the payout in the network's history.
 
 **Undo** removes the status you set and returns the payout day to its
 automatic status.
+
+## Calendar
+
+Each day shows how many payouts it has and a coloured bar split by status
+(red overdue, amber ready, blue requested, green received, gray the rest), so
+even 30 networks paying on the 15th stay readable. Click a day to open its
+list on the right, grouped by status. Tick the payouts you have requested (or
+**Select all**) and click **Mark selected as requested** to update them in one
+go.
 
 ## Reminders
 

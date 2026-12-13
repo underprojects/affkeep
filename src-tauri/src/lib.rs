@@ -173,6 +173,32 @@ async fn vault_import(
     Ok(text.to_string())
 }
 
+/// Reads a CSV file the user picked for import (max 5 MB, text only).
+#[tauri::command]
+fn read_import_file(path: String) -> CmdResult<String> {
+    let path = PathBuf::from(path);
+    let meta = std::fs::metadata(&path).map_err(err)?;
+    if meta.len() > 5 * 1024 * 1024 {
+        return Err("File is too large (max 5 MB)".into());
+    }
+    let bytes = std::fs::read(&path).map_err(err)?;
+    String::from_utf8(bytes).map_err(|_| "File is not UTF-8 text. In Excel use \"CSV UTF-8\".".to_string())
+}
+
+/// Saves the CSV import template to a path the user picked (.csv only).
+#[tauri::command]
+fn save_csv_file(path: String, content: String) -> CmdResult<()> {
+    let path = PathBuf::from(path);
+    let is_csv = path
+        .extension()
+        .map(|e| e.eq_ignore_ascii_case("csv"))
+        .unwrap_or(false);
+    if !is_csv {
+        return Err("Only .csv files can be saved".into());
+    }
+    std::fs::write(path, content).map_err(err)
+}
+
 #[tauri::command]
 fn settings_get(state: State<'_, AppState>) -> Settings {
     state.settings.lock().unwrap().clone()
@@ -388,6 +414,8 @@ pub fn run() {
             vault_change_password,
             vault_export,
             vault_import,
+            read_import_file,
+            save_csv_file,
             settings_get,
             settings_set,
             copy_text,

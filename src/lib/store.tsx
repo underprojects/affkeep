@@ -9,6 +9,8 @@ export interface Store {
   /** Opens the payout dialog for an occurrence or an ad-hoc payout. */
   editPayout: (args: { network: Network; dueDate: string | null; existing: Payout | null; status: Payout["status"] }) => void;
   markRequested: (o: Occurrence) => void;
+  markManyRequested: (list: Occurrence[]) => void;
+  openImport: () => void;
   markSkipped: (o: Occurrence) => void;
   undo: (o: Occurrence) => void;
   editNetwork: (n: Network | null) => void;

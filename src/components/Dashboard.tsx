@@ -23,9 +23,14 @@ export function Dashboard(props: { recommended: RecommendedData }) {
       <div className="page">
         <div className="empty-hero">
           <p>{t("noNetworks")}</p>
-          <button className="btn primary" onClick={() => store.editNetwork(null)}>
-            + {t("addNetwork")}
-          </button>
+          <div className="row center">
+            <button className="btn primary" onClick={() => store.editNetwork(null)}>
+              + {t("addNetwork")}
+            </button>
+            <button className="btn" onClick={store.openImport}>
+              ⬆ {t("importNav")}
+            </button>
+          </div>
         </div>
         <Recommended data={props.recommended} />
       </div>

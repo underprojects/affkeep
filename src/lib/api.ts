@@ -17,6 +17,8 @@ export const api = {
     invoke<void>("vault_change_password", { oldPassword, newPassword }),
   exportBackup: (path: string) => invoke<void>("vault_export", { path }),
   importBackup: (path: string, password: string) => invoke<string>("vault_import", { path, password }),
+  readImportFile: (path: string) => invoke<string>("read_import_file", { path }),
+  saveCsvFile: (path: string, content: string) => invoke<void>("save_csv_file", { path, content }),
   getSettings: () => invoke<Settings>("settings_get"),
   setSettings: (settings: Settings) => invoke<Settings>("settings_set", { settings }),
   /** Returns seconds until the clipboard is cleared (0 = not cleared). */
