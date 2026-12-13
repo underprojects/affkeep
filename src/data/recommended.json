@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "tracker",
+      "title": "Ad tracker",
+      "description": {
+        "en": "Track clicks, conversions and ROI across all your campaigns.",
+        "ru": "Трекер для учёта кликов, конверсий и ROI по всем кампаниям."
+      },
+      "url": "https://onlinemm.org/?utm_source=affkeep&utm_medium=app&utm_campaign=recommended_tracker"
+    }
+  ],
+  "about": {
+    "officialSite": "https://affkeep.com",
+    "programsUrl": "https://onlinemm.org/affiliate-programs/?utm_source=affkeep&utm_medium=app&utm_campaign=about"
+  }
+}
