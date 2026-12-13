@@ -20,6 +20,15 @@
 <meta property="og:description" content="Networks, payout statuses, CSV import, calendar and reminders, explained step by step.">
 <meta property="og:image" content="https://affkeep.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<!-- i18n:head -->
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="ru_RU">
+<link rel="alternate" hreflang="en" href="https://affkeep.com/guide/">
+<link rel="alternate" hreflang="es" href="https://affkeep.com/es/guide/">
+<link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/guide/">
+<link rel="alternate" hreflang="x-default" href="https://affkeep.com/guide/">
+<!-- /i18n:head -->
 <script src="/assets/site.js" defer></script>
 </head>
 <body>
@@ -39,6 +48,9 @@
       <a href="/#faq">FAQ</a>
     </nav>
     <div class="top-cta">
+      <!-- i18n:langs -->
+<nav class="langs" aria-label="Language"><a href="/guide/" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/es/guide/" hreflang="es" lang="es" title="Español">ES</a><a href="/ru/guide/" hreflang="ru" lang="ru" title="Русский">RU</a></nav>
+<!-- /i18n:langs -->
       <a class="btn sm ghost" href="https://github.com/underprojects/affkeep" rel="noopener">GitHub</a>
       <a class="btn sm pri" href="/#download">Download</a>
     </div>
@@ -119,8 +131,8 @@
         <tbody>
           <tr><td><span class="pill s-gray"><span class="dot"></span>Upcoming</span></td><td>The payout day is in the future.</td><td>Nothing yet.</td></tr>
           <tr><td><span class="pill s-gray"><span class="dot"></span>Accruing</span></td><td>The payout day has come, but the balance you entered is below the threshold.</td><td>Nothing. Update the balance when you check the network.</td></tr>
-          <tr><td><span class="pill s-amber"><span class="dot"></span>Ready to request</span></td><td>The payout day has come and the threshold is reached (or you have not entered a balance). Also shown as soon as the balance you enter reaches the threshold, even between payout days.</td><td>Log in to the network, request the payout, then click <strong>Requested</strong>.</td></tr>
-          <tr><td><span class="pill s-blue"><span class="dot"></span>Requested</span></td><td>You requested the payout (or the network pays automatically) and the payout period has not passed yet. The card shows the date the money is expected by.</td><td>Wait. When the money arrives, click <strong>Received</strong> and enter the amount.</td></tr>
+          <tr><td><span class="pill s-amber"><span class="dot"></span>Ready to request</span></td><td>The payout day has come and the threshold is reached (or you have not entered a balance). Also shown as soon as the balance you enter reaches the threshold, even between payout days.</td><td>Log in to the network, request the payout, then click <strong data-ui>Requested</strong>.</td></tr>
+          <tr><td><span class="pill s-blue"><span class="dot"></span>Requested</span></td><td>You requested the payout (or the network pays automatically) and the payout period has not passed yet. The card shows the date the money is expected by.</td><td>Wait. When the money arrives, click <strong data-ui>Received</strong> and enter the amount.</td></tr>
           <tr><td><span class="pill s-green"><span class="dot"></span>Received</span></td><td>The money arrived.</td><td>Nothing. It counts in "Received this month".</td></tr>
           <tr><td><span class="pill s-red"><span class="dot"></span>Overdue</span></td><td>The payout period after your request has passed and you have not marked the payout as received.</td><td>Check the network and your wallet. If the money is not there, contact your manager at the network.</td></tr>
         </tbody>
@@ -140,7 +152,7 @@ you click Requested
   └─ today &gt; request date + payout period ........... Overdue
 you click Received .................................. Received</code></pre>
       <p>For networks that pay automatically there is nothing to request: on the payout day the status goes straight to <strong>Requested</strong>, and to <strong>Overdue</strong> if the money does not arrive within the payout period.</p>
-      <p>When you click <strong>Requested</strong>, the current balance you entered is used as the payout amount and the balance is reset to 0. You can change the amount later by clicking the payout in the network's history.</p>
+      <p>When you click <strong data-ui>Requested</strong>, the current balance you entered is used as the payout amount and the balance is reset to 0. You can change the amount later by clicking the payout in the network's history.</p>
       <p><strong>Undo</strong> removes the status you set and returns the payout day to its automatic status.</p>
 
       <h2 id="calendar">Calendar</h2>

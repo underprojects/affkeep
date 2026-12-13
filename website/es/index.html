@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AffKeep: calendario de pagos y gestor de contraseñas gratis para afiliados</title>
+<meta name="description" content="AffKeep es una app de escritorio gratuita y de código abierto para afiliados. Guarda tus redes de afiliados, accesos, enlaces de afiliado y fechas de pago en una bóveda cifrada en tu propio ordenador, con recordatorios cuando toca solicitar un pago. Windows, macOS, Linux.">
+<link rel="canonical" href="https://affkeep.com/es/">
+<meta name="theme-color" content="#0f1113">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AffKeep">
+<meta property="og:url" content="https://affkeep.com/es/">
+<meta property="og:title" content="AffKeep: no vuelvas a olvidar solicitar un pago">
+<meta property="og:description" content="Bóveda de escritorio gratuita y de código abierto para afiliados: redes, accesos, enlaces de afiliado y un calendario de pagos con recordatorios. Cifrado en tu ordenador.">
+<meta property="og:image" content="https://affkeep.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La app AffKeep con pagos listos para solicitar, solicitados y recibidos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AffKeep: no vuelvas a olvidar solicitar un pago">
+<meta name="twitter:description" content="Bóveda de escritorio gratuita y de código abierto para afiliados. Redes, accesos, enlaces de afiliado y calendario de pagos, cifrados en tu ordenador.">
+<meta name="twitter:image" content="https://affkeep.com/og-image.png">
+
+<!-- i18n:head -->
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<link rel="alternate" hreflang="en" href="https://affkeep.com/">
+<link rel="alternate" hreflang="es" href="https://affkeep.com/es/">
+<link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/">
+<link rel="alternate" hreflang="x-default" href="https://affkeep.com/">
+<!-- /i18n:head -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AffKeep",
+  "url": "https://affkeep.com/",
+  "description": "App de escritorio gratuita y de código abierto para afiliados: redes, accesos, enlaces de afiliado y un calendario de pagos con recordatorios, guardados en una bóveda cifrada en tu ordenador.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "downloadUrl": "https://github.com/underprojects/affkeep/releases/latest",
+  "codeRepository": "https://github.com/underprojects/affkeep"
+}
+</script>
+<!-- Analytics: turn on Cloudflare Web Analytics in the Pages project (no code, no cookies).
+     For another tool, paste its snippet here and update /privacy/. -->
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/es/" aria-label="Inicio de AffKeep">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#10b981"/><circle cx="16" cy="16.5" r="6.2" fill="none" stroke="#03140d" stroke-width="2"/><path d="M16 19.6v-6.2m-2.6 2.6 2.6-2.6 2.6 2.6" fill="none" stroke="#03140d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      AffKeep
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#features">Funciones</a>
+      <a href="#security">Seguridad</a>
+      <a href="#how">Cómo funciona</a>
+      <a href="/es/guide/">Guía</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="top-cta">
+      <!-- i18n:langs -->
+<nav class="langs" aria-label="Idioma"><a href="/" hreflang="en" lang="en" title="English">EN</a><a href="/es/" hreflang="es" lang="es" title="Español" aria-current="true">ES</a><a href="/ru/" hreflang="ru" lang="ru" title="Русский">RU</a></nav>
+<!-- /i18n:langs -->
+      <a class="btn sm ghost" href="https://github.com/underprojects/affkeep" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub
+      </a>
+      <a class="btn sm pri" href="#download">Descargar</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">
+        <span class="tag"><span class="d"></span>Gratis para siempre</span>
+        <span class="tag">Código abierto</span>
+        <span class="tag">Windows · macOS · Linux</span>
+      </div>
+      <h1>Nunca más olvides <em>solicitar un pago</em>.</h1>
+      <p class="lead">AffKeep es una bóveda de escritorio gratuita para afiliados. Todas tus redes, accesos, enlaces de afiliado y fechas de pago en un solo lugar, cifrados en tu propio ordenador, con un aviso cuando toca retirar el dinero.</p>
+      <div class="cta">
+        <a class="btn pri lg" href="#download" data-dl-primary>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          <span data-dl-label>Descargar gratis</span>
+        </a>
+        <a class="btn lg" href="#screens">Ver la app</a>
+      </div>
+      <ul class="promise">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sin cuenta</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sin nube ni rastreo</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Funciona sin conexión</li>
+      </ul>
+    </div>
+
+    <!-- Illustration of the Today screen (HTML, not a photo) -->
+    <div class="win" role="img" aria-label="Pantalla Hoy de AffKeep: dos pagos listos para solicitar, uno solicitado y uno atrasado">
+      <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>AffKeep</span></div>
+      <div class="win-body" aria-hidden="true">
+        <div class="w-side">
+          <div class="w-logo"><svg viewBox="0 0 32 32"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#10b981"/><circle cx="16" cy="16.5" r="6.2" fill="none" stroke="#03140d" stroke-width="2"/><path d="M16 19.6v-6.2m-2.6 2.6 2.6-2.6 2.6 2.6" fill="none" stroke="#03140d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>AffKeep</div>
+          <div class="w-nav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7zm0 0 2.5-3h11"/></svg>Hoy</div>
+          <div class="w-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Redes</div>
+          <div class="w-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</div>
+          <div class="w-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3m-6 0 2 2"/></svg>Generador de contraseñas</div>
+        </div>
+        <div class="w-main">
+          <div class="w-head"><b>Hoy</b><span class="sp"></span><span class="w-btn w-hide-sm">Buscar…</span><span class="w-btn pri">+ Añadir red</span></div>
+          <div class="w-kpis">
+            <div class="w-card w-kpi s-amber"><small><span class="dot"></span>Listo para solicitar</small><strong>$1,240</strong></div>
+            <div class="w-card w-kpi s-blue"><small><span class="dot"></span>Solicitado, en espera</small><strong>$860</strong></div>
+            <div class="w-card w-kpi s-green"><small><span class="dot"></span>Recibido este mes</small><strong style="color: var(--green)">$3,415</strong></div>
+          </div>
+          <div class="w-card">
+            <div class="w-row s-amber"><span class="w-av" style="background:#7c5cff">CA</span><div class="nm"><b>CPA Alpha</b> <span class="pill"><span class="dot"></span>Listo para solicitar</span><div>Saldo $780 · mínimo $50 · USDT TRC20</div></div><span class="w-amt">$780</span><span class="w-btn pri w-hide-sm">Marcar como solicitado</span></div>
+            <div class="w-row s-amber"><span class="w-av" style="background:#0ea5e9">LN</span><div class="nm"><b>Lead Nation</b> <span class="pill"><span class="dot"></span>Listo para solicitar</span><div>Día de pago hoy · transferencia</div></div><span class="w-amt">$460</span><span class="w-btn pri w-hide-sm">Marcar como solicitado</span></div>
+            <div class="w-row s-red"><span class="w-av" style="background:#e11d48">OB</span><div class="nm"><b>Offer Bay</b> <span class="pill"><span class="dot"></span>Atrasado</span><div>Solicitado el 25 nov · esperado para el 9 dic</div></div><span class="w-amt">$310</span><span class="w-btn w-hide-sm">Marcar como recibido</span></div>
+            <div class="w-row s-blue"><span class="w-av" style="background:#f59e0b">GN</span><div class="nm"><b>Gamma Net</b> <span class="pill"><span class="dot"></span>Solicitado</span><div>Esperado para el 18 dic</div></div><span class="w-amt">$550</span><span class="w-btn w-hide-sm">Marcar como recibido</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Problem -->
+<section class="blk" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Por qué AffKeep</span>
+      <h2 id="why-h">Diez redes. Diez reglas de pago distintas. Una hoja de cálculo que siempre está desactualizada.</h2>
+      <p>Muchas redes de afiliados guardan tus ganancias en su saldo hasta que las solicitas. Cada una tiene su periodo de retención, su pago mínimo y sus días de pago. Si se te pasa la ventana de solicitud, tu dinero espera otras dos semanas u otro mes.</p>
+    </div>
+    <div class="pain">
+      <div class="card"><strong>¿Dónde</strong><p>tenía que solicitar el pago esta semana y ya lo hice?</p></div>
+      <div class="card"><strong>¿Qué</strong><p>acceso, contraseña y enlace de afiliado son de cada red y oferta?</p></div>
+      <div class="card"><strong>¿Cuándo</strong><p>debía llegar este pago y ya es hora de escribir a mi mánager?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="blk" id="features" aria-labelledby="feat-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Funciones</span>
+      <h2 id="feat-h">Todo sobre tus redes de afiliados, en un solo lugar tranquilo</h2>
+      <p>Para afiliados que trabajan con muchas redes CPA y de afiliación a la vez.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Fichas de redes</h3><p>Página de acceso, usuario y contraseña, retención, pago mínimo, moneda y métodos de pago de cada red.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><h3>Tus enlaces de afiliado a un clic</h3><p>Todos los enlaces que quieras por red, con nombre y nota. Copia el correcto con un clic o encuéntralo con la búsqueda.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Calendario de pagos</h3><p>Mensual en los días que elijas (como el 1 y el 15), semanal o cada N días. Todos los pagos del mes de un vistazo.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h3>Recordatorios</h3><p>Una notificación al día cuando un pago está listo para solicitar o atrasado, incluso con la app en la bandeja del sistema.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7zm0 0 2.5-3h11"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></div><h3>Dinero en camino</h3><p>La pantalla Hoy muestra qué solicitar, qué estás esperando (primero lo atrasado) y qué recibiste este mes.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><h3>Importa tu hoja de cálculo</h3><p>Trae tu lista de Google Sheets o Excel en CSV. Las columnas se emparejan solas, con vista previa.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-4 4 3 3m-6 0 2 2"/></svg></div><h3>Generador de contraseñas</h3><p>Contraseñas seguras de hasta 64 caracteres, con los tipos de caracteres que elijas y un indicador de seguridad.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Copias de seguridad y actualizaciones</h3><p>Copia cifrada y restauración en dos clics. Las actualizaciones llegan con un breve «Novedades», automáticamente o cuando tú decidas.</p></div>
+    </div>
+    <div class="legend" aria-label="Estados de pago">
+      <span class="pill s-gray"><span class="dot"></span>Acumulando</span>
+      <span class="pill s-amber"><span class="dot"></span>Listo para solicitar</span>
+      <span class="pill s-blue"><span class="dot"></span>Solicitado</span>
+      <span class="pill s-green"><span class="dot"></span>Recibido</span>
+      <span class="pill s-red"><span class="dot"></span>Atrasado</span>
+    </div>
+    <p class="mute" style="margin-top: 14px; font-size: 15px;">Cada pago tiene un estado claro, según tu saldo, el pago mínimo de la red y su plazo de pago. <a href="/es/guide/#statuses">Cómo funcionan los estados</a></p>
+  </div>
+</section>
+
+<!-- Screens -->
+<section class="blk" id="screens" aria-labelledby="scr-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Dentro de la app</span>
+      <h2 id="scr-h">Un vistazo rápido</h2>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Pantallas de la app">
+      <button class="tab" role="tab" id="t-net" aria-controls="p-net" aria-selected="true">Ficha de red</button>
+      <button class="tab" role="tab" id="t-cal" aria-controls="p-cal" aria-selected="false" tabindex="-1">Calendario</button>
+      <button class="tab" role="tab" id="t-gen" aria-controls="p-gen" aria-selected="false" tabindex="-1">Generador de contraseñas</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-net" aria-labelledby="t-net">
+      <div class="win" role="img" aria-label="Ficha de red con acceso, contraseña, enlaces de afiliado y ajustes de pago">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>AffKeep · Redes</span></div>
+        <div class="w-main" aria-hidden="true" style="padding: 22px 24px;">
+          <div class="w-head"><span class="w-av" style="background:#7c5cff; width:38px; height:38px; font-size:13px">CA</span><b>CPA Alpha</b><span class="pill s-amber"><span class="dot"></span>Listo para solicitar</span><span class="sp"></span><span class="w-btn">Abrir página de acceso</span><span class="w-btn w-hide-sm">Editar</span></div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+            <div class="w-card">
+              <b>Acceso</b>
+              <div class="f-row"><span class="k">Página de acceso</span><span class="v mono">https://cpa-alpha.example/login</span></div>
+              <div class="f-row"><span class="k">Usuario</span><span class="v">me@mymail.example</span><span class="w-btn">Copiar</span></div>
+              <div class="f-row"><span class="k">Contraseña</span><span class="v mono">••••••••••••••</span><span class="w-btn">Copiar</span></div>
+              <b style="display:block; margin-top:12px">Mis enlaces de afiliado</b>
+              <div class="f-row"><span class="k">Nutra · FB</span><span class="v mono">https://cpa-alpha.example/?ref=4821&amp;s=fb</span><span class="w-btn">Copiar</span></div>
+              <div class="f-row"><span class="k">Dating · TikTok</span><span class="v mono">https://cpa-alpha.example/?ref=4821&amp;s=tt</span><span class="w-btn">Copiar</span></div>
+            </div>
+            <div class="w-card">
+              <b>Pagos</b>
+              <div class="f-row"><span class="k">Calendario</span><span class="v">Mensual, los días 1 y 15</span></div>
+              <div class="f-row"><span class="k">Solicitud</span><span class="v">Manual, en el panel de la red</span></div>
+              <div class="f-row"><span class="k">Retención</span><span class="v">7 días</span></div>
+              <div class="f-row"><span class="k">Pago mínimo</span><span class="v">$50</span></div>
+              <div class="f-row"><span class="k">Saldo actual</span><span class="v"><b>$780</b> <span class="mute">· actualizado hoy</span></span></div>
+              <div class="f-row"><span class="k">Paga en</span><span class="v">14 días tras la solicitud</span></div>
+              <div class="f-row"><span class="k">Métodos</span><span class="v">USDT TRC20, Wire</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="cap">Los accesos y contraseñas se guardan cifrados. Una contraseña copiada se borra del portapapeles a los 30 segundos.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-cal" aria-labelledby="t-cal" hidden>
+      <div class="win" role="img" aria-label="Calendario mensual de pagos con el número de pagos y una barra de colores por estado en cada día">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>AffKeep · Calendario</span></div>
+        <div class="w-main" aria-hidden="true" style="padding: 22px 24px;">
+          <div class="w-head"><b>Diciembre 2026</b><span class="sp"></span><span class="w-btn">‹</span><span class="w-btn">Hoy</span><span class="w-btn">›</span></div>
+          <div class="cal" data-cal></div>
+        </div>
+      </div>
+      <p class="cap">Cada día muestra cuántos pagos tiene y una barra de colores por estado. Haz clic en un día para marcar muchos pagos como solicitados a la vez.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-gen" aria-labelledby="t-gen" hidden>
+      <div class="win" role="img" aria-label="Generador de contraseñas con opciones de longitud y tipos de caracteres" style="max-width: 640px;">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>AffKeep · Generador de contraseñas</span></div>
+        <div class="w-main" aria-hidden="true" style="padding: 22px 24px;">
+          <div class="w-head"><b>Generador de contraseñas</b></div>
+          <div class="gen-out">v7#Qm2!pLx9@Tr4&amp;Wz</div>
+          <div style="display:flex; align-items:center; gap:10px"><span class="mute" style="font-size:12px">Seguridad</span><div class="meter" style="flex:1"><i></i></div><b style="color:var(--green); font-size:12px">Fuerte</b></div>
+          <div class="f-row"><span class="k">Longitud</span><span class="v"><b>20</b> <span class="mute">(de 8 a 64)</span></span></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px"><span class="chk"><i></i>A–Z</span><span class="chk"><i></i>a–z</span><span class="chk"><i></i>0–9</span><span class="chk"><i></i>!@#$</span><span class="chk"><i></i>Evitar parecidos (l, 1, O, 0)</span></div>
+          <div style="display:flex; gap:8px"><span class="w-btn pri">Copiar</span><span class="w-btn">Generar otra</span></div>
+        </div>
+      </div>
+      <p class="cap">Se genera en tu ordenador con el generador aleatorio seguro del sistema. No se envía a ninguna parte.</p>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="blk" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Cómo funciona</span>
+      <h2 id="how-h">Listo en cinco minutos</h2>
+    </div>
+    <ol class="steps">
+      <li class="card"><h3>Crea tu bóveda</h3><p>Instala AffKeep y elige una contraseña maestra. Cifra todo en tu ordenador.</p></li>
+      <li class="card"><h3>Añade tus redes</h3><p>Rellena una ficha por cada red o importa tu hoja de cálculo en CSV. <a href="/csv-template.csv" download>Plantilla CSV</a></p></li>
+      <li class="card"><h3>Sigue los recordatorios</h3><p>Cuando un pago esté listo, solicítalo en la red, pulsa <b data-ui>Solicitado</b>y luego <b data-ui>Recibido</b> cuando llegue el dinero.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Security -->
+<section class="blk" id="security" aria-labelledby="sec-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Seguridad y privacidad</span>
+      <h2 id="sec-h">Tus accesos se quedan en tu ordenador. Punto.</h2>
+      <p>AffKeep no tiene servidores con tus datos, ni cuentas, ni sincronización en la nube. No hay nada que podamos filtrar, vender o perder.</p>
+    </div>
+    <div class="sec-grid">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Cifrado, en local</h3><p>Redes, contraseñas, enlaces e historial de pagos viven en un único archivo cifrado en tu disco, que solo abre tu contraseña maestra.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4.2-2.5M12 20h.01M19 13a10 10 0 0 0-2.3-1.7M2 8.8a15 15 0 0 1 4.2-2.7M22 8.8A15 15 0 0 0 10.7 5"/></svg></div><h3>Modo sin conexión</h3><p>La app solo se conecta para buscar actualizaciones y refrescar la lista de herramientas. Un interruptor desactiva ambas cosas.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div><h3>Código abierto</h3><p>Todo el código es público en GitHub, así que cualquiera puede comprobar qué hace la app con tus datos.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Bloqueo automático</h3><p>La bóveda se bloquea tras unos minutos de inactividad y al cerrar la ventana a la bandeja.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></div><h3>Borrado del portapapeles</h3><p>Una contraseña copiada desaparece del portapapeles a los 30 segundos.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Sin telemetría</h3><p>Sin analítica, informes de errores ni rastreo de uso en la app. Los enlaces de socios siempre se abren en tu navegador.</p></div>
+    </div>
+    <p class="tech">Para curiosos técnicos: la clave se deriva de tu contraseña maestra con Argon2id (exige mucha memoria y frena los intentos de adivinarla), y la bóveda se cifra con XChaCha20-Poly1305, que además detecta cualquier manipulación. Detalles en <a href="https://github.com/underprojects/affkeep/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>.</p>
+  </div>
+</section>
+
+<!-- Download -->
+<section class="blk" id="download" aria-labelledby="dl-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Descargar</span>
+      <h2 id="dl-h">Gratis para Windows, macOS y Linux</h2>
+      <p>Sin registro. Los instaladores se descargan directamente de GitHub Releases del proyecto.</p>
+    </div>
+    <div class="dl">
+      <div class="card" data-os="windows">
+        <div class="os"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.3 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg><h3>Windows</h3></div>
+        <p class="mute">Windows 10 y 11, 64 bits.</p>
+        <div class="files">
+          <a class="btn pri" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="win-exe"><span>Instalador</span><small>.exe</small></a>
+          <a class="btn" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="win-msi"><span>Paquete MSI</span><small>.msi</small></a>
+        </div>
+      </div>
+      <div class="card" data-os="mac">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg><h3>macOS</h3></div>
+        <p class="mute">Mac con Apple Silicon e Intel.</p>
+        <div class="files">
+          <a class="btn pri" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="mac-arm"><span>Apple Silicon (M1–M4)</span><small>.dmg</small></a>
+          <a class="btn" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="mac-intel"><span>Intel</span><small>.dmg</small></a>
+        </div>
+      </div>
+      <div class="card" data-os="linux">
+        <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><h3>Linux</h3></div>
+        <p class="mute">Ubuntu, Debian, Fedora y la mayoría de distribuciones.</p>
+        <div class="files">
+          <a class="btn pri" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="linux-appimage"><span>AppImage</span><small>.AppImage</small></a>
+          <a class="btn" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="linux-deb"><span>Debian / Ubuntu</span><small>.deb</small></a>
+          <a class="btn" href="https://github.com/underprojects/affkeep/releases/latest" data-asset="linux-rpm"><span>Fedora / openSUSE</span><small>.rpm</small></a>
+        </div>
+      </div>
+    </div>
+    <p class="ver" data-version>Todas las versiones y novedades están en la <a href="https://github.com/underprojects/affkeep/releases" rel="noopener">página de GitHub Releases</a>.</p>
+    <div class="warn"><b>Primer inicio:</b> las primeras versiones aún no tienen firma digital. En Windows, si ves «Windows protegió su PC», haz clic en <b>Más información → Ejecutar de todas formas</b>. En macOS, la primera vez haz clic derecho en la app y elige <b>Abrir</b> . <a href="/es/guide/#install">Ayuda paso a paso</a></div>
+  </div>
+</section>
+
+<!-- Find programs -->
+<section class="blk" aria-labelledby="prog-h">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2 id="prog-h">¿Buscas nuevos programas de afiliados?</h2>
+        <p>Explora un catálogo de redes CPA y programas de afiliados por vertical, modelo de pago y método de cobro en nuestro sitio asociado onlinemm.org.</p>
+      </div>
+      <a class="btn pri lg" href="https://onlinemm.org/affiliate-programs/?utm_source=affkeep&amp;utm_medium=site&amp;utm_content=es&amp;utm_campaign=home" rel="noopener" target="_blank">Buscar programas de afiliados
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Support -->
+<section class="blk" id="support" aria-labelledby="sup-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">Apoya el proyecto</span>
+      <h2 id="sup-h">Gratis para siempre, gracias a sus usuarios</h2>
+      <p>AffKeep no tiene versión de pago ni suscripciones. El desarrollo se financia con enlaces de socios claramente marcados en la app y con donaciones. Así puedes ayudar:</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Dale una estrella en GitHub</h3><p>Las estrellas ayudan a otros afiliados a encontrar el proyecto.</p><p style="margin-top:16px"><a class="btn sm" href="https://github.com/underprojects/affkeep" rel="noopener">★ Estrella en GitHub</a></p></div>
+      <div class="card"><h3>Patrocina el desarrollo</h3><p>Una pequeña donación mensual o única paga nuevas funciones y la firma digital.</p><p style="margin-top:16px"><a class="btn sm" href="https://github.com/sponsors/underprojects" rel="noopener">♥ Patrocinar</a></p></div>
+      <div class="card"><h3>Comparte y sugiere</h3><p>Cuéntaselo a un colega, informa de un error o sugiere una función o una plantilla de red.</p><p style="margin-top:16px"><a class="btn sm" href="https://github.com/underprojects/affkeep/issues/new" rel="noopener">Abrir un issue</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="blk" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">FAQ</span>
+      <h2 id="faq-h">Preguntas frecuentes</h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿AffKeep es gratis de verdad?</summary><div class="a"><p>Sí. No hay versión Pro, ni suscripción, ni clave de licencia, y las funciones futuras también serán gratis. El proyecto se financia con los enlaces de socios del bloque «Herramientas recomendadas» de la app (siempre marcados con claridad) y con donaciones.</p></div></details>
+      <details><summary>¿Dónde se guardan mis datos?</summary><div class="a"><p>Solo en tu ordenador, en un único archivo cifrado. No hay cuenta ni sincronización en la nube, así que nadie más, ni siquiera nosotros, puede ver tus redes, accesos o ganancias.</p></div></details>
+      <details><summary>¿Y si olvido la contraseña maestra?</summary><div class="a"><p>No se puede recuperar ni restablecer: eso es lo que protege tu bóveda. Elige una frase que recuerdes, apúntala en un lugar seguro y haz una copia en Ajustes → Copia de seguridad.</p></div></details>
+      <details><summary>¿AffKeep entra en las redes o lee mis saldos?</summary><div class="a"><p>Todavía no. Ahora introduces el saldo cuando revisas una red, y la ficha muestra cuándo se actualizó. Los conectores API gratuitos para las plataformas de redes más populares están en la <a href="https://github.com/underprojects/affkeep/blob/main/ROADMAP.md" rel="noopener">hoja de ruta</a>.</p></div></details>
+      <details><summary>¿Funciona sin internet?</summary><div class="a"><p>Sí, del todo. La app solo se conecta para buscar actualizaciones y refrescar la lista «Herramientas recomendadas», y el modo sin conexión en Ajustes desactiva ambas cosas.</p></div></details>
+      <details><summary>Windows dice «Windows protegió su PC». ¿Es seguro?</summary><div class="a"><p>El aviso aparece porque las primeras versiones aún no tienen firma digital (los certificados son caros y están en la lista de metas de las donaciones). Haz clic en <b>Más información → Ejecutar de todas formas</b>. Los instaladores se compilan automáticamente a partir del código público en GitHub.</p></div></details>
+      <details><summary>¿Puedo traer mis redes desde una hoja de cálculo?</summary><div class="a"><p>Sí. Guarda tu tabla de Google Sheets o Excel como CSV y usa Redes → Importar desde CSV. Se reconocen nombres de columnas en inglés y ruso. Si quieres, parte de la <a href="/csv-template.csv" download>Plantilla CSV</a> .</p></div></details>
+      <details><summary>¿Puedo usarla en dos ordenadores?</summary><div class="a"><p>Haz una copia cifrada en un ordenador y restáurala en el otro. No hay sincronización automática, a propósito.</p></div></details>
+      <details><summary>¿Hay versión para móvil?</summary><div class="a"><p>Todavía no. AffKeep es una app de escritorio para Windows, macOS y Linux. La versión móvil está prevista para más adelante.</p></div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/es/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#10b981"/><circle cx="16" cy="16.5" r="6.2" fill="none" stroke="#03140d" stroke-width="2"/><path d="M16 19.6v-6.2m-2.6 2.6 2.6-2.6 2.6 2.6" fill="none" stroke="#03140d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>AffKeep</a>
+      <p style="margin-top:12px">Calendario de pagos y gestor de contraseñas gratuito y de código abierto para afiliados.</p>
+      <p class="fine">© <span data-year>2026</span> AffKeep. Licencia <a href="https://github.com/underprojects/affkeep/blob/main/LICENSE" rel="noopener">AGPL-3.0</a>.</p>
+    </div>
+    <div><h3>Producto</h3><ul><li><a href="/es/#features">Funciones</a></li><li><a href="/es/#download">Descargar</a></li><li><a href="/es/#security">Seguridad</a></li><li><a href="https://github.com/underprojects/affkeep/releases" rel="noopener">Novedades</a></li></ul></div>
+    <div><h3>Ayuda</h3><ul><li><a href="/es/guide/">Guía de uso</a></li><li><a href="/es/#faq">FAQ</a></li><li><a href="/csv-template.csv" download>Plantilla CSV</a></li><li><a href="https://github.com/underprojects/affkeep/issues" rel="noopener">Informar de un problema</a></li></ul></div>
+    <div><h3>Proyecto</h3><ul><li><a href="https://github.com/underprojects/affkeep" rel="noopener">GitHub</a></li><li><a href="/es/#support">Apoya el proyecto</a></li><li><a href="https://onlinemm.org/affiliate-programs/?utm_source=affkeep&amp;utm_medium=site&amp;utm_content=es&amp;utm_campaign=footer" rel="noopener" target="_blank">Programas de afiliados</a></li><li><a href="/es/privacy/">Privacidad</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>
