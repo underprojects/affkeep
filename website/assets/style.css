@@ -265,6 +265,7 @@ footer { border-top: 1px solid var(--line); padding: 48px 0 56px; color: var(--m
 .langs { position: relative; }
 .langs summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; color: var(--mute); font-size: 13px; font-weight: 600; cursor: pointer; user-select: none; }
 .langs summary::-webkit-details-marker { display: none; }
+.langs summary::marker { content: ""; }
 .langs summary:hover, .langs[open] summary { color: var(--ink); background: var(--hover); }
 .langs summary:focus-visible { outline: 2px solid var(--acc, #10b981); outline-offset: 2px; }
 .langs ul { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 160px; margin: 0; padding: 6px; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.35); }

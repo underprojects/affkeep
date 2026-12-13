@@ -12,6 +12,7 @@ regenerates website/sitemap.xml.
 It stops with a list of any English text that has no translation, so new
 copy on the English site cannot ship untranslated.
 """
+import hashlib
 import importlib, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -138,6 +139,18 @@ def localize_links(html, lang):
     return html
 
 
+ASSETS = ("assets/style.css", "assets/site.js")
+
+
+def version_assets(html):
+    """Cache-busting: /assets/style.css -> /assets/style.css?v=<content hash>.
+    _headers caches /assets/* for a week, so a changed file needs a new URL."""
+    for a in ASSETS:
+        h = hashlib.sha256(open(os.path.join(SITE, a), "rb").read()).hexdigest()[:10]
+        html = re.sub(r'(["\'])/' + re.escape(a) + r'(\?v=[0-9a-f]+)?\1', r'\1/' + a + "?v=" + h + r'\1', html)
+    return html
+
+
 def build(check=False):
     mods = {l: importlib.import_module(l) for l in LANGS if l != "en"}
     outputs = {}
@@ -145,7 +158,8 @@ def build(check=False):
     for page in PAGES:
         src_path = os.path.join(SITE, page)
         src = open(src_path, encoding="utf-8").read()
-        en = set_block(src, "head", head_block("en", page))
+        en = version_assets(src)
+        en = set_block(en, "head", head_block("en", page))
         en = set_block(en, "langs", switcher("en", page, "Language"))
         outputs[src_path] = en
         for lang, mod in mods.items():
