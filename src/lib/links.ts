@@ -54,7 +54,7 @@ export function validateRecommended(raw: unknown): RecommendedData | null {
     if (!id || !title || !isHttps(i.url)) continue;
     const description: Partial<Record<Lang, string>> = {};
     const d = (i.description ?? {}) as Record<string, unknown>;
-    for (const l of ["en", "ru"] as Lang[]) {
+    for (const l of ["en", "ru", "es"] as Lang[]) {
       const v = str(d[l], 160);
       if (v) description[l] = v;
     }

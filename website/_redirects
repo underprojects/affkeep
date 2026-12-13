@@ -4,3 +4,13 @@
 /releases  https://github.com/underprojects/affkeep/releases/latest  302
 /sponsor   https://github.com/sponsors/underprojects  302
 /programs  https://onlinemm.org/affiliate-programs/?utm_source=affkeep&utm_medium=site&utm_campaign=shortlink  302
+
+# Partner links (affiliate). Direct to the original ref links, so clicks from
+# AffKeep are counted separately from onlinemm.org. Change a ref here.
+/go/adsbridge    https://partner.adsbridge.com/registration?hash=e9602b0d828d01be  302
+/go/octobrowser  https://octobrowser.org/signup/?p=186324  302
+/go/asocks       https://asocks.com/c/OHhEx-/           302
+# Generic aliases by tool type
+/go/tracker      /go/adsbridge    302
+/go/antidetect   /go/octobrowser  302
+/go/proxy        /go/asocks       302

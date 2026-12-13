@@ -11,6 +11,14 @@ Rules enforced by the app: at most 6 items, `https://` URLs only, titles up
 to 60 characters, descriptions up to 160 characters. Links always open in the
 system browser and are marked as partner links in the UI.
 
+## Partner link URLs
+
+Item URLs point to short links on the site, e.g. `https://affkeep.com/go/adsbridge`.
+They are 302 redirects in `website/_redirects` straight to the original ref
+links, so clicks from AffKeep are counted on their own (not through onlinemm.org).
+To change a ref, edit `_redirects`; no app release is needed. Descriptions:
+`en`, `ru` and `es`.
+
 ## About links
 
 `about.programsUrl` is the "Find affiliate programs" button in About (partner
