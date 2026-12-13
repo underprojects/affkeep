@@ -2,13 +2,34 @@
   "version": 1,
   "items": [
     {
-      "id": "tracker",
-      "title": "Ad tracker",
+      "id": "adsbridge",
+      "title": "AdsBridge",
       "description": {
-        "en": "Track clicks, conversions and ROI across all your campaigns.",
-        "ru": "Трекер для учёта кликов, конверсий и ROI по всем кампаниям."
+        "en": "Ad tracker: clicks, conversions and ROI for every campaign in one place.",
+        "ru": "Трекер: клики, конверсии и ROI по всем кампаниям в одном месте.",
+        "es": "Tracker: clics, conversiones y ROI de todas tus campañas en un solo lugar."
       },
-      "url": "https://onlinemm.org/?utm_source=affkeep&utm_medium=app&utm_campaign=recommended_tracker"
+      "url": "https://affkeep.com/go/adsbridge"
+    },
+    {
+      "id": "octobrowser",
+      "title": "Octo Browser",
+      "description": {
+        "en": "Antidetect browser for running many ad and affiliate accounts safely.",
+        "ru": "Антидетект-браузер, чтобы безопасно вести много аккаунтов.",
+        "es": "Navegador antidetección para gestionar muchas cuentas con seguridad."
+      },
+      "url": "https://affkeep.com/go/octobrowser"
+    },
+    {
+      "id": "asocks",
+      "title": "ASocks",
+      "description": {
+        "en": "Residential and mobile proxies for multi-accounting and traffic checks.",
+        "ru": "Резидентные и мобильные прокси для мультиаккаунтинга и проверки трафика.",
+        "es": "Proxies residenciales y móviles para multicuenta y revisar tráfico."
+      },
+      "url": "https://affkeep.com/go/asocks"
     }
   ],
   "about": {
