@@ -38,6 +38,9 @@ keys are the English text exactly as on the page) and run it again.
 - `SUBST` replaces whole fragments (JSON-LD, the status diagram, a headline
   that needs different punctuation).
 - Links to onlinemm.org get `utm_content=es` / `ru`.
+- The build also adds `?v=<hash>` to `/assets/style.css` and `/assets/site.js`
+  links. `/assets/*` is cached for a week (also by Cloudflare's edge), so
+  always run the build after changing CSS or JS, or visitors keep the old file.
 - `assets/site.js` has its own small `I18N` table for the download box and
   the calendar illustration.
 - To add a language: copy `ru.py`, translate it, add the code to `LANGS` in
