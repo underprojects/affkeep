@@ -56,7 +56,7 @@ T = {
 
 # ---- why ----
 "Why AffKeep": "Por qué AffKeep",
-"Ten networks. Ten sets of payout rules. One spreadsheet that is always out of date.": "Diez redes. Diez reglas de pago distintas. Una hoja de cálculo que siempre está desactualizada.",
+"Hundreds of networks, each with its own payout rules. No spreadsheet can keep up.": "Cientos de redes, cada una con sus reglas de pago. Ninguna hoja de cálculo da abasto.",
 "Many affiliate networks keep your earnings on their balance until you ask for them. Each one has its own hold period, minimum threshold and payout days. Miss a request window and your money waits another two weeks or another month.": "Muchas redes de afiliados guardan tus ganancias en su saldo hasta que las solicitas. Cada una tiene su periodo de retención, su pago mínimo y sus días de pago. Si se te pasa la ventana de solicitud, tu dinero espera otras dos semanas u otro mes.",
 
 # ---- features ----
