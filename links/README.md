@@ -14,9 +14,9 @@ system browser and are marked as partner links in the UI.
 ## Partner link URLs
 
 Item URLs point to short links on the site, e.g. `https://affkeep.com/go/adsbridge`.
-They are 302 redirects in `website/_redirects` to `https://onlinemm.org/go/<name>/`,
-where the actual ref link is kept. To change a ref, change it on onlinemm.org
-(or the target in `_redirects`); no app release is needed. Descriptions:
+They are 302 redirects in `website/_redirects` straight to the original ref
+links, so clicks from AffKeep are counted on their own (not through onlinemm.org).
+To change a ref, edit `_redirects`; no app release is needed. Descriptions:
 `en`, `ru` and `es`.
 
 ## About links
