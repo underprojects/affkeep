@@ -58,15 +58,9 @@ T = {
 "Why AffKeep": "Por qué AffKeep",
 "Ten networks. Ten sets of payout rules. One spreadsheet that is always out of date.": "Diez redes. Diez reglas de pago distintas. Una hoja de cálculo que siempre está desactualizada.",
 "Many affiliate networks keep your earnings on their balance until you ask for them. Each one has its own hold period, minimum threshold and payout days. Miss a request window and your money waits another two weeks or another month.": "Muchas redes de afiliados guardan tus ganancias en su saldo hasta que las solicitas. Cada una tiene su periodo de retención, su pago mínimo y sus días de pago. Si se te pasa la ventana de solicitud, tu dinero espera otras dos semanas u otro mes.",
-"Where": "¿Dónde",
-"was I supposed to request money this week, and did I already do it?": "tenía que solicitar el pago esta semana y ya lo hice?",
-"Which": "¿Qué",
-"login, password and affiliate link belongs to which network and offer?": "acceso, contraseña y enlace de afiliado son de cada red y oferta?",
-"When": "¿Cuándo",
-"should this payout have arrived, and is it late enough to message my manager?": "debía llegar este pago y ya es hora de escribir a mi mánager?",
 
 # ---- features ----
-"Everything about your partner networks, in one calm place": "Todo sobre tus redes de afiliados, en un solo lugar tranquilo",
+"Everything about your partner networks, in one calm place": "Todas tus redes de afiliados, en orden y en un solo lugar",
 "Built for affiliate marketers who work with many CPA and affiliate networks at once.": "Para afiliados que trabajan con muchas redes CPA y de afiliación a la vez.",
 "Partner network cards": "Fichas de redes",
 "Login page, login and password, hold period, payout threshold, currency and payout methods for every network.": "Página de acceso, usuario y contraseña, retención, pago mínimo, moneda y métodos de pago de cada red.",
@@ -91,7 +85,7 @@ T = {
 
 # ---- screens ----
 "Inside the app": "Dentro de la app",
-"A quick look around": "Un vistazo rápido",
+"A quick look around": "Así se ve",
 "App screens": "Pantallas de la app",
 "Network card": "Ficha de red",
 "Network card with login, password, affiliate links and payout settings": "Ficha de red con acceso, contraseña, enlaces de afiliado y ajustes de pago",
@@ -146,9 +140,9 @@ T = {
 
 # ---- security ----
 "Security and privacy": "Seguridad y privacidad",
-"Your logins stay on your computer. Full stop.": "Tus accesos se quedan en tu ordenador. Punto.",
+"Your logins stay on your computer. Full stop.": "Tus accesos no salen de tu ordenador. Punto.",
 "AffKeep has no servers that hold your data, no account and no cloud sync. There is nothing for us to leak, sell or lose.": "AffKeep no tiene servidores con tus datos, ni cuentas, ni sincronización en la nube. No hay nada que podamos filtrar, vender o perder.",
-"Encrypted, locally": "Cifrado, en local",
+"Encrypted, locally": "Cifrado en tu ordenador",
 "Networks, passwords, links and payout history live in one encrypted file on your disk, unlocked only by your master password.": "Redes, contraseñas, enlaces e historial de pagos viven en un único archivo cifrado en tu disco, que solo abre tu contraseña maestra.",
 "Offline mode": "Modo sin conexión",
 "The app only goes online to check for updates and refresh the tools list. One switch turns both off.": "La app solo se conecta para buscar actualizaciones y refrescar la lista de herramientas. Un interruptor desactiva ambas cosas.",
@@ -280,7 +274,7 @@ T = {
 "(also in Settings and on the empty Today screen) →": "(también en Ajustes y en la pantalla Hoy vacía) →",
 "Choose CSV file": "Elegir archivo CSV",
 "Check": "Revisa",
-"Match columns": "Emparejar columnas",
+"Match columns": "Asignar columnas",
 ". AffKeep guesses each column from its header (English and Russian names such as": ". AffKeep adivina cada columna por su encabezado (nombres en inglés y ruso como",
 "). Fix any column with the dropdown or set it to": "). Corrige cualquier columna con el desplegable o márcala como",
 "ignore": "ignorar",
@@ -352,7 +346,7 @@ T = {
 "you clicked": "pulsaste",
 "Skip": "Omitir",
 "on a payout day (for example, you decided to let the balance grow).": "en un día de pago (por ejemplo, decidiste dejar crecer el saldo).",
-"Missed:": "Perdido:",
+"Missed:": "Pasado por alto:",
 "an older payout day you never acted on. When several payout days pass without action, only the latest one is shown as Ready to request, because the balance carries over and one request covers it.": "un día de pago anterior en el que no hiciste nada. Cuando pasan varios días de pago sin acción, solo el último aparece como Listo para solicitar, porque el saldo se acumula y una sola solicitud lo cubre.",
 "How the logic works": "Cómo funciona la lógica",
 "For networks that pay automatically there is nothing to request: on the payout day the status goes straight to": "En las redes que pagan automáticamente no hay nada que solicitar: el día de pago el estado pasa directamente a",
@@ -412,6 +406,12 @@ T = {
 UI = {"Requested": "Solicitado", "Received": "Recibido"}
 
 SUBST = {
+"<strong>Where</strong><p>was I supposed to request money this week, and did I already do it?</p>":
+"<strong>¿Dónde</strong><p>tenía que solicitar el pago esta semana? ¿Y ya lo hice?</p>",
+"<strong>Which</strong><p>login, password and affiliate link belongs to which network and offer?</p>":
+"<strong>¿De qué</strong><p>red y de qué oferta son este usuario, esta contraseña y este enlace?</p>",
+"<strong>When</strong><p>should this payout have arrived, and is it late enough to message my manager?</p>":
+"<strong>¿Cuándo</strong><p>tenía que llegar este pago? ¿Ya toca escribir a mi mánager?</p>",
 "<h1>Never forget to <em>request a payout</em> again.</h1>": "<h1>Nunca más olvides <em>solicitar un pago</em>.</h1>",
 "Free, open-source desktop app for affiliate marketers: partner networks, logins, affiliate links and a payout calendar with reminders, stored in an encrypted vault on your computer.":
 "App de escritorio gratuita y de código abierto para afiliados: redes, accesos, enlaces de afiliado y un calendario de pagos con recordatorios, guardados en una bóveda cifrada en tu ordenador.",
@@ -433,7 +433,3 @@ pulsas Solicitado
 pulsas Recibido ..................................... Recibido""",
 }
 
-# The hero h1 is replaced whole in SUBST (Spanish needs different punctuation);
-# its already-Spanish text nodes pass through unchanged.
-T["Nunca más olvides"] = "Nunca más olvides"
-T["solicitar un pago"] = "solicitar un pago"
