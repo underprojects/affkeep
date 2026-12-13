@@ -1,6 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://affkeep.com/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://affkeep.com/guide/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://affkeep.com/privacy/</loc><lastmod>2026-12-13</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://affkeep.com/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://affkeep.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://affkeep.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/"/>
+  </url>
+  <url>
+    <loc>https://affkeep.com/es/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://affkeep.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://affkeep.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/"/>
+  </url>
+  <url>
+    <loc>https://affkeep.com/ru/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://affkeep.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://affkeep.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/"/>
+  </url>
+  <url>
+    <loc>https://affkeep.com/guide/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://affkeep.com/guide/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://affkeep.com/es/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/guide/"/>
+  </url>
+  <url>
+    <loc>https://affkeep.com/es/guide/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://affkeep.com/guide/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://affkeep.com/es/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/guide/"/>
+  </url>
+  <url>
+    <loc>https://affkeep.com/ru/guide/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://affkeep.com/guide/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://affkeep.com/es/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/guide/"/>
+  </url>
+  <url>
+    <loc>https://affkeep.com/privacy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://affkeep.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://affkeep.com/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/privacy/"/>
+  </url>
+  <url>
+    <loc>https://affkeep.com/es/privacy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://affkeep.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://affkeep.com/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/privacy/"/>
+  </url>
+  <url>
+    <loc>https://affkeep.com/ru/privacy/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://affkeep.com/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://affkeep.com/es/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/privacy/"/>
+  </url>
 </urlset>

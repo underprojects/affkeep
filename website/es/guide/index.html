@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de AffKeep: redes, estados de pago, importación CSV, recordatorios</title>
+<meta name="description" content="Cómo usar AffKeep: instala la app, crea tu bóveda, añade redes, importa desde CSV, entiende los estados de pago (Listo para solicitar, Solicitado, Recibido, Atrasado), el calendario y los recordatorios.">
+<link rel="canonical" href="https://affkeep.com/es/guide/">
+<meta name="theme-color" content="#0f1113">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AffKeep">
+<meta property="og:url" content="https://affkeep.com/es/guide/">
+<meta property="og:title" content="Guía de uso de AffKeep">
+<meta property="og:description" content="Redes, estados de pago, importación CSV, calendario y recordatorios, paso a paso.">
+<meta property="og:image" content="https://affkeep.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- i18n:head -->
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<link rel="alternate" hreflang="en" href="https://affkeep.com/guide/">
+<link rel="alternate" hreflang="es" href="https://affkeep.com/es/guide/">
+<link rel="alternate" hreflang="ru" href="https://affkeep.com/ru/guide/">
+<link rel="alternate" hreflang="x-default" href="https://affkeep.com/guide/">
+<!-- /i18n:head -->
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/es/" aria-label="Inicio de AffKeep">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#10b981"/><circle cx="16" cy="16.5" r="6.2" fill="none" stroke="#03140d" stroke-width="2"/><path d="M16 19.6v-6.2m-2.6 2.6 2.6-2.6 2.6 2.6" fill="none" stroke="#03140d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      AffKeep
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/es/#features">Funciones</a>
+      <a href="/es/#security">Seguridad</a>
+      <a href="/es/#how">Cómo funciona</a>
+      <a href="/es/guide/" aria-current="page">Guía</a>
+      <a href="/es/#faq">FAQ</a>
+    </nav>
+    <div class="top-cta">
+      <!-- i18n:langs -->
+<nav class="langs" aria-label="Idioma"><a href="/guide/" hreflang="en" lang="en" title="English">EN</a><a href="/es/guide/" hreflang="es" lang="es" title="Español" aria-current="true">ES</a><a href="/ru/guide/" hreflang="ru" lang="ru" title="Русский">RU</a></nav>
+<!-- /i18n:langs -->
+      <a class="btn sm ghost" href="https://github.com/underprojects/affkeep" rel="noopener">GitHub</a>
+      <a class="btn sm pri" href="/es/#download">Descargar</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap">
+    <aside class="toc" aria-label="En esta página">
+      <b>En esta página</b>
+      <ul>
+        <li><a href="#install">Instalación</a></li>
+        <li><a href="#start">Primeros pasos</a></li>
+        <li><a href="#import">Importar una hoja de cálculo</a></li>
+        <li><a href="#card">Campos de la ficha</a></li>
+        <li><a href="#statuses">Estados de pago</a></li>
+        <li><a href="#calendar">Calendario</a></li>
+        <li><a href="#reminders">Recordatorios</a></li>
+        <li><a href="#security">Consejos de seguridad</a></li>
+      </ul>
+    </aside>
+
+    <article class="prose">
+      <h1>Guía de uso de AffKeep</h1>
+      <p class="sub">Todo lo que necesitas para tener tus redes y pagos en orden.</p>
+
+      <h2 id="install">Instalación</h2>
+      <p>Descarga el instalador para tu sistema en la <a href="/es/#download">sección de descargas</a>.</p>
+      <ul>
+        <li><strong>Windows:</strong> ejecuta el instalador <code>.exe</code> . Las primeras versiones aún no tienen firma digital, así que SmartScreen puede mostrar «Windows protegió su PC». Haz clic en <strong>Más información → Ejecutar de todas formas</strong>.</li>
+        <li><strong>macOS:</strong> abre el <code>.dmg</code> y arrastra AffKeep a Aplicaciones. La primera vez, haz clic derecho en la app y elige <strong>Abrir</strong>y confirma. Si macOS sigue sin abrirla, ve a <strong>Ajustes del Sistema → Privacidad y seguridad</strong> y haz clic en <strong>Abrir igualmente</strong>.</li>
+        <li><strong>Linux:</strong> usa el paquete <code>.deb</code> (Ubuntu, Debian) o <code>.rpm</code> (Fedora, openSUSE), o haz que el <code>.AppImage</code> sea ejecutable (clic derecho → Propiedades → Permitir ejecutar, o <code>chmod +x</code>) y ejecútalo.</li>
+      </ul>
+
+      <h2 id="start">Primeros pasos</h2>
+      <ol>
+        <li><strong>Crea tu bóveda.</strong> En el primer inicio elige una contraseña maestra (mínimo 8 caracteres; mejor una frase larga). Cifra todos tus datos en este ordenador. No se puede recuperar, así que guárdala bien y haz una copia (Ajustes → Copia de seguridad).</li>
+        <li><strong>Añade una red.</strong> Haz clic en <strong>+ Añadir red</strong> y rellena lo que sepas. Solo el nombre es obligatorio.</li>
+        <li><strong>Revisa la pantalla Hoy</strong> cada vez que abras la app, o simplemente espera el recordatorio diario.</li>
+      </ol>
+
+      <h2 id="import">Importar desde una hoja de cálculo</h2>
+      <p>Si llevas tus redes en Google Sheets o Excel, impórtalas en lugar de escribirlas:</p>
+      <ol>
+        <li>Guarda la hoja como CSV. Google Sheets: <strong>Archivo → Descargar → Valores separados por comas</strong>. Excel: <strong>Archivo → Guardar como → CSV UTF-8</strong>. Valen tanto comas como punto y coma.</li>
+        <li>En AffKeep: <strong>Redes → Importar desde CSV</strong> (también en Ajustes y en la pantalla Hoy vacía) → <strong>Elegir archivo CSV</strong>.</li>
+        <li>Revisa <strong>Emparejar columnas</strong>. AffKeep adivina cada columna por su encabezado (nombres en inglés y ruso como <code>Name</code>, <code>Usuario</code>, <code>Pago mínimo</code>, <code>Партнёрка</code>, <code>Минималка</code>). Corrige cualquier columna con el desplegable o márcala como <em>ignorar</em>. Solo el nombre de la red es obligatorio.</li>
+        <li>Elige qué hacer con las redes que ya existen (mismo nombre): <strong>omitirlas</strong> o <strong>rellenar sus campos vacíos y añadir enlaces nuevos</strong> (los valores existentes nunca se sobrescriben).</li>
+        <li>Revisa el resumen (nuevas, actualizar, omitir, errores). Las filas con errores aparecen con su número de línea y no se importan. Haz clic en <strong>Importar</strong>.</li>
+        <li><strong>Borra el archivo CSV</strong> después y vacía la papelera: no está cifrado y puede contener contraseñas.</li>
+      </ol>
+      <div class="callout">
+        <p><strong>¿Dudas con el formato?</strong> Parte de la plantilla: <a class="btn sm pri" href="/csv-template.csv" download style="margin-left:6px">Descargar plantilla CSV</a></p>
+        <p style="margin:12px 0 0">Columnas: Name, Login URL, Login, Password, Affiliate link, Link label, Payout days (días de pago, p. ej. <code>1, 15</code>), Manual request (solicitud manual:<code>yes</code>/<code>no</code>), Threshold (pago mínimo), Balance (saldo), Currency (moneda), Payout period (plazo de pago), Hold days (retención), Payout methods (métodos de pago), Notes (notas). Las redes importadas reciben un calendario mensual en los días indicados (el día 1 si está vacío) y los recordatorios empiezan hoy.</p>
+      </div>
+
+      <h2 id="card">Qué guarda una ficha de red</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Campo</th><th>Para qué sirve</th></tr></thead>
+        <tbody>
+          <tr><td>URL de la página de acceso</td><td>Abre la página de acceso de la red en tu navegador.</td></tr>
+          <tr><td>Usuario, contraseña</td><td>Se guardan cifrados. Con botones de copiar; las contraseñas copiadas se borran del portapapeles a los 30 segundos. Usa <strong>Generar</strong> para una contraseña segura.</td></tr>
+          <tr><td>Mis enlaces de afiliado</td><td>Tus propios enlaces con nombre y nota (dónde los usas) y un botón <strong>Copiar</strong> .</td></tr>
+          <tr><td>El pago se solicita manualmente</td><td>Actívalo en las redes que guardan el dinero en tu saldo hasta que lo pides. Desactívalo en las que pagan automáticamente.</td></tr>
+          <tr><td>Calendario de recordatorios</td><td>Los días en que puedes (o quieres) solicitar un pago: mensual en días elegidos (p. ej. <code>1, 15</code>; <code>31</code> = último día del mes), semanal, cada N días o ninguno.</td></tr>
+          <tr><td>Recordar a partir de</td><td>Se ignoran los días de pago anteriores a esta fecha.</td></tr>
+          <tr><td>Retención (días)</td><td>Como referencia: cuánto tiempo retiene la red las nuevas ganancias.</td></tr>
+          <tr><td>Pago mínimo</td><td>Importe mínimo que paga la red.</td></tr>
+          <tr><td>Saldo actual</td><td>Lo introduces a mano cuando revisas la red. Determina los estados <strong>Acumulando</strong> / <strong>Listo para solicitar</strong> .</td></tr>
+          <tr><td>Paga en (días tras la solicitud)</td><td>Cuánto suele tardar la red en pagar tras una solicitud. Determina el estado <strong>Atrasado</strong> . Déjalo vacío si no quieres seguirlo. Las redes nuevas empiezan con 14 días; revisa las condiciones de la red y ajústalo.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="statuses">Estados de pago</h2>
+      <p>Cada día de pago de cada red tiene un estado. Los colores son los mismos en todas partes: la pantalla Hoy, el calendario y la ficha de red.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Estado</th><th>Qué significa</th><th>Qué hacer</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill s-gray"><span class="dot"></span>Próximo</span></td><td>El día de pago aún no ha llegado.</td><td>Nada por ahora.</td></tr>
+          <tr><td><span class="pill s-gray"><span class="dot"></span>Acumulando</span></td><td>Llegó el día de pago, pero el saldo que introdujiste no alcanza el pago mínimo.</td><td>Nada. Actualiza el saldo cuando revises la red.</td></tr>
+          <tr><td><span class="pill s-amber"><span class="dot"></span>Listo para solicitar</span></td><td>Llegó el día de pago y se alcanza el pago mínimo (o no has introducido saldo). También aparece en cuanto el saldo que introduces alcanza el mínimo, incluso entre días de pago.</td><td>Entra en la red, solicita el pago y haz clic en <strong data-ui>Solicitado</strong>.</td></tr>
+          <tr><td><span class="pill s-blue"><span class="dot"></span>Solicitado</span></td><td>Solicitaste el pago (o la red paga sola) y aún no ha pasado el plazo de pago. La ficha muestra la fecha en que se espera el dinero.</td><td>Espera. Cuando llegue el dinero, haz clic en <strong data-ui>Recibido</strong> e introduce el importe.</td></tr>
+          <tr><td><span class="pill s-green"><span class="dot"></span>Recibido</span></td><td>El dinero llegó.</td><td>Nada. Cuenta en «Recibido este mes».</td></tr>
+          <tr><td><span class="pill s-red"><span class="dot"></span>Atrasado</span></td><td>Pasó el plazo de pago tras tu solicitud y no has marcado el pago como recibido.</td><td>Revisa la red y tu cartera. Si el dinero no está, contacta con tu mánager en la red.</td></tr>
+        </tbody>
+      </table></div>
+      <p>En el historial y el calendario aparecen dos estados grises más:</p>
+      <ul>
+        <li><strong>Omitido:</strong> pulsaste <strong>Omitir</strong> en un día de pago (por ejemplo, decidiste dejar crecer el saldo).</li>
+        <li><strong>Perdido:</strong> un día de pago anterior en el que no hiciste nada. Cuando pasan varios días de pago sin acción, solo el último aparece como Listo para solicitar, porque el saldo se acumula y una sola solicitud lo cubre.</li>
+      </ul>
+      <h3>Cómo funciona la lógica</h3>
+<pre><code>día de pago en el futuro ............................ Próximo
+llegó el día de pago
+  ├─ saldo introducido e inferior al mínimo ......... Acumulando
+  └─ si no .......................................... Listo para solicitar
+pulsas Solicitado
+  ├─ hoy ≤ fecha de solicitud + plazo de pago ....... Solicitado
+  └─ hoy &gt; fecha de solicitud + plazo de pago ....... Atrasado
+pulsas Recibido ..................................... Recibido</code></pre>
+      <p>En las redes que pagan automáticamente no hay nada que solicitar: el día de pago el estado pasa directamente a <strong>Solicitado</strong>y a <strong>Atrasado</strong> si el dinero no llega dentro del plazo de pago.</p>
+      <p>Cuando pulsas <strong data-ui>Solicitado</strong>, el saldo que introdujiste se usa como importe del pago y el saldo vuelve a 0. Puedes cambiar el importe después haciendo clic en el pago en el historial de la red.</p>
+      <p><strong>Deshacer</strong> quita el estado que pusiste y devuelve el día de pago a su estado automático.</p>
+
+      <h2 id="calendar">Calendario</h2>
+      <p>Cada día muestra cuántos pagos tiene y una barra de colores por estado (rojo atrasado, ámbar listo, azul solicitado, verde recibido, gris el resto), así que incluso 30 redes que pagan el día 15 se leen bien. Haz clic en un día para abrir su lista a la derecha, agrupada por estado. Marca los pagos que ya solicitaste (o <strong>Seleccionar todo</strong>) y haz clic en <strong>Marcar seleccionados como solicitados</strong> para actualizarlos de una vez.</p>
+
+      <h2 id="reminders">Recordatorios</h2>
+      <p>Una vez al día (a partir de la hora fijada en Ajustes, las 10:00 por defecto) AffKeep muestra una notificación cuando algo requiere atención: pagos listos para solicitar y pagos atrasados. Los recordatorios siguen funcionando con la app en la bandeja y la bóveda bloqueada; para ello solo se guardan sin cifrar fechas y cantidades, nunca nombres de redes, enlaces ni importes. Puedes desactivarlo en Ajustes.</p>
+
+      <h2 id="security">Consejos de seguridad</h2>
+      <ul>
+        <li>La bóveda se bloquea tras 5 minutos de inactividad y al cerrar la ventana a la bandeja. Puedes cambiarlo en Ajustes.</li>
+        <li>Haz una copia cifrada (Ajustes → Copia de seguridad) y guárdala en otro disco o en la nube. Para restaurarla necesitas la contraseña maestra de esa copia.</li>
+        <li>El modo sin conexión desactiva todas las peticiones de red (búsqueda de actualizaciones y refresco de las herramientas recomendadas).</li>
+      </ul>
+      <p>Consulta <a href="https://github.com/underprojects/affkeep/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> para saber cómo funciona el cifrado.</p>
+
+      <div class="callout" style="margin-top:40px">
+        <p style="margin:0">¿Algo no está claro o falta algo? <a href="https://github.com/underprojects/affkeep/issues/new" rel="noopener">Abre un issue en GitHub</a> y mejoraremos esta guía.</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/es/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#10b981"/><circle cx="16" cy="16.5" r="6.2" fill="none" stroke="#03140d" stroke-width="2"/><path d="M16 19.6v-6.2m-2.6 2.6 2.6-2.6 2.6 2.6" fill="none" stroke="#03140d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>AffKeep</a>
+      <p style="margin-top:12px">Calendario de pagos y gestor de contraseñas gratuito y de código abierto para afiliados.</p>
+      <p class="fine">© <span data-year>2026</span> AffKeep. Licencia <a href="https://github.com/underprojects/affkeep/blob/main/LICENSE" rel="noopener">AGPL-3.0</a>.</p>
+    </div>
+    <div><h3>Producto</h3><ul><li><a href="/es/#features">Funciones</a></li><li><a href="/es/#download">Descargar</a></li><li><a href="/es/#security">Seguridad</a></li><li><a href="https://github.com/underprojects/affkeep/releases" rel="noopener">Novedades</a></li></ul></div>
+    <div><h3>Ayuda</h3><ul><li><a href="/es/guide/">Guía de uso</a></li><li><a href="/es/#faq">FAQ</a></li><li><a href="/csv-template.csv" download>Plantilla CSV</a></li><li><a href="https://github.com/underprojects/affkeep/issues" rel="noopener">Informar de un problema</a></li></ul></div>
+    <div><h3>Proyecto</h3><ul><li><a href="https://github.com/underprojects/affkeep" rel="noopener">GitHub</a></li><li><a href="/es/#support">Apoya el proyecto</a></li><li><a href="https://onlinemm.org/affiliate-programs/?utm_source=affkeep&amp;utm_medium=site&amp;utm_content=es&amp;utm_campaign=footer" rel="noopener" target="_blank">Programas de afiliados</a></li><li><a href="/es/privacy/">Privacidad</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>
