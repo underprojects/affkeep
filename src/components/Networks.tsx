@@ -61,7 +61,7 @@ function NetworkDetail({ n }: { n: Network }) {
   const store = useStore();
   const today = todayISO();
   const next = useMemo(
-    () => occurrences({ ...store.data, networks: [n] }, addDays(today, -45), addDays(today, 62), today).filter((o) => o.state !== "received" && o.state !== "skipped" && o.state !== "missed").slice(0, 4),
+    () => occurrences({ ...store.data, networks: [n] }, addDays(today, -45), addDays(today, 62), today).filter((o) => !["received", "skipped", "missed"].includes(o.state)).slice(0, 4),
     [store.data, n, today],
   );
   const history = store.data.payouts
@@ -121,7 +121,6 @@ function NetworkDetail({ n }: { n: Network }) {
               <span>{t("balance")}</span>
               <span>
                 <strong>{formatMoney(n.balance, n.currency, lang)}</strong>{" "}
-                {n.threshold != null && n.balance >= n.threshold && <span className="badge">{t("balanceReady")}</span>}{" "}
                 {n.balanceUpdatedAt && <span className="muted small">{t("balanceUpdated", { d: formatDate(n.balanceUpdatedAt, lang) })}</span>}
               </span>
             </>
@@ -130,6 +129,12 @@ function NetworkDetail({ n }: { n: Network }) {
             <>
               <span>{t("threshold")}</span>
               <span>{formatMoney(n.threshold, n.currency, lang)}</span>
+            </>
+          )}
+          {n.payoutPeriodDays != null && (
+            <>
+              <span>{t("payoutPeriod")}</span>
+              <span>{n.payoutPeriodDays}</span>
             </>
           )}
           {n.payoutMethods && (
@@ -161,7 +166,7 @@ function NetworkDetail({ n }: { n: Network }) {
         <section className="card">
           <h2>{t("schedule")}</h2>
           {next.map((o) => (
-            <OccurrenceRow key={o.date} o={o} />
+            <OccurrenceRow key={o.date + (o.payout?.id ?? "")} o={o} />
           ))}
         </section>
       )}
@@ -190,7 +195,7 @@ function NetworkDetail({ n }: { n: Network }) {
                 <tr key={p.id} onClick={() => store.editPayout({ network: n, dueDate: p.dueDate, existing: p, status: p.status })} className="clickable">
                   <td>{formatDate((p.receivedAt ?? p.requestedAt ?? p.dueDate ?? today).slice(0, 10), lang)}</td>
                   <td>
-                    <span className={`badge st-${p.status}`}>{p.status === "requested" ? t("stRequested") : p.status === "received" ? t("stReceived") : t("stSkipped")}</span>
+                    <span className={`badge status-${p.status}`}>{p.status === "requested" ? t("stRequested") : p.status === "received" ? t("stReceived") : t("stSkipped")}</span>
                   </td>
                   <td>{p.amount != null ? formatMoney(p.amount, p.currency, lang) : "—"}</td>
                   <td className="muted">{p.note}</td>

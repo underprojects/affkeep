@@ -1,6 +1,7 @@
 //! Background payout reminders.
 //!
-//! The frontend computes which payout dates are still open and sends only
+//! The frontend computes which dates need attention (payout ready to
+//! request, or a requested payout past its payout period) and sends only
 //! `{date, count}` pairs here: no network names, links or amounts. That lets
 //! the app remind the user while the vault is locked or the window is
 //! hidden in the tray, without storing anything sensitive unencrypted.

@@ -24,6 +24,8 @@ export interface Network {
   /** Balance entered by hand (API connectors may fill it later) */
   balance: number | null;
   balanceUpdatedAt: string | null;
+  /** Days the network takes to pay after a request; null = not tracked */
+  payoutPeriodDays: number | null;
   currency: string;
   payoutMethods: string;
   /** true = balance stays in the network until you request it */
@@ -72,21 +74,27 @@ export interface Settings {
   lastSeenVersion: string | null;
 }
 
-/** State of one scheduled payout date for one network. */
+/**
+ * Payout status, see docs/USER_GUIDE.md. Colours: gray, amber, blue, green, red.
+ */
 export type OccurrenceState =
-  | "upcoming" // in the future, nothing to do yet
-  | "due" // today: time to request
-  | "overdue" // date passed and still not requested
-  | "awaiting" // requested (or auto payout date passed), money not received yet
-  | "received"
-  | "skipped"
-  // an older open date superseded by a newer one: the balance carries over,
-  // so only the latest open date needs action
-  | "missed";
+  | "upcoming" // gray: payout day in the future
+  | "accruing" // gray: payout day came, but the balance is below the threshold
+  | "ready" // amber: time to request the payout
+  | "requested" // blue: requested (or automatic payout pending), within the payout period
+  | "overdue" // red: payout period after the request passed, money not received
+  | "received" // green
+  | "skipped" // gray
+  | "missed"; // gray: older open date superseded by a newer one
 
 export interface Occurrence {
   network: Network;
+  /** Scheduled payout day, or the request date for ad-hoc payouts */
   date: string;
   state: OccurrenceState;
   payout: Payout | null;
+  /** Created because the entered balance reached the threshold */
+  fromBalance?: boolean;
+  /** Date after which a requested payout counts as overdue */
+  expectedBy?: string | null;
 }

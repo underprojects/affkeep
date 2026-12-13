@@ -20,6 +20,7 @@ export function emptyNetwork(): Network {
     threshold: null,
     balance: null,
     balanceUpdatedAt: null,
+    payoutPeriodDays: 14,
     currency: "USD",
     payoutMethods: "",
     requiresRequest: true,
@@ -43,6 +44,7 @@ export function NetworkForm(props: { initial: Network | null; onSave: (n: Networ
   const [hold, setHold] = useState(n.holdDays == null ? "" : String(n.holdDays));
   const [threshold, setThreshold] = useState(n.threshold == null ? "" : String(n.threshold));
   const [balance, setBalance] = useState(n.balance == null ? "" : String(n.balance));
+  const [period, setPeriod] = useState(n.payoutPeriodDays == null ? "" : String(n.payoutPeriodDays));
   const [showPw, setShowPw] = useState(false);
   const [tried, setTried] = useState(false);
   const [gen, setGen] = useState(false);
@@ -77,6 +79,7 @@ export function NetworkForm(props: { initial: Network | null; onSave: (n: Networ
       holdDays: numOrNull(hold),
       threshold: numOrNull(threshold),
       balance: numOrNull(balance),
+      payoutPeriodDays: numOrNull(period) == null ? null : Math.round(numOrNull(period)!),
       balanceUpdatedAt: numOrNull(balance) === n.balance ? n.balanceUpdatedAt : numOrNull(balance) == null ? null : todayISO(),
       currency: n.currency.trim().toUpperCase() || "USD",
       schedule,
@@ -203,6 +206,9 @@ export function NetworkForm(props: { initial: Network | null; onSave: (n: Networ
         </Field>
         <Field label={t("threshold")}>
           <input inputMode="decimal" value={threshold} onChange={(e) => setThreshold(e.target.value)} />
+        </Field>
+        <Field label={t("payoutPeriod")} hint={t("payoutPeriodHint")}>
+          <input inputMode="numeric" value={period} onChange={(e) => setPeriod(e.target.value)} />
         </Field>
         <Field label={t("balance")} hint={t("balanceHint")}>
           <input inputMode="decimal" value={balance} onChange={(e) => setBalance(e.target.value)} />

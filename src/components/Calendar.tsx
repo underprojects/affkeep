@@ -69,11 +69,11 @@ export function Calendar() {
               <span className="cal-day">{Number(iso.slice(8))}</span>
               <span className="cal-dots">
                 {(byDay.get(iso) ?? []).slice(0, 6).map((o) => (
-                  <span key={o.network.id} className={`dot dot-${o.state}`} title={o.network.name} />
+                  <span key={o.network.id + (o.payout?.id ?? "")} className={`dot status-dot-${o.state}`} title={o.network.name} />
                 ))}
               </span>
               {(byDay.get(iso) ?? []).slice(0, 2).map((o) => (
-                <span key={o.network.id} className="cal-label">
+                <span key={o.network.id + (o.payout?.id ?? "")} className="cal-label">
                   {o.network.name}
                 </span>
               ))}
@@ -85,7 +85,7 @@ export function Calendar() {
       </div>
       <section className="card">
         <h2>{formatDate(selected, lang)}</h2>
-        {dayList.length === 0 ? <p className="muted">{t("noEvents")}</p> : dayList.map((o) => <OccurrenceRow key={o.network.id} o={o} />)}
+        {dayList.length === 0 ? <p className="muted">{t("noEvents")}</p> : dayList.map((o) => <OccurrenceRow key={o.network.id + (o.payout?.id ?? "")} o={o} />)}
       </section>
     </div>
   );

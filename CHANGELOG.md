@@ -13,7 +13,10 @@ for users, in plain language.
 - Desktop reminders, tray mode, auto-lock, clipboard auto-clear.
 - Resizable window with a layout that adapts down to 720×520.
 - Encrypted backup and restore.
-- Manual balance entry per network with a "threshold reached" badge.
+- Payout statuses: Upcoming, Accruing, Ready to request, Requested, Received, Overdue.
+- Manual balance entry: reaching the threshold makes a network Ready to request.
+- Payout period per network: requested payouts become Overdue when it passes.
+- User guide (docs/USER_GUIDE.md).
 - "Support the project" section in About.
 - Automatic or manual updates, offline mode.
 - English and Russian interface.

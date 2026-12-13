@@ -92,24 +92,50 @@ function stepDates(anchor: string, step: number, lo: string, to: string): string
   return out;
 }
 
-export function occurrenceState(network: Network, date: string, payout: Payout | null, today: string): OccurrenceState {
-  if (payout) {
-    if (payout.status === "received") return "received";
-    if (payout.status === "skipped") return "skipped";
-    return "awaiting";
-  }
-  if (!network.requiresRequest) {
-    // Automatic payouts: nothing to request, we just wait for the money.
-    return date <= today ? "awaiting" : "upcoming";
-  }
-  if (date === today) return "due";
-  if (date < today) return "overdue";
-  return "upcoming";
+export function belowThreshold(n: Network): boolean {
+  return n.balance != null && n.threshold != null && n.balance < n.threshold;
 }
 
-/** How far back unresolved dates are still shown as overdue. */
+export function thresholdReached(n: Network): boolean {
+  return n.balance != null && n.threshold != null && n.balance >= n.threshold;
+}
+
+/** Last day the network may take to pay a payout requested on `requestedAt`. */
+export function expectedBy(n: Network, requestedAt: string | null): string | null {
+  if (n.payoutPeriodDays == null || !requestedAt) return null;
+  return addDays(requestedAt.slice(0, 10), n.payoutPeriodDays);
+}
+
+function requestedState(n: Network, since: string | null, today: string): { state: OccurrenceState; expectedBy: string | null } {
+  const by = expectedBy(n, since);
+  return { state: by && today > by ? "overdue" : "requested", expectedBy: by };
+}
+
+export function occurrenceState(network: Network, date: string, payout: Payout | null, today: string): OccurrenceState {
+  return describe(network, date, payout, today).state;
+}
+
+function describe(n: Network, date: string, payout: Payout | null, today: string): { state: OccurrenceState; expectedBy: string | null } {
+  if (payout) {
+    if (payout.status === "received") return { state: "received", expectedBy: null };
+    if (payout.status === "skipped") return { state: "skipped", expectedBy: null };
+    return requestedState(n, payout.requestedAt ?? date, today);
+  }
+  if (date > today) return { state: "upcoming", expectedBy: null };
+  // Automatic payouts: nothing to request, the payout day starts the wait.
+  if (!n.requiresRequest) return requestedState(n, date, today);
+  if (belowThreshold(n)) return { state: "accruing", expectedBy: null };
+  return { state: "ready", expectedBy: null };
+}
+
+/** How far back unresolved dates are still shown. */
 export const LOOKBACK_DAYS = 45;
 
+/**
+ * Everything to show for [from, to]: scheduled payout days, ad-hoc payouts
+ * (no scheduled day) and "ready" items created by a balance that reached the
+ * threshold.
+ */
 export function occurrences(data: VaultData, from: string, to: string, today: string): Occurrence[] {
   const byKey = new Map<string, Payout>();
   for (const p of data.payouts) if (p.dueDate) byKey.set(`${p.networkId}|${p.dueDate}`, p);
@@ -119,12 +145,26 @@ export function occurrences(data: VaultData, from: string, to: string, today: st
     const own: Occurrence[] = [];
     for (const date of scheduleDates(n.schedule, n.startDate, from, to)) {
       const payout = byKey.get(`${n.id}|${date}`) ?? null;
-      own.push({ network: n, date, payout, state: occurrenceState(n, date, payout, today) });
+      own.push({ network: n, date, payout, ...describe(n, date, payout, today) });
     }
     // Several open past dates for one network (e.g. missed weeks) need only
     // one action: keep the latest, mark the older ones as "missed".
     const open = own.filter((o) => !o.payout && o.date <= today && o.state !== "upcoming");
     for (const o of open.slice(0, -1)) o.state = "missed";
+
+    // Ad-hoc payouts, placed on their request (or receive) date.
+    for (const p of data.payouts) {
+      if (p.networkId !== n.id || p.dueDate) continue;
+      const date = (p.requestedAt ?? p.receivedAt ?? today).slice(0, 10);
+      if (date < from || date > to) continue;
+      own.push({ network: n, date, payout: p, ...describe(n, date, p, today) });
+    }
+
+    // Balance reached the threshold: ready to request now, even off-schedule.
+    const pending = own.some((o) => o.state === "ready" || o.state === "requested" || o.state === "overdue");
+    if (n.requiresRequest && thresholdReached(n) && !pending && today >= from && today <= to) {
+      own.push({ network: n, date: today, payout: null, state: "ready", fromBalance: true, expectedBy: null });
+    }
     out.push(...own);
   }
   out.sort((a, b) => (a.date === b.date ? a.network.name.localeCompare(b.network.name) : a.date < b.date ? -1 : 1));
@@ -132,36 +172,42 @@ export function occurrences(data: VaultData, from: string, to: string, today: st
 }
 
 export interface Dashboard {
-  toRequest: Occurrence[];
-  awaiting: Occurrence[];
+  ready: Occurrence[];
+  /** Requested and overdue, overdue first */
+  requested: Occurrence[];
+  accruing: Occurrence[];
   upcoming: Occurrence[];
-  /** Ad-hoc payouts (no scheduled date) that are requested but not received */
-  awaitingAdhoc: Payout[];
 }
 
 export function dashboard(data: VaultData, today: string, upcomingDays = 14): Dashboard {
   const occ = occurrences(data, addDays(today, -LOOKBACK_DAYS), addDays(today, upcomingDays), today);
+  // Requested payouts can be older than the lookback window: add them.
+  const older = occurrences(data, "0000-01-01", addDays(today, -LOOKBACK_DAYS - 1), today).filter(
+    (o) => o.state === "requested" || o.state === "overdue",
+  );
+  const all = [...older, ...occ];
   return {
-    toRequest: occ.filter((o) => o.state === "due" || o.state === "overdue"),
-    awaiting: occ.filter((o) => o.state === "awaiting"),
-    upcoming: occ.filter((o) => o.state === "upcoming"),
-    awaitingAdhoc: data.payouts.filter((p) => !p.dueDate && p.status === "requested"),
+    ready: all.filter((o) => o.state === "ready"),
+    requested: [...all.filter((o) => o.state === "overdue"), ...all.filter((o) => o.state === "requested")],
+    accruing: all.filter((o) => o.state === "accruing"),
+    upcoming: all.filter((o) => o.state === "upcoming"),
   };
 }
 
 /**
- * Open payout dates for background notifications: only dates and counts,
- * never names. Includes overdue dates (they keep reminding) and the next
- * 60 days.
+ * Dates that need attention, for background notifications: only dates and
+ * counts, never names. A payout day counts when the payout will be ready to
+ * request; a requested payout counts from the day after its payout period.
  */
 export function reminderEntries(data: VaultData, today: string): { date: string; count: number }[] {
   const occ = occurrences(data, addDays(today, -LOOKBACK_DAYS), addDays(today, 60), today);
   const counts = new Map<string, number>();
+  const add = (d: string) => counts.set(d, (counts.get(d) ?? 0) + 1);
   for (const o of occ) {
-    if (o.state === "due" || o.state === "overdue" || o.state === "upcoming") {
-      if (!o.network.requiresRequest) continue;
-      counts.set(o.date, (counts.get(o.date) ?? 0) + 1);
-    }
+    const n = o.network;
+    if (o.state === "ready") add(o.fromBalance ? today : o.date);
+    else if (o.state === "upcoming" && n.requiresRequest && !belowThreshold(n)) add(o.date);
+    else if ((o.state === "requested" || o.state === "overdue") && o.expectedBy) add(addDays(o.expectedBy, 1));
   }
   return [...counts.entries()].sort().map(([date, count]) => ({ date, count }));
 }

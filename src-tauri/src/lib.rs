@@ -254,9 +254,9 @@ fn reminder_tick(app: &AppHandle) {
         let ru = settings.language.as_deref() == Some("ru")
             || (settings.language.is_none() && state.lang.lock().unwrap().as_str() == "ru");
         let body = if ru {
-            format!("Пора запросить выплаты: {n}. Откройте AffKeep, чтобы отметить статус.")
+            format!("Выплат, требующих внимания: {n}. Откройте AffKeep, чтобы посмотреть.")
         } else {
-            format!("{n} payout(s) to request. Open AffKeep to update their status.")
+            format!("{n} payout(s) need your attention. Open AffKeep to see them.")
         };
         let _ = app
             .notification()

@@ -24,10 +24,12 @@ requested money this month. AffKeep tracks that for you.
   hold period, payout threshold, currency and payout methods.
 - **Payout schedule.** Monthly on chosen days (e.g. 1st and 15th), weekly,
   every N days, or none. Networks that pay automatically are supported too.
-- **"Today" view and calendar.** What to request now, what you are waiting
-  for, what is coming in the next two weeks, and what you received this month.
-- **Statuses and history.** Mark a payout as requested, received (with the
-  amount) or skipped; undo any time.
+- **"Today" view and calendar.** What is ready to request, what you are
+  waiting for (overdue first), what is accruing, what is coming in the next
+  two weeks, and what you received this month.
+- **Clear statuses.** Accruing, Ready to request, Requested, Received and
+  Overdue, driven by your balance, threshold and each network's payout
+  period. See the [user guide](docs/USER_GUIDE.md).
 - **Reminders.** Desktop notifications once a day when payouts are due, also
   while the app sits in the tray and the vault is locked.
 - **Password generator.** Uppercase, lowercase, digits and symbols, length up
@@ -49,6 +51,12 @@ The project is supported by:
 - **Clearly labeled partner links** in "Recommended tools" (marked *partner*).
   Using them costs you nothing extra.
 - **Donations** via GitHub Sponsors or crypto ("About → Support the project").
+
+## How to use it
+
+Read the [user guide](docs/USER_GUIDE.md): network fields, payout statuses
+(Upcoming, Accruing, Ready to request, Requested, Received, Overdue) and how
+reminders work.
 
 ## Download
 

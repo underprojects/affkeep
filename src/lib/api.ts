@@ -45,6 +45,7 @@ const NETWORK_DEFAULTS = {
   threshold: null,
   balance: null,
   balanceUpdatedAt: null,
+  payoutPeriodDays: null,
   currency: "USD",
   payoutMethods: "",
   requiresRequest: true,

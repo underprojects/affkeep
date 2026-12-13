@@ -22,6 +22,9 @@ export function About(props: { version: string; recommended: RecommendedData }) 
         <p>
           <ExtLink href={REPO_URL}>{t("sourceCode")}: github.com/underprojects/affkeep</ExtLink>
         </p>
+        <p>
+          <ExtLink href={`${REPO_URL}/blob/main/docs/USER_GUIDE.md`}>{t("userGuide")}</ExtLink>
+        </p>
         <p className="muted">{t("license")}</p>
         <p>
           {t("madeBy")}. <ExtLink href={props.recommended.about.siteUrl}>{t("visitSite")}</ExtLink>

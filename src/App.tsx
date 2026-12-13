@@ -147,18 +147,29 @@ export default function App() {
 
   const quickStatus = useCallback(
     (o: Occurrence, status: Payout["status"]) =>
-      upsertPayout({
-        id: o.payout?.id ?? uid(),
-        networkId: o.network.id,
-        dueDate: o.date,
-        status,
-        amount: o.payout?.amount ?? null,
-        currency: o.payout?.currency ?? o.network.currency,
-        requestedAt: status === "requested" ? todayISO() : o.payout?.requestedAt ?? null,
-        receivedAt: null,
-        note: o.payout?.note ?? "",
+      updateData((d) => {
+        const n = o.network;
+        // Requesting moves the entered balance into the payout amount.
+        const useBalance = status === "requested" && n.balance != null && n.balance > 0;
+        const p: Payout = {
+          id: o.payout?.id ?? uid(),
+          networkId: n.id,
+          // Off-schedule requests (balance reached the threshold) are ad-hoc.
+          dueDate: o.fromBalance ? null : o.payout?.dueDate ?? o.date,
+          status,
+          amount: o.payout?.amount ?? (useBalance ? n.balance : null),
+          currency: o.payout?.currency ?? n.currency,
+          requestedAt: status === "requested" ? todayISO() : o.payout?.requestedAt ?? null,
+          receivedAt: null,
+          note: o.payout?.note ?? "",
+        };
+        return {
+          ...d,
+          payouts: [...d.payouts.filter((x) => x.id !== p.id), p],
+          networks: useBalance ? d.networks.map((x) => (x.id === n.id ? { ...x, balance: 0, balanceUpdatedAt: todayISO() } : x)) : d.networks,
+        };
       }),
-    [upsertPayout],
+    [updateData],
   );
 
   const saveSettings = useCallback(

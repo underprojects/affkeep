@@ -7,7 +7,7 @@ There is no Pro version and there are no license checks.
 
 - Encrypted vault, partner network cards, affiliate links with Copy.
 - Payout schedules, calendar, reminders, requested / received statuses.
-- Manual balance entry per network, shown next to the payout threshold.
+- Manual balance entry per network: reaching the threshold makes it Ready to request.
 - Password generator, backup and restore, signed updates.
 
 ## v1

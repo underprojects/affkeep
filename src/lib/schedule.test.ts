@@ -15,6 +15,7 @@ function net(partial: Partial<Network> = {}): Network {
     threshold: null,
     balance: null,
     balanceUpdatedAt: null,
+    payoutPeriodDays: 14,
     currency: "USD",
     payoutMethods: "",
     requiresRequest: true,
@@ -65,12 +66,12 @@ describe("scheduleDates", () => {
   });
 });
 
-describe("occurrences and dashboard", () => {
-  const data: VaultData = {
+describe("statuses", () => {
+  const base = (patch: Partial<VaultData> = {}): VaultData => ({
     version: 1,
     networks: [
       net(),
-      net({ id: "n2", name: "Beta", requiresRequest: false, schedule: { kind: "monthly", days: [10] } }),
+      net({ id: "n2", name: "Beta", requiresRequest: false, payoutPeriodDays: 5, schedule: { kind: "monthly", days: [10] } }),
       net({ id: "n3", name: "Gamma", archived: true }),
     ],
     payouts: [
@@ -97,24 +98,59 @@ describe("occurrences and dashboard", () => {
         note: "",
       },
     ],
-  };
+    ...patch,
+  });
 
-  it("classifies states", () => {
-    const occ = occurrences(data, "2026-01-01", "2026-03-31", "2026-03-01");
+  it("classifies scheduled days", () => {
+    const occ = occurrences(base(), "2026-01-01", "2026-03-31", "2026-02-10");
     const s = Object.fromEntries(occ.map((o) => [`${o.network.name} ${o.date}`, o.state]));
     expect(s["Alpha 2026-01-01"]).toBe("received");
-    expect(s["Alpha 2026-02-01"]).toBe("awaiting");
-    expect(s["Alpha 2026-03-01"]).toBe("due");
-    expect(s["Beta 2026-02-10"]).toBe("awaiting");
-    expect(s["Beta 2026-03-10"]).toBe("upcoming");
+    expect(s["Alpha 2026-02-01"]).toBe("requested"); // within 14 days
+    expect(s["Alpha 2026-03-01"]).toBe("upcoming");
+    expect(s["Beta 2026-02-10"]).toBe("requested"); // automatic payout, waiting
+    expect(s["Beta 2026-01-10"]).toBe("missed");
     expect(occ.some((o) => o.network.name === "Gamma")).toBe(false);
   });
 
-  it("builds the dashboard", () => {
-    const d = dashboard(data, "2026-03-02");
-    expect(d.toRequest.map((o) => o.date)).toEqual(["2026-03-01"]);
-    expect(d.toRequest[0].state).toBe("overdue");
-    expect(d.upcoming.map((o) => `${o.network.name} ${o.date}`)).toEqual(["Beta 2026-03-10"]);
+  it("requested turns overdue after the payout period", () => {
+    const occ = occurrences(base(), "2026-02-01", "2026-02-01", "2026-02-16");
+    expect(occ[0].state).toBe("overdue");
+    expect(occ[0].expectedBy).toBe("2026-02-15");
+    const untracked = base({ networks: [net({ payoutPeriodDays: null })] });
+    expect(occurrences(untracked, "2026-02-01", "2026-02-01", "2026-06-01")[0].state).toBe("requested");
+  });
+
+  it("payout day is ready, or accruing when the balance is below the threshold", () => {
+    const d = base({ payouts: [] });
+    expect(occurrences(d, "2026-03-01", "2026-03-01", "2026-03-02")[0].state).toBe("ready");
+    const low = base({ networks: [net({ balance: 20, threshold: 50 })], payouts: [] });
+    expect(occurrences(low, "2026-03-01", "2026-03-01", "2026-03-02")[0].state).toBe("accruing");
+  });
+
+  it("balance at the threshold makes a network ready off-schedule", () => {
+    const d = base({ networks: [net({ balance: 60, threshold: 50, schedule: { kind: "none" } })], payouts: [] });
+    const dash = dashboard(d, "2026-03-05");
+    expect(dash.ready).toHaveLength(1);
+    expect(dash.ready[0].fromBalance).toBe(true);
+    // Once requested (ad-hoc), it moves to Requested and is not ready again.
+    const after: VaultData = {
+      ...d,
+      payouts: [{ id: "x", networkId: "n1", dueDate: null, status: "requested", amount: 60, currency: "USD", requestedAt: "2026-03-05", receivedAt: null, note: "" }],
+    };
+    const dash2 = dashboard(after, "2026-03-06");
+    expect(dash2.ready).toHaveLength(0);
+    expect(dash2.requested.map((o) => o.payout?.id)).toEqual(["x"]);
+  });
+
+  it("dashboard lists overdue first and keeps old requests", () => {
+    const d = base({
+      payouts: [
+        { id: "old", networkId: "n1", dueDate: null, status: "requested", amount: 1, currency: "USD", requestedAt: "2025-10-01", receivedAt: null, note: "" },
+      ],
+    });
+    const dash = dashboard(d, "2026-03-02");
+    expect(dash.requested[0].payout?.id).toBe("old");
+    expect(dash.requested[0].state).toBe("overdue");
   });
 
   it("collapses several open past dates into one", () => {
@@ -124,18 +160,19 @@ describe("occurrences and dashboard", () => {
       payouts: [],
     };
     const d = dashboard(weekly, "2026-01-28");
-    expect(d.toRequest.map((o) => o.date)).toEqual(["2026-01-26"]);
-    const occ = occurrences(weekly, "2026-01-01", "2026-01-28", "2026-01-28");
-    expect(occ.filter((o) => o.state === "missed").length).toBe(3);
+    expect(d.ready.map((o) => o.date)).toEqual(["2026-01-26"]);
   });
 
   it("reminder entries carry dates and counts only", () => {
-    const r = reminderEntries(data, "2026-03-02");
-    expect(r[0]).toEqual({ date: "2026-03-01", count: 1 });
+    const r = reminderEntries(base({ payouts: [] }), "2026-03-02");
+    expect(r).toContainEqual({ date: "2026-03-01", count: 1 });
     expect(Object.keys(r[0])).toEqual(["date", "count"]);
+    // Overdue requests remind from the day after the payout period.
+    const r2 = reminderEntries(base(), "2026-02-10");
+    expect(r2.some((e) => e.date === "2026-02-16")).toBe(true);
   });
 
   it("sums received totals", () => {
-    expect(receivedTotals(data, "2026-01-01", "2026-01-31")).toEqual({ USD: 50 });
+    expect(receivedTotals(base(), "2026-01-01", "2026-01-31")).toEqual({ USD: 50 });
   });
 });
