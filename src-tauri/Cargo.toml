@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "AffKeep: open-source vault for affiliate links, logins and payout reminders"
 authors = ["AffKeep contributors"]
 license = "AGPL-3.0-or-later"
+homepage = "https://affkeep.com"
 repository = "https://github.com/underprojects/affkeep"
 edition = "2021"
 rust-version = "1.77"

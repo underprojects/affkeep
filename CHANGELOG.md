@@ -18,5 +18,6 @@ for users, in plain language.
 - Payout period per network: requested payouts become Overdue when it passes.
 - User guide (docs/USER_GUIDE.md).
 - "Support the project" section in About.
+- About: official website affkeep.com and a "Find affiliate programs" catalog link.
 - Automatic or manual updates, offline mode.
 - English and Russian interface.

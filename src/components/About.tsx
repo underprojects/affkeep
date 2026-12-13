@@ -17,6 +17,12 @@ export function About(props: { version: string; recommended: RecommendedData }) 
       <section className="card">
         <p>{t("aboutText")}</p>
         <p>
+          {t("officialSite")}:{" "}
+          <ExtLink href={props.recommended.about.officialSite}>
+            <strong>{props.recommended.about.officialSite.replace(/^https:\/\//, "")}</strong>
+          </ExtLink>
+        </p>
+        <p>
           {t("version")}: <strong>{props.version}</strong>
         </p>
         <p>
@@ -26,9 +32,13 @@ export function About(props: { version: string; recommended: RecommendedData }) 
           <ExtLink href={`${REPO_URL}/blob/main/docs/USER_GUIDE.md`}>{t("userGuide")}</ExtLink>
         </p>
         <p className="muted">{t("license")}</p>
-        <p>
-          {t("madeBy")}. <ExtLink href={props.recommended.about.siteUrl}>{t("visitSite")}</ExtLink>
-        </p>
+      </section>
+      <section className="card">
+        <h2>{t("findPrograms")}</h2>
+        <p className="muted">{t("findProgramsHint")}</p>
+        <ExtLink className="btn primary" href={props.recommended.about.programsUrl}>
+          ↗ {t("findPrograms")}
+        </ExtLink>
       </section>
       <Support />
       {notes && (

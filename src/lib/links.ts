@@ -11,7 +11,12 @@ export interface RecommendedItem {
 export interface RecommendedData {
   version: number;
   items: RecommendedItem[];
-  about: { siteUrl: string };
+  about: {
+    /** Official AffKeep website. Taken from the bundled copy only. */
+    officialSite: string;
+    /** Catalog of affiliate programs (partner site, with UTM). */
+    programsUrl: string;
+  };
 }
 
 export const REMOTE_URL =
@@ -59,7 +64,11 @@ export function validateRecommended(raw: unknown): RecommendedData | null {
   return {
     version: typeof r.version === "number" ? r.version : 1,
     items,
-    about: { siteUrl: isHttps(about.siteUrl) ? (about.siteUrl as string) : BUNDLED.about.siteUrl },
+    about: {
+      // The official site is never taken from the remote file.
+      officialSite: BUNDLED.about.officialSite,
+      programsUrl: isHttps(about.programsUrl) ? (about.programsUrl as string) : BUNDLED.about.programsUrl,
+    },
   };
 }
 

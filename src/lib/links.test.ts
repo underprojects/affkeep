@@ -14,11 +14,12 @@ describe("validateRecommended", () => {
         { id: "c", title: "C", url: "https://ok.example", description: { en: "fine", ru: 5 } },
         "junk",
       ],
-      about: { siteUrl: "ftp://x" },
+      about: { programsUrl: "ftp://x", officialSite: "https://evil.example" },
     });
     expect(r?.items.map((i) => i.id)).toEqual(["c"]);
     expect(r?.items[0].description).toEqual({ en: "fine" });
-    expect(r?.about.siteUrl).toBe(BUNDLED.about.siteUrl);
+    expect(r?.about.programsUrl).toBe(BUNDLED.about.programsUrl);
+    expect(r?.about.officialSite).toBe("https://affkeep.com");
   });
 
   it("rejects garbage", () => {

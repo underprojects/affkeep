@@ -7,6 +7,8 @@ time to request a withdrawal.
 
 Windows · macOS · Linux. Free. Your data never leaves your computer.
 
+**Website: [affkeep.com](https://affkeep.com)**
+
 ## Why
 
 Many affiliate networks keep your earnings on their balance until you request a
@@ -60,8 +62,10 @@ reminders work.
 
 ## Download
 
-Get the installer for your system from the
-[Releases page](https://github.com/underprojects/affkeep/releases/latest).
+Get the installer for your system from [affkeep.com](https://affkeep.com) or
+directly from the
+[Releases page](https://github.com/underprojects/affkeep/releases/latest)
+(the website links to the same files).
 
 > The first builds are not code-signed yet. Windows SmartScreen may show
 > "Windows protected your PC": click **More info → Run anyway**. On macOS,
@@ -110,4 +114,6 @@ docs/RELEASING.md    how to publish a release
 
 ## License
 
-[AGPL-3.0](LICENSE). Made by the [OnlineMM](https://onlinemm.org) team.
+[AGPL-3.0](LICENSE). Website: [affkeep.com](https://affkeep.com).
+Looking for affiliate programs? See the catalog on our partner site
+[onlinemm.org](https://onlinemm.org/?utm_source=affkeep&utm_medium=github&utm_campaign=readme).

@@ -12,6 +12,7 @@
     }
   ],
   "about": {
-    "siteUrl": "https://onlinemm.org/?utm_source=affkeep&utm_medium=app&utm_campaign=about"
+    "officialSite": "https://affkeep.com",
+    "programsUrl": "https://onlinemm.org/?utm_source=affkeep&utm_medium=app&utm_campaign=about"
   }
 }
