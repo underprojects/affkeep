@@ -110,7 +110,7 @@ export function Unlock(props: { status: VaultStatus; onRefresh: () => void; onUn
         <button className="btn primary block" disabled={busy || !pw}>
           {busy ? t("working") : creating ? t("create") : t("unlock")}
         </button>
-        <p className="encrypted-note">{t("encryptedNote")}</p>
+        {!creating && <p className="encrypted-note">{t("encryptedNote")}</p>}
         {creating && (
           <button type="button" className="btn link" onClick={restore} disabled={busy}>
             {t("restoreBackup")}

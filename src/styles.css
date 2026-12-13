@@ -259,7 +259,8 @@ code.path { word-break: break-all; font-size: 12px; }
 /* unlock */
 .unlock { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
 .unlock-card { width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-.unlock-card .field { width: 100%; text-align: left; }
+.unlock-card .field { width: 100%; text-align: left; margin-bottom: 0; }
+.unlock-card .strength { margin: 2px 0 0; }
 .unlock-icon { width: 84px; height: 84px; border-radius: 24px; display: grid; place-items: center; background: var(--card); border: 1px solid var(--line); color: var(--acc); }
 .unlock-card h1 { font-size: 26px; margin: 4px 0 0; }
 .unlock-card p { margin: 0; }
