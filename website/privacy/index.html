@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | AffKeep</title>
+<meta name="description" content="The AffKeep app collects no data: everything stays encrypted on your computer. How this website handles visits.">
+<link rel="canonical" href="https://affkeep.com/privacy/">
+<meta name="theme-color" content="#0f1113">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AffKeep">
+<meta property="og:url" content="https://affkeep.com/privacy/">
+<meta property="og:title" content="Privacy | AffKeep">
+<meta property="og:description" content="The AffKeep app collects no data: everything stays encrypted on your computer. How this website handles visits.">
+<meta property="og:image" content="https://affkeep.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="AffKeep home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#10b981"/><circle cx="16" cy="16.5" r="6.2" fill="none" stroke="#03140d" stroke-width="2"/><path d="M16 19.6v-6.2m-2.6 2.6 2.6-2.6 2.6 2.6" fill="none" stroke="#03140d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      AffKeep
+    </a>
+    <nav class="menu" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/#security">Security</a>
+      <a href="/#how">How it works</a>
+      <a href="/guide/">Guide</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <div class="top-cta">
+      <a class="btn sm ghost" href="https://github.com/underprojects/affkeep" rel="noopener">GitHub</a>
+      <a class="btn sm pri" href="/#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap" style="grid-template-columns: minmax(0,1fr);">
+    <article class="prose">
+      <h1>Privacy</h1>
+      <p class="sub">Short version: the AffKeep app collects nothing, and this website collects as little as possible.</p>
+
+      <h2>The AffKeep app</h2>
+      <ul>
+        <li>All your data (networks, logins, passwords, affiliate links, balances, payout history) is stored only on your computer, in an encrypted vault file. We never receive it.</li>
+        <li>There is no account, no cloud sync, no telemetry, no analytics and no crash reporting in the app.</li>
+        <li>The app makes only two optional network requests: checking GitHub Releases for a new version, and refreshing the "Recommended tools" list from the project's GitHub repository. These are plain downloads that contain none of your data. <strong>Settings → Offline mode</strong> turns both off.</li>
+        <li>Links you open from the app open in your own browser. Partner links in "Recommended tools" are marked as such and may carry a referral code.</li>
+      </ul>
+
+      <h2>This website</h2>
+      <ul>
+        <li>The site is static and is hosted on Cloudflare Pages. Like any web host, Cloudflare processes technical data such as your IP address to deliver the pages and protect them from abuse.</li>
+        <li>We may use Cloudflare Web Analytics to count visits. It does not use cookies, does not track you across sites and does not build a profile of you.</li>
+        <li>The download section asks the GitHub API for the latest release, so your browser connects to api.github.com. Downloads come from GitHub.</li>
+        <li>This site sets no cookies and has no forms.</li>
+        <li>Links to onlinemm.org carry UTM tags so that our partner site knows the visit came from AffKeep. That site has its own privacy policy.</li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p>Questions about privacy: <a href="https://github.com/underprojects/affkeep/issues/new" rel="noopener">open an issue on GitHub</a>.</p>
+      <p class="mute" style="font-size:14px">Last updated: December 13, 2026.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.3 12 15 6.9-1.7 12-7.5 12-15V7L16 2z" fill="#10b981"/><circle cx="16" cy="16.5" r="6.2" fill="none" stroke="#03140d" stroke-width="2"/><path d="M16 19.6v-6.2m-2.6 2.6 2.6-2.6 2.6 2.6" fill="none" stroke="#03140d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>AffKeep</a>
+      <p style="margin-top:12px">Free, open-source payout calendar and password vault for affiliate marketers.</p>
+      <p class="fine">© <span data-year>2026</span> AffKeep. Licensed under <a href="https://github.com/underprojects/affkeep/blob/main/LICENSE" rel="noopener">AGPL-3.0</a>.</p>
+    </div>
+    <div><h3>Product</h3><ul><li><a href="/#features">Features</a></li><li><a href="/#download">Download</a></li><li><a href="/#security">Security</a></li><li><a href="https://github.com/underprojects/affkeep/releases" rel="noopener">Release notes</a></li></ul></div>
+    <div><h3>Help</h3><ul><li><a href="/guide/">User guide</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/csv-template.csv" download>CSV template</a></li><li><a href="https://github.com/underprojects/affkeep/issues" rel="noopener">Report a problem</a></li></ul></div>
+    <div><h3>Project</h3><ul><li><a href="https://github.com/underprojects/affkeep" rel="noopener">GitHub</a></li><li><a href="/#support">Support the project</a></li><li><a href="https://onlinemm.org/affiliate-programs/?utm_source=affkeep&amp;utm_medium=site&amp;utm_campaign=footer" rel="noopener" target="_blank">Affiliate programs</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>
