@@ -266,6 +266,7 @@ export default function App() {
               <button className="btn ghost small" onClick={lock}>
                 🔒 {t("lock")}
               </button>
+              <p className="encrypted-note">{t("encryptedNote")}</p>
             </div>
           </nav>
           <main className="main">

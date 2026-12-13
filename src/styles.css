@@ -273,3 +273,4 @@ input.invalid { border-color: var(--red); }
 }
 .page.wide { max-width: 1400px; }
 .row input[type="checkbox"], .row input[type="radio"] { flex: none; min-width: 0; width: auto; }
+.encrypted-note { color: var(--muted); font-size: 11.5px; text-align: center; margin: 6px 0 0; }

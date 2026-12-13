@@ -68,6 +68,7 @@ export function Unlock(props: { exists: boolean; onUnlocked: (vaultJson: string)
         <button className="btn primary block" disabled={busy || !pw}>
           {busy ? t("working") : creating ? t("create") : t("unlock")}
         </button>
+        <p className="encrypted-note">🔒 {t("encryptedNote")}</p>
         {creating && (
           <button type="button" className="btn link" onClick={restore} disabled={busy}>
             {t("restoreBackup")}
