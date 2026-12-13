@@ -4,9 +4,12 @@ All notable changes to AffKeep are listed here. The app shows the section of
 the installed version once after an update ("What's new"), so write entries
 for users, in plain language.
 
-## [Unreleased]
-- Cleaner lock screen: the password field has no extra label above it.
-- More natural Russian wording in the app, and a user guide in Russian.
+## [0.2.1] - 2026-12-13
+Minor fixes and polish.
+- New app icon: a gold coin on the AffKeep shield.
+- Cleaner first launch and lock screens: a welcome title, no extra label above the password field, tighter spacing.
+- More natural Russian wording throughout the app.
+- User guide in Russian. The "User guide" link opens it in your interface language (English, Russian or Spanish).
 
 ## [0.2.0] - 2026-12-13
 - Spanish language (Settings → Appearance → Language) and a user guide in Spanish.

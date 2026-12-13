@@ -27,9 +27,9 @@ const en = {
   shortcutCreated: "Shortcut created",
   appTagline: "Affiliate links, logins and payout reminders",
   // unlock
-  createTitle: "Create your vault",
+  createTitle: "Welcome to AffKeep",
   createHint:
-    "Choose a master password. It encrypts everything on this computer. It cannot be recovered: if you forget it, the data is lost.",
+    "Choose a master password. It encrypts all your data on this computer. It cannot be recovered, so write it down somewhere safe.",
   unlockTitle: "Unlock AffKeep",
   masterPassword: "Master password",
   repeatPassword: "Repeat password",
@@ -288,9 +288,9 @@ const ru: Dict = {
   createShortcut: "Создать",
   shortcutCreated: "Ярлык создан",
   appTagline: "Партнёрские ссылки, доступы и напоминания о выплатах",
-  createTitle: "Создайте хранилище",
+  createTitle: "Добро пожаловать в AffKeep",
   createHint:
-    "Придумайте мастер-пароль. Он шифрует все данные на этом компьютере. Восстановить его нельзя: если забудете, данные будут потеряны.",
+    "Придумайте мастер-пароль: им шифруются все данные на этом компьютере. Восстановить его нельзя, поэтому сохраните его в надёжном месте.",
   unlockTitle: "Разблокировать AffKeep",
   masterPassword: "Мастер-пароль",
   repeatPassword: "Повторите пароль",
@@ -539,9 +539,9 @@ const es: Dict = {
   shortcutCreated: "Acceso directo creado",
   appTagline: "Enlaces de afiliado, accesos y recordatorios de pagos",
   // unlock
-  createTitle: "Crea tu bóveda",
+  createTitle: "Te damos la bienvenida a AffKeep",
   createHint:
-    "Elige una contraseña maestra. Cifra todo en este ordenador. No se puede recuperar: si la olvidas, los datos se pierden.",
+    "Elige una contraseña maestra: cifra todos tus datos en este ordenador. No se puede recuperar, así que guárdala en un lugar seguro.",
   unlockTitle: "Desbloquear AffKeep",
   masterPassword: "Contraseña maestra",
   repeatPassword: "Repite la contraseña",

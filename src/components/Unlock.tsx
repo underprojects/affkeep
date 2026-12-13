@@ -78,7 +78,7 @@ export function Unlock(props: { status: VaultStatus; onRefresh: () => void; onUn
   return (
     <div className="unlock">
       <form className="unlock-card" onSubmit={submit}>
-        <div className="unlock-icon">{creating ? <Logo size={44} /> : <IconLock size={40} />}</div>
+        <div className="unlock-icon">{creating ? <Logo size={60} /> : <IconLock size={40} />}</div>
         <h1>{creating ? t("createTitle") : t("lockedTitle")}</h1>
         <p className="muted">{creating ? t("createHint") : t("lockedHint")}</p>
         {/* The heading and hint already say what to enter: no visible label, only placeholder + aria-label. */}
@@ -110,7 +110,7 @@ export function Unlock(props: { status: VaultStatus; onRefresh: () => void; onUn
         <button className="btn primary block" disabled={busy || !pw}>
           {busy ? t("working") : creating ? t("create") : t("unlock")}
         </button>
-        <p className="encrypted-note">{t("encryptedNote")}</p>
+        {!creating && <p className="encrypted-note">{t("encryptedNote")}</p>}
         {creating && (
           <button type="button" className="btn link" onClick={restore} disabled={busy}>
             {t("restoreBackup")}
