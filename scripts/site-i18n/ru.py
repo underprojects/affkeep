@@ -61,7 +61,7 @@ T = {
 
 # ---- why ----
 "Why AffKeep": "Зачем это нужно",
-"Ten networks. Ten sets of payout rules. One spreadsheet that is always out of date.": "Десять партнёрок, у каждой свои правила выплат. И табличка, которую вечно забываешь обновить.",
+"Hundreds of networks, each with its own payout rules. No spreadsheet can keep up.": "Сотни партнёрок, и у каждой свои правила выплат. Никакая табличка за этим не угонится.",
 "Many affiliate networks keep your earnings on their balance until you ask for them. Each one has its own hold period, minimum threshold and payout days. Miss a request window and your money waits another two weeks or another month.": "Многие ПП держат деньги на балансе, пока вы сами не закажете выплату. У каждой свой холд, своя минималка и свои дни выплат. Не успели заказать вовремя, и деньги ждут следующего окна: ещё две недели, а то и месяц.",
 
 # ---- features ----
