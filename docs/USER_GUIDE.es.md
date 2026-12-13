@@ -1,6 +1,6 @@
 # Guía de uso de AffKeep
 
-También disponible en: [English](USER_GUIDE.md)
+También disponible en: [English](USER_GUIDE.md) · [Русский](USER_GUIDE.ru.md)
 
 ## Instalación
 

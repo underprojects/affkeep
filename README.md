@@ -60,7 +60,7 @@ The project is supported by:
 
 ## How to use it
 
-Read the [user guide](docs/USER_GUIDE.md) ([en español](docs/USER_GUIDE.es.md)): network fields, payout statuses
+Read the [user guide](docs/USER_GUIDE.md) ([на русском](docs/USER_GUIDE.ru.md), [en español](docs/USER_GUIDE.es.md)): network fields, payout statuses
 (Upcoming, Accruing, Ready to request, Requested, Received, Overdue) and how
 reminders work.
 
