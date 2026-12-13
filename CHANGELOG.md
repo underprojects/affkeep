@@ -4,6 +4,10 @@ All notable changes to AffKeep are listed here. The app shows the section of
 the installed version once after an update ("What's new"), so write entries
 for users, in plain language.
 
+## [Unreleased]
+- Cleaner lock screen: the password field has no extra label above it.
+- More natural Russian wording in the app, and a user guide in Russian.
+
 ## [0.2.0] - 2026-12-13
 - Spanish language (Settings → Appearance → Language) and a user guide in Spanish.
 - Link fields start with https:// already filled in. Addresses typed without it get it added automatically.
