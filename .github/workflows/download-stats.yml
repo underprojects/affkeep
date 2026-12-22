@@ -1,0 +1,54 @@
+name: Download stats
+
+# Once a day, saves the public download counters of GitHub Releases to
+# downloads.csv on the `download-stats` branch. See docs/RELEASING.md.
+
+on:
+  schedule:
+    - cron: "17 20 * * *"
+  workflow_dispatch:
+  # Also runs when this file or the script changes, so the first snapshot is
+  # taken right after merge.
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/download-stats.yml
+      - scripts/download-stats.mjs
+
+permissions:
+  contents: write
+
+concurrency: download-stats
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Open the download-stats branch
+        run: |
+          if [ -n "$(git ls-remote --heads origin download-stats)" ]; then
+            git fetch --depth=1 origin download-stats
+            git worktree add -B download-stats stats FETCH_HEAD
+          else
+            git worktree add --detach stats
+            cd stats
+            git checkout --orphan download-stats
+            git rm -rfq .
+          fi
+      - name: Save today's counters
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/download-stats.mjs collect stats/downloads.csv
+      - name: Commit
+        working-directory: stats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads.csv
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Download counts $(date -u +%F)"
+          git push origin download-stats
