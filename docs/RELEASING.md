@@ -67,3 +67,15 @@ Wallet addresses and the GitHub Sponsors link live in `src/data/support.json`
 and are shipped inside the app (never fetched remotely), so changing them
 requires a new signed release. Empty addresses are hidden. The repository
 "Sponsor" button is configured in `.github/FUNDING.yml`.
+
+## Download counts
+
+GitHub shows only running totals, so `.github/workflows/download-stats.yml`
+saves them once a day to
+[`downloads.csv`](https://github.com/underprojects/affkeep/blob/download-stats/downloads.csv)
+on the `download-stats` branch. It reads public release counters; the app
+sends nothing. To see new downloads for the last 7 days, save that file and run
+`node scripts/download-stats.mjs report downloads.csv 7`.
+
+Counts are downloads, not people. The Windows and Linux columns include
+automatic updates, because the updater fetches the same installer.
